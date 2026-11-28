@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/blend_incense",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      },
+      {
+        "type": "mistech:blend",
+        "index": 0
+      },
+      {
+        "type": "mistech:blend",
+        "index": 1
+      },
+      {
+        "type": "mistech:blend",
+        "index": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mistech:ground_rosemary",
+    "minecraft:stick",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "mistech:rosemary_incense",
+    "count": 4
+  }
+}

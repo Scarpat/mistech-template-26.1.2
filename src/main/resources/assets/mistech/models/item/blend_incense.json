@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mistech:item/incense_wood",
+    "layer1": "mistech:item/blend_incense_band_0",
+    "layer2": "mistech:item/blend_incense_band_1",
+    "layer3": "mistech:item/blend_incense_band_2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/sugar",
+    "layer1": "mistech:item/ground_chamomile_piece"
+  }
+}

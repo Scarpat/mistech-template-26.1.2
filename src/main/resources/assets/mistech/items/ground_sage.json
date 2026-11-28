@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/ground_sage",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 11127189
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}

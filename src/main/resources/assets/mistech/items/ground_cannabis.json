@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/ground_cannabis",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 9680970
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}

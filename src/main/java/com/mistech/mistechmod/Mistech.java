@@ -1,29 +1,34 @@
 package com.mistech.mistechmod;
 
 import java.util.List;
-
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-
 import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
 
+import com.mistech.mistechmod.herb.BlendItem;
 import com.mistech.mistechmod.herb.DryingRackBlock;
 import com.mistech.mistechmod.herb.DryingRackBlockEntity;
 import com.mistech.mistechmod.herb.HerbCropBlock;
+import com.mistech.mistechmod.herb.IncenseHolderBlock;
+import com.mistech.mistechmod.herb.IncenseHolderBlockEntity;
+import com.mistech.mistechmod.herb.MortarBlock;
+import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
 import com.mistech.mistechmod.vibe.PendulumItem;
+import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -43,21 +48,27 @@ public class Mistech {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
+
+    /** As ervas de uma mistura: posições em HERBS, sem repetir, em ordem. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<Integer>>> BLEND = COMPONENTS.registerComponentType("blend",
+            b -> b.persistent(Codec.INT.listOf()).networkSynchronized(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list())));
 
     /**
      * Uma erva da Sintonia: a planta silvestre achada no mundo (dá sementes), a plantação em terra arada
-     * (8 estágios; maconha e tabaco crescem até quase 2 blocos) e o "fruto" colhido dela. Onde nasce: data/mistech/neoforge/biome_modifier/wild_<erva>.json
+     * (8 estágios; maconha e tabaco crescem até quase 2 blocos), o "fruto" colhido dela, a versão seca e a moída.
+     * Onde nasce: data/mistech/neoforge/biome_modifier/wild_<erva>.json. {@code color} é a cor do pó.
      */
-    public record Herb(DeferredBlock<WildHerbBlock> wild, DeferredBlock<HerbCropBlock> crop,
-                       DeferredItem<BlockItem> seeds, DeferredItem<Item> product, DeferredItem<Item> dried) {}
+    public record Herb(String name, int color, DeferredBlock<WildHerbBlock> wild, DeferredBlock<HerbCropBlock> crop,
+                       DeferredItem<BlockItem> seeds, DeferredItem<Item> product, DeferredItem<Item> dried, DeferredItem<Item> ground) {}
 
-    public static final Herb SAGE = herb("sage", "sage_leaf", MapColor.COLOR_LIGHT_GREEN, false);
-    public static final Herb LAVENDER = herb("lavender", "lavender_flower", MapColor.COLOR_PURPLE, false);
-    public static final Herb CHAMOMILE = herb("chamomile", "chamomile_flower", MapColor.SNOW, false);
-    public static final Herb ROSEMARY = herb("rosemary", "rosemary_sprig", MapColor.COLOR_GREEN, false);
-    public static final Herb CANNABIS = herb("cannabis", "cannabis_leaf", MapColor.PLANT, true);
-    public static final Herb TOBACCO = herb("tobacco", "tobacco_leaf", MapColor.COLOR_PINK, true);
-    public static final Herb BELLADONNA = herb("belladonna", "belladonna_berries", MapColor.COLOR_BLACK, false);
+    public static final Herb SAGE = herb("sage", "sage_leaf", 0xA9C995, MapColor.COLOR_LIGHT_GREEN, false);
+    public static final Herb LAVENDER = herb("lavender", "lavender_flower", 0xAD7FE8, MapColor.COLOR_PURPLE, false);
+    public static final Herb CHAMOMILE = herb("chamomile", "chamomile_flower", 0xF4DB62, MapColor.SNOW, false);
+    public static final Herb ROSEMARY = herb("rosemary", "rosemary_sprig", 0x4FA86E, MapColor.COLOR_GREEN, false);
+    public static final Herb CANNABIS = herb("cannabis", "cannabis_leaf", 0x93B84A, MapColor.PLANT, true);
+    public static final Herb TOBACCO = herb("tobacco", "tobacco_leaf", 0xB06E30, MapColor.COLOR_PINK, true);
+    public static final Herb BELLADONNA = herb("belladonna", "belladonna_berries", 0x5A3470, MapColor.COLOR_BLACK, false);
     public static final List<Herb> HERBS = List.of(SAGE, LAVENDER, CHAMOMILE, ROSEMARY, CANNABIS, TOBACCO, BELLADONNA);
 
     // ----- Varal de Secagem: erva fresca pendurada vira erva seca
@@ -67,8 +78,52 @@ public class Mistech {
     public static final Supplier<BlockEntityType<DryingRackBlockEntity>> DRYING_RACK_BE = BLOCK_ENTITIES.register("drying_rack",
             () -> new BlockEntityType<>(DryingRackBlockEntity::new, DRYING_RACK.get()));
 
+    // ----- Pilão (com o socador junto): até 3 ervas secas viram erva moída (uma erva) ou Mistura de Ervas (várias)
+    public static final DeferredBlock<MortarBlock> MORTAR = BLOCKS.registerBlock("mortar", MortarBlock::new,
+            p -> p.mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> MORTAR_ITEM = ITEMS.registerSimpleBlockItem(MORTAR);
+    public static final Supplier<BlockEntityType<MortarBlockEntity>> MORTAR_BE = BLOCK_ENTITIES.register("mortar",
+            () -> new BlockEntityType<>(MortarBlockEntity::new, MORTAR.get()));
+    public static final DeferredItem<BlendItem> HERB_BLEND = ITEMS.registerItem("herb_blend", BlendItem::new);
+
+    // ----- Incensos (erva moída + graveto + favo de mel) e o Incensário onde queimam
+    public static final List<DeferredItem<Item>> INCENSES = List.of(
+            ITEMS.registerSimpleItem("sage_incense"), ITEMS.registerSimpleItem("lavender_incense"), ITEMS.registerSimpleItem("rosemary_incense"));
+    /** Ervas de cada incenso simples, na mesma ordem de INCENSES. */
+    public static final List<List<Integer>> INCENSE_HERBS = List.of(List.of(0), List.of(1), List.of(3));
+    public static final DeferredItem<BlendItem> BLEND_INCENSE = ITEMS.registerItem("blend_incense", BlendItem::new);
+    public static final DeferredBlock<IncenseHolderBlock> INCENSE_HOLDER = BLOCKS.registerBlock("incense_holder", IncenseHolderBlock::new,
+            p -> p.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion()
+                    .lightLevel(s -> s.getValue(IncenseHolderBlock.LIT) ? 3 : 0));
+    public static final DeferredItem<BlockItem> INCENSE_HOLDER_ITEM = ITEMS.registerSimpleBlockItem(INCENSE_HOLDER);
+    public static final Supplier<BlockEntityType<IncenseHolderBlockEntity>> INCENSE_HOLDER_BE = BLOCK_ENTITIES.register("incense_holder",
+            () -> new BlockEntityType<>(IncenseHolderBlockEntity::new, INCENSE_HOLDER.get()));
+
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
+
+    /** Posição em HERBS da erva seca na pilha, ou -1. */
+    public static int herbIndexOfDried(ItemStack stack) {
+        for (int i = 0; i < HERBS.size(); i++) {
+            if (stack.is(HERBS.get(i).dried())) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** As ervas de um incenso (simples ou de mistura), ou lista vazia se não é incenso. */
+    public static List<Integer> incenseHerbs(ItemStack stack) {
+        if (stack.is(BLEND_INCENSE)) {
+            return stack.getOrDefault(BLEND.get(), List.of());
+        }
+        for (int i = 0; i < INCENSES.size(); i++) {
+            if (stack.is(INCENSES.get(i))) {
+                return INCENSE_HERBS.get(i);
+            }
+        }
+        return List.of();
+    }
 
     /** A versão seca de uma erva fresca, ou null se o item não seca no varal. */
     public static @Nullable Item driedOf(ItemStack stack) {
@@ -80,17 +135,29 @@ public class Mistech {
         return null;
     }
 
+    public static ItemStack withBlend(DeferredItem<? extends Item> item, List<Integer> herbs) {
+        ItemStack s = new ItemStack(item.get());
+        s.set(BLEND.get(), herbs);
+        return s;
+    }
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("mistech", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.mistech"))
             .icon(() -> LAVENDER.product().get().getDefaultInstance())
             .displayItems((params, output) -> {
                 output.accept(PENDULUM);
                 output.accept(DRYING_RACK_ITEM);
+                output.accept(MORTAR_ITEM);
+                output.accept(INCENSE_HOLDER_ITEM);
+                INCENSES.forEach(output::accept);
+                output.accept(withBlend(HERB_BLEND, List.of(0, 1, 3)));   // exemplo: sálvia, lavanda e alecrim
+                output.accept(withBlend(BLEND_INCENSE, List.of(0, 1, 3)));
                 HERBS.forEach(h -> {
-                output.accept(h.wild());
-                output.accept(h.seeds());
-                output.accept(h.product());
-                output.accept(h.dried());
+                    output.accept(h.wild());
+                    output.accept(h.seeds());
+                    output.accept(h.product());
+                    output.accept(h.dried());
+                    output.accept(h.ground());
                 });
             })
             .build());
@@ -100,16 +167,18 @@ public class Mistech {
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
+        COMPONENTS.register(modEventBus);
     }
 
-    private static Herb herb(String name, String product, MapColor color, boolean tall) {
+    private static Herb herb(String name, String product, int color, MapColor mapColor, boolean tall) {
         DeferredBlock<WildHerbBlock> wild = BLOCKS.registerBlock("wild_" + name, WildHerbBlock::new,
-                p -> p.mapColor(color).noCollision().instabreak().sound(SoundType.GRASS)
+                p -> p.mapColor(mapColor).noCollision().instabreak().sound(SoundType.GRASS)
                         .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
         ITEMS.registerSimpleBlockItem(wild);
         DeferredBlock<HerbCropBlock> crop = BLOCKS.registerBlock(name, tall ? HerbCropBlock.Tall::new : HerbCropBlock::new,
-                p -> p.mapColor(color).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
+                p -> p.mapColor(mapColor).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
         DeferredItem<BlockItem> seeds = ITEMS.registerItem(name + "_seeds", p -> new BlockItem(crop.get(), p.useItemDescriptionPrefix()));
-        return new Herb(wild, crop, seeds, ITEMS.registerSimpleItem(product), ITEMS.registerSimpleItem("dried_" + product));
+        return new Herb(name, color, wild, crop, seeds, ITEMS.registerSimpleItem(product), ITEMS.registerSimpleItem("dried_" + product),
+                ITEMS.registerSimpleItem("ground_" + name));
     }
 }

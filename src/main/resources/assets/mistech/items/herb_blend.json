@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/herb_blend",
+    "tints": [
+      {
+        "type": "mistech:blend",
+        "index": -1
+      },
+      {
+        "type": "mistech:blend",
+        "index": 0
+      },
+      {
+        "type": "mistech:blend",
+        "index": 1
+      },
+      {
+        "type": "mistech:blend",
+        "index": 2
+      }
+    ]
+  }
+}

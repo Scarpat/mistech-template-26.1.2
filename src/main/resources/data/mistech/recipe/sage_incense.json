@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mistech:ground_sage",
+    "minecraft:stick",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "mistech:sage_incense",
+    "count": 4
+  }
+}

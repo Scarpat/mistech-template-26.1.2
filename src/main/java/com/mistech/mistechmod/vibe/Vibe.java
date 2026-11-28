@@ -1,6 +1,8 @@
 package com.mistech.mistechmod.vibe;
 
 import com.mistech.mistechmod.herb.HerbCropBlock;
+import com.mistech.mistechmod.herb.IncenseHolderBlock;
+import com.mistech.mistechmod.herb.IncenseHolderBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
 
 import net.minecraft.core.BlockPos;
@@ -28,7 +30,7 @@ public final class Vibe {
     private Vibe() {}
 
     public static int at(Level level, BlockPos pos) {
-        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos);
+        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos) + incense(level, pos);
         return Mth.clamp(vibe, 0, 100);
     }
 
@@ -67,6 +69,18 @@ public final class Vibe {
             score -= 10;
         }
         return score;
+    }
+
+    /** Incenso aceso a até 8 blocos: +15. */
+    static int incense(Level level, BlockPos pos) {
+        int r = IncenseHolderBlockEntity.RADIUS;
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -3, -r), pos.offset(r, 3, r))) {
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof IncenseHolderBlock && s.getValue(IncenseHolderBlock.LIT)) {
+                return 15;
+            }
+        }
+        return 0;
     }
 
     /** Flores, mudas e plantações por perto: +2 cada, até +20. */

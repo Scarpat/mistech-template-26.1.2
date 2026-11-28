@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/ground_chamomile",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16046946
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}

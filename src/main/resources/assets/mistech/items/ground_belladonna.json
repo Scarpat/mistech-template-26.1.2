@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/ground_belladonna",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 5911664
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}

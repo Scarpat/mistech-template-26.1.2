@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "misc",
+  "input": "mistech:herb_blend",
+  "material": [
+    "minecraft:stick",
+    "minecraft:honeycomb"
+  ],
+  "material_count": 2,
+  "result": {
+    "id": "mistech:blend_incense",
+    "count": 4
+  }
+}

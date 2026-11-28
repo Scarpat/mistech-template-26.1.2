@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/sugar",
+    "layer1": "mistech:item/herb_blend_speck_0",
+    "layer2": "mistech:item/herb_blend_speck_1",
+    "layer3": "mistech:item/herb_blend_speck_2"
+  }
+}

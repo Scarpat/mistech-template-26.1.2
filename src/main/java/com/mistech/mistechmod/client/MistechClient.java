@@ -7,6 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 
 /** Só carrega no cliente. */
@@ -17,11 +18,24 @@ public final class MistechClient {
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Mistech.DRYING_RACK_BE.get(), DryingRackRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.MORTAR_BE.get(), MortarRenderer::new);
     }
 
     /** "mistech:vibe": usada pelo modelo do Pêndulo para trocar a cor do cristal. */
     @SubscribeEvent
     static void onRegisterRangeProperties(RegisterRangeSelectItemModelPropertyEvent event) {
         event.register(Identifier.fromNamespaceAndPath(Mistech.MODID, "vibe"), VibeProperty.MAP_CODEC);
+    }
+
+    /** "mistech:blend": cores da Mistura de Ervas e do Incenso de Mistura. */
+    @SubscribeEvent
+    static void onRegisterTints(RegisterColorHandlersEvent.ItemTintSources event) {
+        event.register(Identifier.fromNamespaceAndPath(Mistech.MODID, "blend"), BlendTint.MAP_CODEC);
+    }
+
+    /** Vareta de mistura no Incensário pintada com as cores das ervas. */
+    @SubscribeEvent
+    static void onRegisterBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
+        event.register(java.util.List.of(new HolderBlendTint(0), new HolderBlendTint(1), new HolderBlendTint(2)), Mistech.INCENSE_HOLDER.get());
     }
 }

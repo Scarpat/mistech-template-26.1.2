@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/ground_tobacco",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 11562544
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16777215
+      }
+    ]
+  }
+}
