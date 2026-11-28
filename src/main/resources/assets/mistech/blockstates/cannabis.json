@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "mistech:block/cannabis_age0"
+    },
+    "age=1": {
+      "model": "mistech:block/cannabis_age1"
+    },
+    "age=2": {
+      "model": "mistech:block/cannabis_age2"
+    },
+    "age=3": {
+      "model": "mistech:block/cannabis_age3"
+    },
+    "age=4": {
+      "model": "mistech:block/cannabis_age4"
+    },
+    "age=5": {
+      "model": "mistech:block/cannabis_age5"
+    },
+    "age=6": {
+      "model": "mistech:block/cannabis_age6"
+    },
+    "age=7": {
+      "model": "mistech:block/cannabis_age7"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_savanna",
+  "features": "mistech:wild_sage",
+  "step": "vegetal_decoration"
+}

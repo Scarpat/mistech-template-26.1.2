@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:cherry_grove"
+  ],
+  "features": "mistech:wild_lavender",
+  "step": "vegetal_decoration"
+}

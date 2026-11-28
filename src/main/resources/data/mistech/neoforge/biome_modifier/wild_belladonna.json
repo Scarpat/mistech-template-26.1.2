@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "features": "mistech:wild_belladonna",
+  "step": "vegetal_decoration"
+}
