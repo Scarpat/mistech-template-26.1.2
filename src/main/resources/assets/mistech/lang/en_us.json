@@ -27,5 +27,13 @@
   "block.mistech.wild_belladonna": "Wild Belladonna",
   "block.mistech.belladonna": "Belladonna Crop",
   "item.mistech.belladonna_seeds": "Belladonna Seeds",
-  "item.mistech.belladonna_berries": "Belladonna Berries"
+  "item.mistech.belladonna_berries": "Belladonna Berries",
+  "item.mistech.dried_sage_leaf": "Dried Sage Leaf",
+  "item.mistech.dried_lavender_flower": "Dried Lavender Flower",
+  "item.mistech.dried_chamomile_flower": "Dried Chamomile Flower",
+  "item.mistech.dried_rosemary_sprig": "Dried Rosemary Sprig",
+  "item.mistech.dried_cannabis_leaf": "Dried Cannabis Leaf",
+  "item.mistech.dried_tobacco_leaf": "Dried Tobacco Leaf",
+  "item.mistech.dried_belladonna_berries": "Dried Belladonna Berries",
+  "block.mistech.drying_rack": "Drying Rack"
 }

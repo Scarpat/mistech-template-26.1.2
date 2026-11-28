@@ -27,5 +27,13 @@
   "block.mistech.wild_belladonna": "Beladona Silvestre",
   "block.mistech.belladonna": "Plantação de Beladona",
   "item.mistech.belladonna_seeds": "Sementes de Beladona",
-  "item.mistech.belladonna_berries": "Bagas de Beladona"
+  "item.mistech.belladonna_berries": "Bagas de Beladona",
+  "item.mistech.dried_sage_leaf": "Folha de Sálvia Seca",
+  "item.mistech.dried_lavender_flower": "Flor de Lavanda Seca",
+  "item.mistech.dried_chamomile_flower": "Flor de Camomila Seca",
+  "item.mistech.dried_rosemary_sprig": "Ramo de Alecrim Seco",
+  "item.mistech.dried_cannabis_leaf": "Folha de Maconha Seca",
+  "item.mistech.dried_tobacco_leaf": "Folha de Tabaco Seca",
+  "item.mistech.dried_belladonna_berries": "Bagas de Beladona Secas",
+  "block.mistech.drying_rack": "Varal de Secagem"
 }

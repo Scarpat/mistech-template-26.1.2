@@ -1,0 +1,672 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "wall": "false",
+            "left": "false"
+          },
+          {
+            "facing": "north",
+            "wall": "false",
+            "post_above_left": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_left"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "wall": "false",
+            "right": "false"
+          },
+          {
+            "facing": "north",
+            "wall": "false",
+            "post_above_right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_right"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "wall": "false",
+            "left": "false",
+            "post_below_left": "false"
+          },
+          {
+            "facing": "north",
+            "wall": "false",
+            "post_above_left": "true",
+            "post_below_left": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_left"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "wall": "false",
+            "right": "false",
+            "post_below_right": "false"
+          },
+          {
+            "facing": "north",
+            "wall": "false",
+            "post_above_right": "true",
+            "post_below_right": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "left": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "wall": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_right"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "wall": "false",
+            "left": "false"
+          },
+          {
+            "facing": "east",
+            "wall": "false",
+            "post_above_left": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "wall": "false",
+            "right": "false"
+          },
+          {
+            "facing": "east",
+            "wall": "false",
+            "post_above_right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "wall": "false",
+            "left": "false",
+            "post_below_left": "false"
+          },
+          {
+            "facing": "east",
+            "wall": "false",
+            "post_above_left": "true",
+            "post_below_left": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "wall": "false",
+            "right": "false",
+            "post_below_right": "false"
+          },
+          {
+            "facing": "east",
+            "wall": "false",
+            "post_above_right": "true",
+            "post_below_right": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "left": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "wall": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "wall": "false",
+            "left": "false"
+          },
+          {
+            "facing": "south",
+            "wall": "false",
+            "post_above_left": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "wall": "false",
+            "right": "false"
+          },
+          {
+            "facing": "south",
+            "wall": "false",
+            "post_above_right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "wall": "false",
+            "left": "false",
+            "post_below_left": "false"
+          },
+          {
+            "facing": "south",
+            "wall": "false",
+            "post_above_left": "true",
+            "post_below_left": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "wall": "false",
+            "right": "false",
+            "post_below_right": "false"
+          },
+          {
+            "facing": "south",
+            "wall": "false",
+            "post_above_right": "true",
+            "post_below_right": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "left": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "wall": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "wall": "false",
+            "left": "false"
+          },
+          {
+            "facing": "west",
+            "wall": "false",
+            "post_above_left": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "wall": "false",
+            "right": "false"
+          },
+          {
+            "facing": "west",
+            "wall": "false",
+            "post_above_right": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_post_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "wall": "false",
+            "left": "false",
+            "post_below_left": "false"
+          },
+          {
+            "facing": "west",
+            "wall": "false",
+            "post_above_left": "true",
+            "post_below_left": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "wall": "false",
+            "right": "false",
+            "post_below_right": "false"
+          },
+          {
+            "facing": "west",
+            "wall": "false",
+            "post_above_right": "true",
+            "post_below_right": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_foot_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_rope_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "left": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_rope_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "left": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "wall": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "mistech:block/drying_rack_wall_bracket_right",
+        "y": 270
+      }
+    }
+  ]
+}
