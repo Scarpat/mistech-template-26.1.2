@@ -35,5 +35,11 @@
   "item.mistech.dried_cannabis_leaf": "Dried Cannabis Leaf",
   "item.mistech.dried_tobacco_leaf": "Dried Tobacco Leaf",
   "item.mistech.dried_belladonna_berries": "Dried Belladonna Berries",
-  "block.mistech.drying_rack": "Drying Rack"
+  "block.mistech.drying_rack": "Drying Rack",
+  "item.mistech.pendulum": "Pendulum",
+  "vibe.mistech.feel.0": "The air feels heavy. Something here is out of tune.",
+  "vibe.mistech.feel.1": "The Vibe is faint around here.",
+  "vibe.mistech.feel.2": "The Vibe is calm, neither good nor bad.",
+  "vibe.mistech.feel.3": "A good Vibe flows through this place.",
+  "vibe.mistech.feel.4": "This place hums! Everything here is in harmony."
 }

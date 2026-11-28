@@ -14,6 +14,7 @@ import com.mistech.mistechmod.herb.DryingRackBlock;
 import com.mistech.mistechmod.herb.DryingRackBlockEntity;
 import com.mistech.mistechmod.herb.HerbCropBlock;
 import com.mistech.mistechmod.herb.WildHerbBlock;
+import com.mistech.mistechmod.vibe.PendulumItem;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -66,6 +67,9 @@ public class Mistech {
     public static final Supplier<BlockEntityType<DryingRackBlockEntity>> DRYING_RACK_BE = BLOCK_ENTITIES.register("drying_rack",
             () -> new BlockEntityType<>(DryingRackBlockEntity::new, DRYING_RACK.get()));
 
+    // ----- Pêndulo: sente a Vibe do lugar
+    public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
+
     /** A versão seca de uma erva fresca, ou null se o item não seca no varal. */
     public static @Nullable Item driedOf(ItemStack stack) {
         for (Herb h : HERBS) {
@@ -80,6 +84,7 @@ public class Mistech {
             .title(Component.translatable("itemGroup.mistech"))
             .icon(() -> LAVENDER.product().get().getDefaultInstance())
             .displayItems((params, output) -> {
+                output.accept(PENDULUM);
                 output.accept(DRYING_RACK_ITEM);
                 HERBS.forEach(h -> {
                 output.accept(h.wild());
