@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mistech:item/blend_incense",
+    "model": "mistech:item/incense",
     "tints": [
       {
         "type": "minecraft:constant",

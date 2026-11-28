@@ -86,12 +86,9 @@ public class Mistech {
             () -> new BlockEntityType<>(MortarBlockEntity::new, MORTAR.get()));
     public static final DeferredItem<BlendItem> HERB_BLEND = ITEMS.registerItem("herb_blend", BlendItem::new);
 
-    // ----- Incensos (erva moída + graveto + favo de mel) e o Incensário onde queimam
-    public static final List<DeferredItem<Item>> INCENSES = List.of(
-            ITEMS.registerSimpleItem("sage_incense"), ITEMS.registerSimpleItem("lavender_incense"), ITEMS.registerSimpleItem("rosemary_incense"));
-    /** Ervas de cada incenso simples, na mesma ordem de INCENSES. */
-    public static final List<List<Integer>> INCENSE_HERBS = List.of(List.of(0), List.of(1), List.of(3));
-    public static final DeferredItem<BlendItem> BLEND_INCENSE = ITEMS.registerItem("blend_incense", BlendItem::new);
+    // ----- Incenso (erva moída ou mistura + graveto + favo de mel) e o Incensário onde queima
+    /** Incenso: guarda as ervas no componente mistech:blend. Uma erva = incenso puro; varias = incenso de mistura. */
+    public static final DeferredItem<BlendItem> INCENSE = ITEMS.registerItem("incense", BlendItem::new);
     public static final DeferredBlock<IncenseHolderBlock> INCENSE_HOLDER = BLOCKS.registerBlock("incense_holder", IncenseHolderBlock::new,
             p -> p.mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion()
                     .lightLevel(s -> s.getValue(IncenseHolderBlock.LIT) ? 3 : 0));
@@ -114,15 +111,7 @@ public class Mistech {
 
     /** As ervas de um incenso (simples ou de mistura), ou lista vazia se não é incenso. */
     public static List<Integer> incenseHerbs(ItemStack stack) {
-        if (stack.is(BLEND_INCENSE)) {
-            return stack.getOrDefault(BLEND.get(), List.of());
-        }
-        for (int i = 0; i < INCENSES.size(); i++) {
-            if (stack.is(INCENSES.get(i))) {
-                return INCENSE_HERBS.get(i);
-            }
-        }
-        return List.of();
+        return stack.is(INCENSE) ? stack.getOrDefault(BLEND.get(), List.of()) : List.of();
     }
 
     /** A versão seca de uma erva fresca, ou null se o item não seca no varal. */
@@ -149,9 +138,11 @@ public class Mistech {
                 output.accept(DRYING_RACK_ITEM);
                 output.accept(MORTAR_ITEM);
                 output.accept(INCENSE_HOLDER_ITEM);
-                INCENSES.forEach(output::accept);
+                for (int i = 0; i < HERBS.size(); i++) {
+                    output.accept(withBlend(INCENSE, List.of(i)));
+                }
                 output.accept(withBlend(HERB_BLEND, List.of(0, 1, 3)));   // exemplo: sálvia, lavanda e alecrim
-                output.accept(withBlend(BLEND_INCENSE, List.of(0, 1, 3)));
+                output.accept(withBlend(INCENSE, List.of(0, 1, 3)));
                 HERBS.forEach(h -> {
                     output.accept(h.wild());
                     output.accept(h.seeds());

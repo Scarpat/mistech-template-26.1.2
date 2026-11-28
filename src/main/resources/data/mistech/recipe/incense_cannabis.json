@@ -2,12 +2,17 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "mistech:ground_lavender",
+    "mistech:ground_cannabis",
     "minecraft:stick",
     "minecraft:honeycomb"
   ],
   "result": {
-    "id": "mistech:lavender_incense",
-    "count": 4
+    "id": "mistech:incense",
+    "count": 4,
+    "components": {
+      "mistech:blend": [
+        4
+      ]
+    }
   }
 }

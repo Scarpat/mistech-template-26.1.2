@@ -99,19 +99,22 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity, Mo
             pose.popPose();
         }
         if (!state.pestle.isEmpty()) {
-            // socador 3D (models/block/mortar_pestle.json): a ponta fica no fundo da tigela.
-            // Parado, encosta na borda; moendo, a ponta segue o mouse e o cabo inclina para fora.
+            // socador 3D (models/block/mortar_pestle.json). Gira em torno do centro da cabeça de pedra, que fica
+            // no fundo da tigela: assim a cabeça nunca atravessa a parede, só o cabo inclina para fora.
+            // Parado, encosta na borda; moendo, a cabeça segue o mouse (raio limitado em GrindClient).
+            float headCenter = 1.5F / 16F;
             pose.pushPose();
-            pose.translate(0.5F + state.pestleX, 1F / 16F, 0.5F + state.pestleZ);
+            pose.translate(0.5F + state.pestleX, 1F / 16F + headCenter, 0.5F + state.pestleZ);
             if (state.grinding) {
                 float r = Mth.sqrt(state.pestleX * state.pestleX + state.pestleZ * state.pestleZ);
                 if (r > 0.001F) {
-                    pose.mulPose(Axis.of(new org.joml.Vector3f(state.pestleZ / r, 0, -state.pestleX / r)).rotationDegrees(r / 0.17F * 22F));
+                    float tilt = r / GrindClient.MAX_OFFSET * 18F;
+                    pose.mulPose(Axis.of(new org.joml.Vector3f(state.pestleZ / r, 0, -state.pestleX / r)).rotationDegrees(tilt));
                 }
             } else {
-                pose.mulPose(Axis.ZP.rotationDegrees(-24F));
+                pose.mulPose(Axis.ZP.rotationDegrees(-20F));
             }
-            pose.translate(0F, 0.5F, 0F); // o modelo vem centrado; sobe meio bloco para a ponta ficar na origem
+            pose.translate(0F, 0.5F - headCenter, 0F); // o modelo vem centrado: põe o centro da cabeça na origem
             state.pestle.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }

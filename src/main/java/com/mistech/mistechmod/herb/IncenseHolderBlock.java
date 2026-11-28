@@ -44,14 +44,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class IncenseHolderBlock extends BaseEntityBlock {
     public static final MapCodec<IncenseHolderBlock> CODEC = simpleCodec(IncenseHolderBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    /** 0 = vazio; 1..3 = incenso simples (posição em Mistech.INCENSES mais 1); 4 = incenso de mistura. */
-    public static final IntegerProperty INCENSE = IntegerProperty.create("incense", 0, 4);
+    /** Tem incenso encaixado. Quais ervas ficam no block entity (a vareta é pintada com as cores delas). */
+    public static final BooleanProperty INCENSE = BooleanProperty.create("incense");
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 3, 15);
 
     public IncenseHolderBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.EAST).setValue(INCENSE, 0).setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.EAST).setValue(INCENSE, false).setValue(LIT, false));
     }
 
     @Override
@@ -67,19 +67,17 @@ public class IncenseHolderBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hitResult) {
-        if (!Mistech.incenseHerbs(stack).isEmpty() && state.getValue(INCENSE) == 0) {
+        if (!Mistech.incenseHerbs(stack).isEmpty() && !state.getValue(INCENSE)) {
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IncenseHolderBlockEntity holder) {
-                int model = stack.is(Mistech.BLEND_INCENSE) ? 4 : Mistech.INCENSES.indexOf(Mistech.INCENSES.stream()
-                        .filter(stack::is).findFirst().orElseThrow()) + 1;
                 holder.setIncense(stack.copyWithCount(1));
-                level.setBlock(pos, state.setValue(INCENSE, model), 3);
+                level.setBlock(pos, state.setValue(INCENSE, true), 3);
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.5F);
             }
             return InteractionResult.SUCCESS;
         }
         boolean lighter = stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.FIRE_CHARGE);
-        if (lighter && state.getValue(INCENSE) > 0 && !state.getValue(LIT)) {
+        if (lighter && state.getValue(INCENSE) && !state.getValue(LIT)) {
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IncenseHolderBlockEntity holder) {
                 level.setBlock(pos, state.setValue(LIT, true), 3);
                 holder.light();
@@ -98,12 +96,11 @@ public class IncenseHolderBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        int incense = state.getValue(INCENSE);
-        if (incense == 0 || state.getValue(LIT)) {
+        if (!state.getValue(INCENSE) || state.getValue(LIT)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof IncenseHolderBlockEntity holder) {
-            level.setBlock(pos, state.setValue(INCENSE, 0), 3);
+            level.setBlock(pos, state.setValue(INCENSE, false), 3);
             ItemStack back = holder.takeIncense();
             if (!back.isEmpty() && !player.getInventory().add(back)) {
                 player.drop(back, false);

@@ -22,3 +22,7 @@ Misticismo, vibes hippie, magia e máquinas.
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# Camera.setPosition publico (modo de moagem do Pilao)
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"

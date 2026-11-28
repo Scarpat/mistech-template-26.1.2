@@ -7,7 +7,12 @@
     "minecraft:honeycomb"
   ],
   "result": {
-    "id": "mistech:rosemary_incense",
-    "count": 4
+    "id": "mistech:incense",
+    "count": 4,
+    "components": {
+      "mistech:blend": [
+        3
+      ]
+    }
   }
 }

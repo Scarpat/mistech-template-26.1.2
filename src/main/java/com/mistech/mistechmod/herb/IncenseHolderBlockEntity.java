@@ -93,7 +93,7 @@ public class IncenseHolderBlockEntity extends BlockEntity {
         }
         if (--holder.burn <= 0) {
             holder.incense = ItemStack.EMPTY;
-            level.setBlock(pos, state.setValue(IncenseHolderBlock.LIT, false).setValue(IncenseHolderBlock.INCENSE, 0), 3);
+            level.setBlock(pos, state.setValue(IncenseHolderBlock.LIT, false).setValue(IncenseHolderBlock.INCENSE, false), 3);
             return;
         }
         holder.setChanged();
@@ -102,7 +102,9 @@ public class IncenseHolderBlockEntity extends BlockEntity {
         }
     }
 
+    /** Incenso puro (uma erva) age mais forte; a mistura soma os efeitos de todas as ervas, cada um mais fraco. */
     static void applyHerbs(ServerLevel level, AABB area, List<Integer> herbs) {
+        int amp = herbs.size() == 1 ? 1 : 0;
         for (int herb : herbs) {
             switch (herb) {
                 case 0 -> { // sálvia: limpeza
@@ -114,12 +116,12 @@ public class IncenseHolderBlockEntity extends BlockEntity {
                         }
                     }
                 }
-                case 1 -> players(level, area, new MobEffectInstance(MobEffects.REGENERATION, 100, 0, true, true));
-                case 2 -> monsters(level, area, new MobEffectInstance(MobEffects.SLOWNESS, 60, 1, true, true));
-                case 3 -> players(level, area, new MobEffectInstance(MobEffects.HASTE, 200, 0, true, true));
+                case 1 -> players(level, area, new MobEffectInstance(MobEffects.REGENERATION, 100, amp, true, true));
+                case 2 -> monsters(level, area, new MobEffectInstance(MobEffects.SLOWNESS, 60, 1 + amp, true, true));
+                case 3 -> players(level, area, new MobEffectInstance(MobEffects.HASTE, 200, amp, true, true));
                 case 4 -> players(level, area, new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, true));
-                case 5 -> players(level, area, new MobEffectInstance(MobEffects.LUCK, 200, 0, true, true));
-                case 6 -> monsters(level, area.inflate(8), new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
+                case 5 -> players(level, area, new MobEffectInstance(MobEffects.LUCK, 200, amp, true, true));
+                case 6 -> monsters(level, area.inflate(8 + amp * 8), new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));
                 default -> { }
             }
         }

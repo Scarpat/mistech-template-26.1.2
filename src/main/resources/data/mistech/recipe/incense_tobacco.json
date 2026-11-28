@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mistech:ground_tobacco",
+    "minecraft:stick",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "mistech:incense",
+    "count": 4,
+    "components": {
+      "mistech:blend": [
+        5
+      ]
+    }
+  }
+}

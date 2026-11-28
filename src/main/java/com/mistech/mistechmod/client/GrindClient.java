@@ -33,6 +33,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 public final class GrindClient {
     private static final double STROKE_ANGLE = Math.PI * 2 / 3;
     private static final float CURSOR_SPEED = 0.025F;
+    /** Quanto a cabeça do socador anda a partir do centro, em blocos: parede interna 3,5 px menos meia cabeça (1,5 px). */
+    public static final float MAX_OFFSET = 1.8F / 16F;
 
     private static @Nullable BlockPos active;
     private static float anchorYaw, anchorPitch;
@@ -77,7 +79,7 @@ public final class GrindClient {
         float yaw = anchorYaw * Mth.DEG_TO_RAD;
         float fx = -Mth.sin(yaw), fz = Mth.cos(yaw);   // para frente (longe do jogador)
         float rx = -fz, rz = fx;                       // para a direita da tela
-        float r = 0.17F;
+        float r = MAX_OFFSET;
         return new float[]{(rx * cursorX - fx * cursorY) * r, (rz * cursorX - fz * cursorY) * r};
     }
 
@@ -98,21 +100,45 @@ public final class GrindClient {
             p.yRotO = anchorYaw;
             p.xRotO = anchorPitch;
         }
-        Vec3 eye = p.getEyePosition((float) event.getPartialTick());
-        Vec3 d = new Vec3(active.getX() + 0.5, active.getY() + 0.3, active.getZ() + 0.5).subtract(eye);
+        Vec3 d = bowlCenter().subtract(cameraPos(p, (float) event.getPartialTick()));
         float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90F;
         float pitch = (float) (-Mth.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * Mth.RAD_TO_DEG);
-        float t = zoom * zoom * (3 - 2 * zoom);
+        float t = smoothZoom();
         event.setYaw(Mth.rotLerp(t, event.getYaw(), yaw));
         event.setPitch(Mth.lerp(t, event.getPitch(), pitch));
     }
 
+    /**
+     * A câmera voa até um ponto acima do pilão, do lado de quem está moendo, e olha para dentro da tigela
+     * (funciona com o pilão em qualquer altura). O evento de FOV roda logo depois de o jogo posicionar a câmera,
+     * então é aqui que a posição é trocada (Camera.setPosition fica público pelo accesstransformer.cfg).
+     */
     @SubscribeEvent
     static void onFov(ViewportEvent.ComputeFov event) {
-        if (active != null) {
-            float t = zoom * zoom * (3 - 2 * zoom);
-            event.setFOV(Mth.lerp(t, event.getFOV(), event.getFOV() * 0.55F));
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (active == null || p == null) {
+            return;
         }
+        event.getCamera().setPosition(cameraPos(p, (float) event.getPartialTick()));
+        event.setFOV(Mth.lerp(smoothZoom(), event.getFOV(), event.getFOV() * 0.85F));
+    }
+
+    private static float smoothZoom() {
+        return zoom * zoom * (3 - 2 * zoom);
+    }
+
+    private static Vec3 bowlCenter() {
+        return new Vec3(active.getX() + 0.5, active.getY() + 0.15, active.getZ() + 0.5);
+    }
+
+    /** Entre o olho do jogador e o ponto de vista do pilão, conforme a transição. */
+    private static Vec3 cameraPos(LocalPlayer p, float partialTick) {
+        Vec3 eye = p.getEyePosition(partialTick);
+        Vec3 bowl = bowlCenter();
+        Vec3 toPlayer = new Vec3(eye.x - bowl.x, 0, eye.z - bowl.z);
+        toPlayer = toPlayer.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : toPlayer.normalize();
+        Vec3 view = bowl.add(toPlayer.scale(0.45)).add(0, 0.85, 0); // um pouco ao lado, bem acima: vê o fundo
+        return eye.lerp(view, smoothZoom());
     }
 
     private static void moveCursor(float dx, float dy) {
