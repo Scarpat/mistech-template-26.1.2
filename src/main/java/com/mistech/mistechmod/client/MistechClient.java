@@ -20,6 +20,13 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.DRYING_RACK_BE.get(), DryingRackRenderer::new);
         event.registerBlockEntityRenderer(Mistech.MORTAR_BE.get(), MortarRenderer::new);
         event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.ROLLING_MAT_BE.get(), RollingMatRenderer::new);
+    }
+
+    /** Baseado e charuto: inclinados na mão e levados até a boca ao tragar. */
+    @SubscribeEvent
+    static void onClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        event.registerItem(new SmokeHandExtension(), Mistech.JOINT.get(), Mistech.CIGAR.get());
     }
 
     /** "mistech:vibe": usada pelo modelo do Pêndulo para trocar a cor do cristal. */

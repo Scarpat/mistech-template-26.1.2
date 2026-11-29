@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mistech:item/hemp_paper",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 14281388
+      }
+    ]
+  }
+}

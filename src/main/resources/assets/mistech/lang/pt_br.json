@@ -100,5 +100,18 @@
   "item.mistech.clay_cup": "Xícara de Barro",
   "item.mistech.water_cup": "Xícara com Água",
   "item.mistech.tea_cup": "Xícara de Chá",
-  "block.mistech.cup": "Xícara de Barro"
+  "block.mistech.cup": "Xícara de Barro",
+  "block.mistech.rolling_mat": "Esteira de Bolar",
+  "item.mistech.hemp_paper": "Papel de Cânhamo",
+  "item.mistech.joint": "Baseado",
+  "item.mistech.cigar": "Charuto",
+  "item.mistech.smoke.lit": "Aceso: %s tragadas (segure o botão direito)",
+  "item.mistech.smoke.unlit": "Apagado: pederneira ou carga de fogo na outra mão + botão direito",
+  "mistech.smoke.need_fire": "Precisa de fogo: pederneira ou carga de fogo na outra mão.",
+  "mistech.roll.done": "Bolado!",
+  "mistech.roll.no_wrapper": "Estenda antes um Papel de Cânhamo ou uma Folha de Tabaco Seca na esteira.",
+  "mistech.roll.no_filling": "Coloque erva moída ou Mistura de Ervas em cima.",
+  "mistech.roll.hint.grab": "Leve a mão até o alvo verde (ponta da esquerda) e segure o botão esquerdo  •  Shift para sair",
+  "mistech.roll.hint.drag": "Segurando, arraste o mouse para a direita até o outro alvo",
+  "mistech.roll.miss": "Pegue o papel pela ponta da esquerda, no alvo verde"
 }

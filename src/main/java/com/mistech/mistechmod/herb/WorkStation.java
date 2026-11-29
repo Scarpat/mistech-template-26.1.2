@@ -27,4 +27,9 @@ public interface WorkStation {
     String hintKey();
 
     String doneKey();
+
+    /** Em vez de girar em círculos: segurar o botão esquerdo numa ponta e arrastar até a outra. */
+    default boolean dragMode() {
+        return false;
+    }
 }

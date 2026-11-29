@@ -100,5 +100,18 @@
   "item.mistech.clay_cup": "Clay Cup",
   "item.mistech.water_cup": "Cup of Water",
   "item.mistech.tea_cup": "Cup of Tea",
-  "block.mistech.cup": "Clay Cup"
+  "block.mistech.cup": "Clay Cup",
+  "block.mistech.rolling_mat": "Rolling Mat",
+  "item.mistech.hemp_paper": "Hemp Paper",
+  "item.mistech.joint": "Joint",
+  "item.mistech.cigar": "Cigar",
+  "item.mistech.smoke.lit": "Lit: %s puffs left (hold right click)",
+  "item.mistech.smoke.unlit": "Unlit: flint and steel or fire charge in the other hand + right click",
+  "mistech.smoke.need_fire": "Needs fire: flint and steel or a fire charge in the other hand.",
+  "mistech.roll.done": "Rolled!",
+  "mistech.roll.no_wrapper": "Lay a Hemp Paper or a Dried Tobacco Leaf on the mat first.",
+  "mistech.roll.no_filling": "Put ground herbs or an Herb Blend on top.",
+  "mistech.roll.hint.grab": "Move your hand to the green target (left edge) and hold left click  •  Shift to leave",
+  "mistech.roll.hint.drag": "Keep holding and drag the mouse right to the other target",
+  "mistech.roll.miss": "Grab the paper by the left edge, on the green target"
 }

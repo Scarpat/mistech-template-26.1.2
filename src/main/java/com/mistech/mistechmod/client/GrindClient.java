@@ -42,6 +42,9 @@ public final class GrindClient {
     private static boolean useReleased;
     private static int ticks;
     private static long lastSent;
+    private static boolean attackHeld;
+    private static boolean holdAfterExit;      // saiu segurando o botão esquerdo: ignora até soltar
+    private static boolean dragging;            // modo de arrastar (esteira): segurando a ponta
 
     private GrindClient() {}
 
@@ -58,10 +61,14 @@ public final class GrindClient {
         swirl = 0;
         zoom = 0;
         useReleased = false;
+        dragging = false;
         ticks = 0;
     }
 
     public static void stop() {
+        if (active != null && Minecraft.getInstance().options.keyAttack.isDown()) {
+            holdAfterExit = true; // ainda segurando o esquerdo: não quebrar a esteira ao sair
+        }
         active = null;
     }
 
@@ -88,6 +95,30 @@ public final class GrindClient {
         float rx = -fz, rz = fx;                       // para a direita da tela
         float r = reach;
         return new float[]{(rx * cursorX - fx * cursorY) * r, (rz * cursorX - fz * cursorY) * r};
+    }
+
+    /** Modo de arrastar: segurando a ponta do papel agora. */
+    public static boolean isDragging() {
+        return active != null && dragging;
+    }
+
+    /** Modo de arrastar: cursor (a mão) sobre a esteira, -1..1; y = 1 perto do jogador, -1 longe. */
+    public static float cursorX() {
+        return cursorX;
+    }
+
+    public static float cursorY() {
+        return cursorY;
+    }
+
+    /** A ponta da esquerda do papel, onde se pega para enrolar. */
+    public static boolean onGrabSpot() {
+        return cursorX < -0.5F && Math.abs(cursorY) < 0.45F;
+    }
+
+    /** Para onde o jogador olhava ao começar (graus), para virar a esteira de frente para ele. */
+    public static float anchorYaw() {
+        return anchorYaw;
     }
 
     // ----- mouse vira cursor; câmera olha para o pilão
@@ -155,6 +186,19 @@ public final class GrindClient {
     }
 
     private static void moveCursor(float dx, float dy) {
+        WorkStation st = station();
+        if (st != null && st.dragMode()) {
+            // a mão anda livre sobre a esteira; segurando a ponta, só da esquerda para a direita (o rolinho vai junto)
+            cursorX = Mth.clamp(cursorX + dx, -1F, 1F);
+            if (!dragging) {
+                cursorY = Mth.clamp(cursorY + dy, -1F, 1F);
+            }
+            if (dragging && cursorX >= 0.9F) {
+                dragging = false; // chegou na ponta da direita: solta; para a próxima, pegar de novo na da esquerda
+                stroke();
+            }
+            return;
+        }
         cursorX += dx;
         cursorY += dy;
         float r = Mth.sqrt(cursorX * cursorX + cursorY * cursorY);
@@ -198,6 +242,9 @@ public final class GrindClient {
     static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
+        if (holdAfterExit && !mc.options.keyAttack.isDown()) {
+            holdAfterExit = false;
+        }
         if (active == null) {
             return;
         }
@@ -215,6 +262,29 @@ public final class GrindClient {
         if (!mc.options.keyUse.isDown()) {
             useReleased = true;
         }
+        if (st.dragMode()) {
+            boolean wasDragging = dragging;
+            boolean down = mc.options.keyAttack.isDown();
+            if (down && !attackHeld) {
+                if (onGrabSpot()) {
+                    dragging = true; // pegou na ponta da esquerda
+                    cursorY = 0;
+                } else {
+                    mc.gui.setOverlayMessage(Component.translatable("mistech.roll.miss"), false);
+                    ticks = 1; // a dica normal volta daqui a pouco
+                }
+            } else if (!down) {
+                dragging = false;
+            }
+            attackHeld = down;
+            if (wasDragging != dragging) {
+                ticks = 0; // a dica muda na hora: "pegue a ponta" / "arraste para frente"
+            }
+            if (ticks++ % 30 == 0) {
+                mc.gui.setOverlayMessage(Component.translatable(st.hintKey() + (dragging ? ".drag" : ".grab")), false);
+            }
+            return;
+        }
         if (ticks++ % 40 == 0) {
             mc.gui.setOverlayMessage(Component.translatable(st.hintKey()), false);
         }
@@ -223,6 +293,11 @@ public final class GrindClient {
     /** No modo de moagem os cliques não quebram nem usam nada; um novo clique direito sai. */
     @SubscribeEvent
     static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
+        if (active == null && holdAfterExit && event.isAttack()) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            return;
+        }
         if (active == null) {
             return;
         }

@@ -15,6 +15,9 @@ import com.mistech.mistechmod.herb.IncenseHolderBlockEntity;
 import com.mistech.mistechmod.herb.MortarBlock;
 import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
+import com.mistech.mistechmod.smoke.RollingMatBlock;
+import com.mistech.mistechmod.smoke.RollingMatBlockEntity;
+import com.mistech.mistechmod.smoke.SmokeItem;
 import com.mistech.mistechmod.tea.CupBlock;
 import com.mistech.mistechmod.tea.CupBlockEntity;
 import com.mistech.mistechmod.tea.CupItem;
@@ -132,6 +135,19 @@ public class Mistech {
     public static final DeferredItem<CupItem> TEA_CUP = ITEMS.registerItem("tea_cup", p -> new CupItem(CUP.get(), p, 2),
             p -> p.stacksTo(16).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(CLAY_CUP.get()));
 
+    // ----- Fumo: Esteira de Bolar (modo "mãos à obra") faz Baseado (papel de cânhamo) e Charuto (folha de tabaco)
+    /** Tragadas que faltam num baseado/charuto aceso (sem o componente = apagado). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PUFFS = COMPONENTS.registerComponentType("puffs",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredItem<Item> HEMP_PAPER = ITEMS.registerSimpleItem("hemp_paper");
+    public static final DeferredBlock<RollingMatBlock> ROLLING_MAT = BLOCKS.registerBlock("rolling_mat", RollingMatBlock::new,
+            p -> p.mapColor(MapColor.COLOR_YELLOW).strength(0.3F).sound(SoundType.BAMBOO).noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final DeferredItem<BlockItem> ROLLING_MAT_ITEM = ITEMS.registerSimpleBlockItem(ROLLING_MAT);
+    public static final Supplier<BlockEntityType<RollingMatBlockEntity>> ROLLING_MAT_BE = BLOCK_ENTITIES.register("rolling_mat",
+            () -> new BlockEntityType<>(RollingMatBlockEntity::new, ROLLING_MAT.get()));
+    public static final DeferredItem<SmokeItem> JOINT = ITEMS.registerItem("joint", SmokeItem::new, p -> p.stacksTo(16));
+    public static final DeferredItem<SmokeItem> CIGAR = ITEMS.registerItem("cigar", SmokeItem::new, p -> p.stacksTo(16));
+
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
 
@@ -178,6 +194,10 @@ public class Mistech {
                 output.accept(UNFIRED_CLAY_CUP);
                 output.accept(CLAY_CUP);
                 output.accept(WATER_CUP);
+                output.accept(ROLLING_MAT_ITEM);
+                output.accept(HEMP_PAPER);
+                output.accept(withBlend(JOINT, List.of(4)));
+                output.accept(withBlend(CIGAR, List.of(5)));
                 for (int i = 0; i < HERBS.size(); i++) {
                     output.accept(withBlend(INCENSE, List.of(i)));
                 }

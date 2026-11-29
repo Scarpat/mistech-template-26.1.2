@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC"
+  ],
+  "key": {
+    "C": "mistech:dried_cannabis_leaf"
+  },
+  "result": {
+    "id": "mistech:hemp_paper",
+    "count": 3
+  }
+}
