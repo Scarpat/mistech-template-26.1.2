@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import com.mistech.mistechmod.Mistech;
+import com.mistech.mistechmod.gnome.GnomeEntity;
 import com.mistech.mistechmod.tea.TeaIngredients;
 
 import net.minecraft.ChatFormatting;
@@ -118,6 +119,15 @@ public class SmokeItem extends Item {
             }
             level.playSound(null, player.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.15F, 1.8F);
             int left = stack.getOrDefault(Mistech.PUFFS.get(), 1) - 1;
+            // um gnomo por perto pode roubar a próxima tragada (só quem está com Visão vê quem foi)
+            List<GnomeEntity> gnomes = server.getEntitiesOfClass(GnomeEntity.class, player.getBoundingBox().inflate(5));
+            if (left > 0 && !gnomes.isEmpty() && server.getRandom().nextFloat() < 0.35F) {
+                GnomeEntity thief = gnomes.get(0);
+                left--;
+                thief.giggle();
+                server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, thief.getX(), thief.getY() + 0.9, thief.getZ(), 4, 0.1, 0.1, 0.1, 0.01);
+                player.sendOverlayMessage(Component.translatable("mistech.gnome.stole_puff"));
+            }
             if (left <= 0) {
                 stack.consume(1, player);
             } else {

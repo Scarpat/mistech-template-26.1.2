@@ -21,6 +21,12 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.MORTAR_BE.get(), MortarRenderer::new);
         event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
         event.registerBlockEntityRenderer(Mistech.ROLLING_MAT_BE.get(), RollingMatRenderer::new);
+        event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(GnomeModel.LAYER, GnomeModel::createBodyLayer);
     }
 
     /** Baseado e charuto: inclinados na mão e levados até a boca ao tragar. */

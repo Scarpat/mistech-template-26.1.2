@@ -113,5 +113,20 @@
   "mistech.roll.no_filling": "Put ground herbs or an Herb Blend on top.",
   "mistech.roll.hint.grab": "Move your hand to the green target (left edge) and hold left click  •  Shift to leave",
   "mistech.roll.hint.drag": "Keep holding and drag the mouse right to the other target",
-  "mistech.roll.miss": "Grab the paper by the left edge, on the green target"
+  "mistech.roll.miss": "Grab the paper by the left edge, on the green target",
+  "entity.mistech.gnome": "Gnome",
+  "item.mistech.gnome_spawn_egg": "Gnome Spawn Egg",
+  "mistech.gnome.says": "A gnome whispers:",
+  "mistech.gnome.stole_puff": "A giggle... someone stole one of your puffs!",
+  "mistech.gnome.hint.herb": "\"There is %s to the %s, about %s steps from here.\"",
+  "mistech.dir.north": "north",
+  "mistech.dir.south": "south",
+  "mistech.dir.east": "east",
+  "mistech.dir.west": "west",
+  "mistech.gnome.lore.0": "\"Stones have a vibe too. Some even sing, if you know how to listen.\"",
+  "mistech.gnome.lore.1": "\"Smoke carries messages to the sky. Right incense, right message.\"",
+  "mistech.gnome.lore.2": "\"Crystals remember everything they saw. That is why they shine.\"",
+  "mistech.gnome.lore.3": "\"Full moon, stronger herbs. New moon, quieter herbs.\"",
+  "mistech.gnome.lore.4": "\"One day the machines will dream. Almost there.\"",
+  "mistech.gnome.lore.5": "\"Resonate with a place and it resonates back.\""
 }

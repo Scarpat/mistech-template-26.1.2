@@ -31,6 +31,12 @@ public class CupBlockEntity extends BlockEntity {
         return blend;
     }
 
+    /** Alguém (um gnomo) bebeu o chá: a xícara fica vazia. */
+    public void clearBlend() {
+        blend = List.of();
+        setChanged();
+    }
+
     @Override
     protected void applyImplicitComponents(DataComponentGetter components) {
         super.applyImplicitComponents(components);

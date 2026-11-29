@@ -15,6 +15,7 @@ import com.mistech.mistechmod.herb.IncenseHolderBlockEntity;
 import com.mistech.mistechmod.herb.MortarBlock;
 import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
+import com.mistech.mistechmod.gnome.GnomeEntity;
 import com.mistech.mistechmod.smoke.RollingMatBlock;
 import com.mistech.mistechmod.smoke.RollingMatBlockEntity;
 import com.mistech.mistechmod.smoke.SmokeItem;
@@ -45,8 +46,12 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -148,6 +153,13 @@ public class Mistech {
     public static final DeferredItem<SmokeItem> JOINT = ITEMS.registerItem("joint", SmokeItem::new, p -> p.stacksTo(16));
     public static final DeferredItem<SmokeItem> CIGAR = ITEMS.registerItem("cigar", SmokeItem::new, p -> p.stacksTo(16));
 
+    // ----- Gnomos: só aparecem para quem está com Visão (gnome.GnomeSpawner)
+    public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(MODID);
+    public static final DeferredHolder<EntityType<?>, EntityType<GnomeEntity>> GNOME = ENTITY_TYPES.registerEntityType("gnome",
+            GnomeEntity::new, MobCategory.CREATURE, b -> b.sized(0.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8));
+    public static final DeferredItem<SpawnEggItem> GNOME_SPAWN_EGG = ITEMS.registerItem("gnome_spawn_egg", SpawnEggItem::new,
+            p -> p.spawnEgg(GNOME.get()));
+
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
 
@@ -195,6 +207,7 @@ public class Mistech {
                 output.accept(CLAY_CUP);
                 output.accept(WATER_CUP);
                 output.accept(ROLLING_MAT_ITEM);
+                output.accept(GNOME_SPAWN_EGG);
                 output.accept(HEMP_PAPER);
                 output.accept(withBlend(JOINT, List.of(4)));
                 output.accept(withBlend(CIGAR, List.of(5)));
@@ -220,6 +233,8 @@ public class Mistech {
         BLOCK_ENTITIES.register(modEventBus);
         COMPONENTS.register(modEventBus);
         MOB_EFFECTS.register(modEventBus);
+        ENTITY_TYPES.register(modEventBus);
+        modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
     }
 
     private static Herb herb(String name, String product, int color, MapColor mapColor, boolean tall) {

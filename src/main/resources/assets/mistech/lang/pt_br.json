@@ -113,5 +113,20 @@
   "mistech.roll.no_filling": "Coloque erva moída ou Mistura de Ervas em cima.",
   "mistech.roll.hint.grab": "Leve a mão até o alvo verde (ponta da esquerda) e segure o botão esquerdo  •  Shift para sair",
   "mistech.roll.hint.drag": "Segurando, arraste o mouse para a direita até o outro alvo",
-  "mistech.roll.miss": "Pegue o papel pela ponta da esquerda, no alvo verde"
+  "mistech.roll.miss": "Pegue o papel pela ponta da esquerda, no alvo verde",
+  "entity.mistech.gnome": "Gnomo",
+  "item.mistech.gnome_spawn_egg": "Ovo Gerador de Gnomo",
+  "mistech.gnome.says": "Um gnomo sussurra:",
+  "mistech.gnome.stole_puff": "Uma risadinha... alguém roubou uma tragada sua!",
+  "mistech.gnome.hint.herb": "\"Tem %s pro lado %s, uns %s passos daqui.\"",
+  "mistech.dir.north": "norte",
+  "mistech.dir.south": "sul",
+  "mistech.dir.east": "leste",
+  "mistech.dir.west": "oeste",
+  "mistech.gnome.lore.0": "\"As pedras também têm vibe. Algumas até cantam, se você souber ouvir.\"",
+  "mistech.gnome.lore.1": "\"Fumaça leva recado pro céu. Incenso certo, recado certo.\"",
+  "mistech.gnome.lore.2": "\"Os cristais lembram de tudo que viram. Por isso brilham.\"",
+  "mistech.gnome.lore.3": "\"Lua cheia, ervas mais fortes. Lua nova, ervas mais quietas.\"",
+  "mistech.gnome.lore.4": "\"Um dia as máquinas vão sonhar. Tá quase.\"",
+  "mistech.gnome.lore.5": "\"Quem ressoa com o lugar, o lugar ressoa de volta.\""
 }
