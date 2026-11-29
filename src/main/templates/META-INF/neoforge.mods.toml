@@ -26,3 +26,7 @@ Misticismo, vibes hippie, magia e máquinas.
 # Camera.setPosition publico (modo de moagem do Pilao)
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
+
+# Mixins (so cliente: esconder particulas em cima da estacao no modo maos a obra)
+[[mixins]]
+config="${mod_id}.mixins.json"

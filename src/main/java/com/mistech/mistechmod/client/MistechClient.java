@@ -19,6 +19,7 @@ public final class MistechClient {
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Mistech.DRYING_RACK_BE.get(), DryingRackRenderer::new);
         event.registerBlockEntityRenderer(Mistech.MORTAR_BE.get(), MortarRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
     }
 
     /** "mistech:vibe": usada pelo modelo do Pêndulo para trocar a cor do cristal. */
@@ -37,5 +38,7 @@ public final class MistechClient {
     @SubscribeEvent
     static void onRegisterBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(java.util.List.of(new HolderBlendTint(0), new HolderBlendTint(1), new HolderBlendTint(2)), Mistech.INCENSE_HOLDER.get());
+        event.register(java.util.List.of(new KettleWaterTint()), Mistech.KETTLE.get()); // água do bule com a cor do chá
+        event.register(java.util.List.of(new CupTint()), Mistech.CUP.get()); // líquido da xícara colocada no chão
     }
 }

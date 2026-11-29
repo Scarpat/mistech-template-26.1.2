@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.mistech.mistechmod.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ParticleEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

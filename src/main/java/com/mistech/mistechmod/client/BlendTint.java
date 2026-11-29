@@ -43,7 +43,7 @@ public record BlendTint(int index) implements ItemTintSource {
     }
 
     private static int color(int herb) {
-        return herb >= 0 && herb < Mistech.HERBS.size() ? Mistech.HERBS.get(herb).color() : 0xB0A080;
+        return com.mistech.mistechmod.tea.TeaIngredients.color(herb); // ervas e cogumelo (chá)
     }
 
     @Override

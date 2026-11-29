@@ -16,7 +16,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Cliente -> servidor: uma socada no pilão, feita girando o mouse no modo de moagem (ver client.GrindClient). */
+/** Cliente -> servidor: uma volta de trabalho numa WorkStation (pilão, bule), feita girando o mouse (ver client.GrindClient). */
 @EventBusSubscriber(modid = Mistech.MODID)
 public final class MortarNetwork {
     /** Mínimo de ticks entre socadas, para ninguém moer mais rápido mexendo o mouse feito louco. */
@@ -47,12 +47,10 @@ public final class MortarNetwork {
     private static void grind(ServerPlayer player, BlockPos pos) {
         ServerLevel level = player.level();
         if (!player.getMainHandItem().isEmpty() || player.distanceToSqr(pos.getCenter()) > 36 || !level.isLoaded(pos)
-                || !(level.getBlockEntity(pos) instanceof MortarBlockEntity mortar) || !mortar.hasHerbs()
-                || level.getGameTime() - mortar.getLastStroke() < MIN_TICKS_BETWEEN) {
+                || !(level.getBlockEntity(pos) instanceof WorkStation station) || !station.canWork()
+                || level.getGameTime() - station.getLastStroke() < MIN_TICKS_BETWEEN) {
             return;
         }
-        level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.35F, 1.5F + level.getRandom().nextFloat() * 0.3F);
-        level.sendParticles(ParticleTypes.COMPOSTER, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 3, 0.15, 0.04, 0.15, 0.0);
-        mortar.grind(level, player);
+        station.work(level, player);
     }
 }

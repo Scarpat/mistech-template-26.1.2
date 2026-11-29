@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "content=0,facing=north": {
+      "model": "mistech:block/cup_empty"
+    },
+    "content=1,facing=north": {
+      "model": "mistech:block/cup_liquid"
+    },
+    "content=2,facing=north": {
+      "model": "mistech:block/cup_liquid"
+    },
+    "content=0,facing=east": {
+      "model": "mistech:block/cup_empty",
+      "y": 90
+    },
+    "content=1,facing=east": {
+      "model": "mistech:block/cup_liquid",
+      "y": 90
+    },
+    "content=2,facing=east": {
+      "model": "mistech:block/cup_liquid",
+      "y": 90
+    },
+    "content=0,facing=south": {
+      "model": "mistech:block/cup_empty",
+      "y": 180
+    },
+    "content=1,facing=south": {
+      "model": "mistech:block/cup_liquid",
+      "y": 180
+    },
+    "content=2,facing=south": {
+      "model": "mistech:block/cup_liquid",
+      "y": 180
+    },
+    "content=0,facing=west": {
+      "model": "mistech:block/cup_empty",
+      "y": 270
+    },
+    "content=1,facing=west": {
+      "model": "mistech:block/cup_liquid",
+      "y": 270
+    },
+    "content=2,facing=west": {
+      "model": "mistech:block/cup_liquid",
+      "y": 270
+    }
+  }
+}

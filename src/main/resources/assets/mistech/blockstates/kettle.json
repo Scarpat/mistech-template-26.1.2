@@ -1,0 +1,41 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mistech:block/kettle"
+      }
+    },
+    {
+      "when": {
+        "level": "1"
+      },
+      "apply": {
+        "model": "mistech:block/kettle_water_1"
+      }
+    },
+    {
+      "when": {
+        "level": "2"
+      },
+      "apply": {
+        "model": "mistech:block/kettle_water_2"
+      }
+    },
+    {
+      "when": {
+        "level": "3"
+      },
+      "apply": {
+        "model": "mistech:block/kettle_water_3"
+      }
+    },
+    {
+      "when": {
+        "legs": "true"
+      },
+      "apply": {
+        "model": "mistech:block/kettle_legs"
+      }
+    }
+  ]
+}

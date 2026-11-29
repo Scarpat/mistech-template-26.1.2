@@ -49,7 +49,7 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity, Mo
         float sinceStroke = 99;
         ItemStackRenderState pestle = new ItemStackRenderState();
         boolean grinding;
-        float pestleX, pestleZ;
+        float pestleX, pestleZ, reach = 0.1F;
     }
 
     @Override
@@ -73,7 +73,8 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity, Mo
         state.powder = new ItemStackRenderState();
         itemModelResolver.updateForTopItem(state.powder, result, ItemDisplayContext.FIXED, mortar.getLevel(), null, seed + 7);
         state.grinding = GrindClient.isActiveAt(mortar.getBlockPos());
-        float[] off = state.grinding ? GrindClient.pestleOffset() : new float[]{0, 0};
+        float[] off = state.grinding ? GrindClient.toolOffset(mortar.toolReach()) : new float[]{0, 0};
+        state.reach = mortar.toolReach();
         state.pestleX = off[0];
         state.pestleZ = off[1];
         state.pestle = new ItemStackRenderState();
@@ -108,7 +109,7 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity, Mo
             if (state.grinding) {
                 float r = Mth.sqrt(state.pestleX * state.pestleX + state.pestleZ * state.pestleZ);
                 if (r > 0.001F) {
-                    float tilt = r / GrindClient.MAX_OFFSET * 18F;
+                    float tilt = r / state.reach * 18F;
                     pose.mulPose(Axis.of(new org.joml.Vector3f(state.pestleZ / r, 0, -state.pestleX / r)).rotationDegrees(tilt));
                 }
             } else {

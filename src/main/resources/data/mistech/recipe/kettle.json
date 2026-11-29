@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  S",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:brick",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "mistech:kettle",
+    "count": 1
+  }
+}

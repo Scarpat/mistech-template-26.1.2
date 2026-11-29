@@ -3,8 +3,8 @@ package com.mistech.mistechmod.client;
 import org.jspecify.annotations.Nullable;
 
 import com.mistech.mistechmod.Mistech;
-import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.MortarNetwork;
+import com.mistech.mistechmod.herb.WorkStation;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /**
- * Modo de moagem do Pilão, no estilo "mãos à obra" (inspirado no Diegesis/Hands-On, feito do zero):
+ * Modo "mãos à obra" das WorkStations (Pilão, Bule), inspirado no Diegesis/Hands-On e feito do zero:
  * - a câmera vira para o pilão e dá zoom; a mão some e o socador aparece dentro da tigela;
  * - o mouse não gira mais a visão: ele move o socador dentro da tigela;
  * - cada 1/3 de volta em círculo é uma socada (o servidor confere em MortarNetwork);
@@ -33,8 +33,6 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 public final class GrindClient {
     private static final double STROKE_ANGLE = Math.PI * 2 / 3;
     private static final float CURSOR_SPEED = 0.025F;
-    /** Quanto a cabeça do socador anda a partir do centro, em blocos: parede interna 3,5 px menos meia cabeça (1,5 px). */
-    public static final float MAX_OFFSET = 1.8F / 16F;
 
     private static @Nullable BlockPos active;
     private static float anchorYaw, anchorPitch;
@@ -67,19 +65,28 @@ public final class GrindClient {
         active = null;
     }
 
+    /** Partícula em cima da estação ativa (fumaça da fogueira, vapor): o ParticleEngineMixin descarta. */
+    public static boolean blocksParticleAt(Vec3 p) {
+        if (active == null) {
+            return false;
+        }
+        double dx = p.x - (active.getX() + 0.5), dz = p.z - (active.getZ() + 0.5), dy = p.y - active.getY();
+        return dx * dx + dz * dz < 1.6 && dy > -1.5 && dy < 3.5;
+    }
+
     public static boolean isActiveAt(BlockPos pos) {
         return pos.equals(active);
     }
 
-    /** Posição do socador na tigela, em blocos, relativa ao centro: {x, z} no mundo. */
-    public static float[] pestleOffset() {
+    /** Posição da ferramenta (socador, colher), em blocos, relativa ao centro: {x, z} no mundo. */
+    public static float[] toolOffset(float reach) {
         if (active == null) {
             return new float[]{0, 0};
         }
         float yaw = anchorYaw * Mth.DEG_TO_RAD;
         float fx = -Mth.sin(yaw), fz = Mth.cos(yaw);   // para frente (longe do jogador)
         float rx = -fz, rz = fx;                       // para a direita da tela
-        float r = MAX_OFFSET;
+        float r = reach;
         return new float[]{(rx * cursorX - fx * cursorY) * r, (rz * cursorX - fz * cursorY) * r};
     }
 
@@ -127,8 +134,14 @@ public final class GrindClient {
         return zoom * zoom * (3 - 2 * zoom);
     }
 
+    private static @Nullable WorkStation station() {
+        Minecraft mc = Minecraft.getInstance();
+        return active != null && mc.level != null && mc.level.getBlockEntity(active) instanceof WorkStation s ? s : null;
+    }
+
     private static Vec3 bowlCenter() {
-        return new Vec3(active.getX() + 0.5, active.getY() + 0.15, active.getZ() + 0.5);
+        WorkStation s = station();
+        return new Vec3(active.getX() + 0.5, active.getY() + (s == null ? 0.15 : s.workSurfaceY()), active.getZ() + 0.5);
     }
 
     /** Entre o olho do jogador e o ponto de vista do pilão, conforme a transição. */
@@ -189,10 +202,11 @@ public final class GrindClient {
             return;
         }
         boolean holding = p != null && p.getMainHandItem().isEmpty(); // a mão segura o socador do próprio pilão
-        boolean mortarReady = mc.level != null && mc.level.getBlockEntity(active) instanceof MortarBlockEntity m && m.hasHerbs();
-        if (p == null || !holding || p.isShiftKeyDown() || p.distanceToSqr(active.getCenter()) > 25 || !mortarReady || mc.screen != null) {
-            if (p != null && !mortarReady) {
-                mc.gui.setOverlayMessage(Component.translatable("mistech.grind.done"), false);
+        WorkStation st = station();
+        boolean ready = st != null && st.canWork();
+        if (p == null || !holding || p.isShiftKeyDown() || p.distanceToSqr(active.getCenter()) > 25 || !ready || mc.screen != null) {
+            if (p != null && st != null && !ready) {
+                mc.gui.setOverlayMessage(Component.translatable(st.doneKey()), false);
             }
             stop();
             return;
@@ -202,7 +216,7 @@ public final class GrindClient {
             useReleased = true;
         }
         if (ticks++ % 40 == 0) {
-            mc.gui.setOverlayMessage(Component.translatable("mistech.grind.hint"), false);
+            mc.gui.setOverlayMessage(Component.translatable(st.hintKey()), false);
         }
     }
 

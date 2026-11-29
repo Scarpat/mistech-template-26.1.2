@@ -15,11 +15,22 @@ import com.mistech.mistechmod.herb.IncenseHolderBlockEntity;
 import com.mistech.mistechmod.herb.MortarBlock;
 import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
+import com.mistech.mistechmod.tea.CupBlock;
+import com.mistech.mistechmod.tea.CupBlockEntity;
+import com.mistech.mistechmod.tea.CupItem;
+import com.mistech.mistechmod.tea.KettleBlock;
+import com.mistech.mistechmod.tea.KettleBlockEntity;
+import com.mistech.mistechmod.tea.TeaItem;
+import com.mistech.mistechmod.tea.VisionEffect;
 import com.mistech.mistechmod.vibe.PendulumItem;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -96,6 +107,31 @@ public class Mistech {
     public static final Supplier<BlockEntityType<IncenseHolderBlockEntity>> INCENSE_HOLDER_BE = BLOCK_ENTITIES.register("incense_holder",
             () -> new BlockEntityType<>(IncenseHolderBlockEntity::new, INCENSE_HOLDER.get()));
 
+    // ----- Chá: Bule no fogo, mexido no modo "mãos à obra"; o chá guarda os ingredientes no componente mistech:blend
+    public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MODID);
+    /** Visão: deixa ver os gnomos. Vem do chá de cogumelo (seguro) e do chá de beladona (com risco). */
+    public static final DeferredHolder<MobEffect, MobEffect> VISION = MOB_EFFECTS.register("vision", VisionEffect::new);
+    public static final DeferredBlock<KettleBlock> KETTLE = BLOCKS.registerBlock("kettle", KettleBlock::new,
+            p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0F).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredItem<BlockItem> KETTLE_ITEM = ITEMS.registerSimpleBlockItem(KETTLE);
+    public static final Supplier<BlockEntityType<KettleBlockEntity>> KETTLE_BE = BLOCK_ENTITIES.register("kettle",
+            () -> new BlockEntityType<>(KettleBlockEntity::new, KETTLE.get()));
+    public static final DeferredItem<TeaItem> TEA = ITEMS.registerItem("tea", TeaItem::new,
+            p -> p.stacksTo(16).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(Items.GLASS_BOTTLE));
+    /**
+     * Xícara de barro: crua (barro + forno = xícara); pega água num lago e chá na panela, como a garrafa.
+     * Shift + botão direito coloca no chão (bloco "cup", vazia, com água ou com chá).
+     */
+    public static final DeferredItem<Item> UNFIRED_CLAY_CUP = ITEMS.registerSimpleItem("unfired_clay_cup");
+    public static final DeferredBlock<CupBlock> CUP = BLOCKS.registerBlock("cup", CupBlock::new,
+            p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).instabreak().sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final Supplier<BlockEntityType<CupBlockEntity>> CUP_BE = BLOCK_ENTITIES.register("cup",
+            () -> new BlockEntityType<>(CupBlockEntity::new, CUP.get()));
+    public static final DeferredItem<CupItem> CLAY_CUP = ITEMS.registerItem("clay_cup", p -> new CupItem(CUP.get(), p, 0));
+    public static final DeferredItem<CupItem> WATER_CUP = ITEMS.registerItem("water_cup", p -> new CupItem(CUP.get(), p, 1), p -> p.stacksTo(16));
+    public static final DeferredItem<CupItem> TEA_CUP = ITEMS.registerItem("tea_cup", p -> new CupItem(CUP.get(), p, 2),
+            p -> p.stacksTo(16).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(CLAY_CUP.get()));
+
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
 
@@ -138,6 +174,10 @@ public class Mistech {
                 output.accept(DRYING_RACK_ITEM);
                 output.accept(MORTAR_ITEM);
                 output.accept(INCENSE_HOLDER_ITEM);
+                output.accept(KETTLE_ITEM);
+                output.accept(UNFIRED_CLAY_CUP);
+                output.accept(CLAY_CUP);
+                output.accept(WATER_CUP);
                 for (int i = 0; i < HERBS.size(); i++) {
                     output.accept(withBlend(INCENSE, List.of(i)));
                 }
@@ -159,6 +199,7 @@ public class Mistech {
         TABS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         COMPONENTS.register(modEventBus);
+        MOB_EFFECTS.register(modEventBus);
     }
 
     private static Herb herb(String name, String product, int color, MapColor mapColor, boolean tall) {

@@ -33,7 +33,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * Pronto: se todas são a mesma erva, sai a erva moída; se misturou ervas diferentes, sai Mistura de Ervas.
  * Sai uma unidade por erva colocada.
  */
-public class MortarBlockEntity extends BlockEntity {
+public class MortarBlockEntity extends BlockEntity implements WorkStation {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final int SLOTS = 3;
     /** Socadas até virar pó (uma a cada vaivém da mão, ~4 segundos). */
@@ -55,6 +55,7 @@ public class MortarBlockEntity extends BlockEntity {
         return progress;
     }
 
+    @Override
     public long getLastStroke() {
         return lastStroke;
     }
@@ -110,6 +111,41 @@ public class MortarBlockEntity extends BlockEntity {
         ItemStack blend = Mistech.withBlend(Mistech.HERB_BLEND, List.copyOf(kinds));
         blend.setCount(n);
         return blend;
+    }
+
+    // ----- WorkStation (modo de moagem)
+
+    @Override
+    public boolean canWork() {
+        return hasHerbs();
+    }
+
+    @Override
+    public void work(ServerLevel level, Player player) {
+        level.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.35F, 1.5F + level.getRandom().nextFloat() * 0.3F);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.COMPOSTER, worldPosition.getX() + 0.5, worldPosition.getY() + 0.3,
+                worldPosition.getZ() + 0.5, 3, 0.15, 0.04, 0.15, 0.0);
+        grind(level, player);
+    }
+
+    @Override
+    public float workSurfaceY() {
+        return 0.15F;
+    }
+
+    @Override
+    public float toolReach() {
+        return 1.8F / 16F; // parede interna 3,5 px menos meia cabeça do socador (1,5 px)
+    }
+
+    @Override
+    public String hintKey() {
+        return "mistech.grind.hint";
+    }
+
+    @Override
+    public String doneKey() {
+        return "mistech.grind.done";
     }
 
     /** Uma socada. Devolve true quando virou pó (e o pó já saiu do pilão). */
