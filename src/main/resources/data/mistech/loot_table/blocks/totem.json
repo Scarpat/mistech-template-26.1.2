@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mistech:blocks/totem",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mistech:totem",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "mistech:totem",
+              "properties": [
+                "animal"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

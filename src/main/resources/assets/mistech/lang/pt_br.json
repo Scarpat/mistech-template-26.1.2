@@ -128,5 +128,22 @@
   "mistech.gnome.lore.2": "\"Os cristais lembram de tudo que viram. Por isso brilham.\"",
   "mistech.gnome.lore.3": "\"Lua cheia, ervas mais fortes. Lua nova, ervas mais quietas.\"",
   "mistech.gnome.lore.4": "\"Um dia as máquinas vão sonhar. Tá quase.\"",
-  "mistech.gnome.lore.5": "\"Quem ressoa com o lugar, o lugar ressoa de volta.\""
+  "mistech.gnome.lore.5": "\"Quem ressoa com o lugar, o lugar ressoa de volta.\"",
+  "block.mistech.drum": "Tambor",
+  "mistech.drum.hint": "Clique esquerdo: grave  •  Clique direito: agudo  •  Shift para sair",
+  "item.mistech.knife": "Faca de Sílex",
+  "item.mistech.flute": "Flauta de Graveto",
+  "item.mistech.crushed_amethyst": "Ametista Fragmentada",
+  "block.mistech.charged_campfire": "Fogueira Carregada",
+  "block.mistech.totem": "Totem",
+  "block.mistech.carving_log": "Tora em Entalhe",
+  "mistech.carve.hint.choose": "Animal: %s (rodinha do mouse troca)  •  Leve a bolinha amarela (ponta da faca) ao alvo verde e clique  •  Shift sai",
+  "mistech.carve.hint": "Entalhando: %s de %s  •  Clique no alvo verde  •  Shift sai",
+  "mistech.carve.miss": "Leve a bolinha amarela (ponta da faca) até o alvo verde.",
+  "mistech.carve.done": "Totem de %s entalhado!",
+  "totem.mistech.owl": "Coruja",
+  "totem.mistech.wolf": "Lobo",
+  "totem.mistech.bear": "Urso",
+  "totem.mistech.serpent": "Serpente",
+  "totem.mistech.eagle": "Águia"
 }

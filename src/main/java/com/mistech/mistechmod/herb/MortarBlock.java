@@ -43,7 +43,7 @@ public class MortarBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof MortarBlockEntity mortar)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
-        if (Mistech.herbIndexOfDried(stack) < 0) {
+        if (!MortarBlockEntity.grindable(stack)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!level.isClientSide()) {

@@ -5,6 +5,7 @@ import com.mistech.mistechmod.Mistech;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -24,10 +25,11 @@ public final class MortarNetwork {
 
     private MortarNetwork() {}
 
-    public record GrindPayload(BlockPos pos) implements CustomPacketPayload {
+    /** side: 0 nas estações de girar/arrastar; no tambor, 0 = clique esquerdo, 1 = direito. */
+    public record GrindPayload(BlockPos pos, int side) implements CustomPacketPayload {
         public static final Type<GrindPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Mistech.MODID, "mortar_grind"));
         public static final StreamCodec<RegistryFriendlyByteBuf, GrindPayload> STREAM_CODEC =
-                StreamCodec.composite(BlockPos.STREAM_CODEC, GrindPayload::pos, GrindPayload::new);
+                StreamCodec.composite(BlockPos.STREAM_CODEC, GrindPayload::pos, ByteBufCodecs.VAR_INT, GrindPayload::side, GrindPayload::new);
 
         @Override
         public Type<GrindPayload> type() {
@@ -39,18 +41,18 @@ public final class MortarNetwork {
     static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(GrindPayload.TYPE, GrindPayload.STREAM_CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) {
-                context.enqueueWork(() -> grind(player, payload.pos()));
+                context.enqueueWork(() -> grind(player, payload.pos(), Math.floorMod(payload.side(), 4)));
             }
         });
     }
 
-    private static void grind(ServerPlayer player, BlockPos pos) {
+    private static void grind(ServerPlayer player, BlockPos pos, int side) {
         ServerLevel level = player.level();
-        if (!player.getMainHandItem().isEmpty() || player.distanceToSqr(pos.getCenter()) > 36 || !level.isLoaded(pos)
-                || !(level.getBlockEntity(pos) instanceof WorkStation station) || !station.canWork()
+        if (player.distanceToSqr(pos.getCenter()) > 36 || !level.isLoaded(pos)
+                || !(level.getBlockEntity(pos) instanceof WorkStation station) || !station.canHold(player.getMainHandItem()) || !station.canWork()
                 || level.getGameTime() - station.getLastStroke() < MIN_TICKS_BETWEEN) {
             return;
         }
-        station.work(level, player);
+        station.work(level, player, side);
     }
 }

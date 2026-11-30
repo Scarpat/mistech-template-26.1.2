@@ -128,5 +128,22 @@
   "mistech.gnome.lore.2": "\"Crystals remember everything they saw. That is why they shine.\"",
   "mistech.gnome.lore.3": "\"Full moon, stronger herbs. New moon, quieter herbs.\"",
   "mistech.gnome.lore.4": "\"One day the machines will dream. Almost there.\"",
-  "mistech.gnome.lore.5": "\"Resonate with a place and it resonates back.\""
+  "mistech.gnome.lore.5": "\"Resonate with a place and it resonates back.\"",
+  "block.mistech.drum": "Drum",
+  "mistech.drum.hint": "Left click: low  •  Right click: high  •  Shift to leave",
+  "item.mistech.knife": "Flint Knife",
+  "item.mistech.flute": "Stick Flute",
+  "item.mistech.crushed_amethyst": "Crushed Amethyst",
+  "block.mistech.charged_campfire": "Charged Campfire",
+  "block.mistech.totem": "Totem",
+  "block.mistech.carving_log": "Carving Log",
+  "mistech.carve.hint.choose": "Animal: %s (mouse wheel changes)  •  Bring the yellow dot (knife tip) to the green target and click  •  Shift leaves",
+  "mistech.carve.hint": "Carving: %s of %s  •  Click the green target  •  Shift leaves",
+  "mistech.carve.miss": "Bring the yellow dot (knife tip) to the green target.",
+  "mistech.carve.done": "%s totem carved!",
+  "totem.mistech.owl": "Owl",
+  "totem.mistech.wolf": "Wolf",
+  "totem.mistech.bear": "Bear",
+  "totem.mistech.serpent": "Serpent",
+  "totem.mistech.eagle": "Eagle"
 }

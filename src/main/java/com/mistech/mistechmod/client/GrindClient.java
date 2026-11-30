@@ -43,6 +43,8 @@ public final class GrindClient {
     private static int ticks;
     private static long lastSent;
     private static boolean attackHeld;
+    private static int lastHitSide;
+    private static long lastHitTime = -100;
     private static boolean holdAfterExit;      // saiu segurando o botão esquerdo: ignora até soltar
     private static boolean dragging;            // modo de arrastar (esteira): segurando a ponta
 
@@ -181,12 +183,25 @@ public final class GrindClient {
         Vec3 bowl = bowlCenter();
         Vec3 toPlayer = new Vec3(eye.x - bowl.x, 0, eye.z - bowl.z);
         toPlayer = toPlayer.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : toPlayer.normalize();
-        Vec3 view = bowl.add(toPlayer.scale(0.45)).add(0, 0.85, 0); // um pouco ao lado, bem acima: vê o fundo
+        WorkStation st = station();
+        if (st != null && st.viewSide() != null) {
+            toPlayer = Vec3.atLowerCornerOf(st.viewSide().getUnitVec3i()); // de frente para a face
+        }
+        float back = st == null ? 0.45F : st.cameraBack(), up = st == null ? 0.85F : st.cameraHeight();
+        Vec3 view = bowl.add(toPlayer.scale(back)).add(0, up, 0); // pilão: um pouco ao lado, bem acima (vê o fundo); tambor: mais de lado
         return eye.lerp(view, smoothZoom());
     }
 
     private static void moveCursor(float dx, float dy) {
         WorkStation st = station();
+        if (st != null && st.clickMode()) {
+            return; // tambor: o mouse não faz nada, só os cliques
+        }
+        if (st != null && st.pointMode()) {
+            cursorX = Mth.clamp(cursorX + dx, -1F, 1F); // a faca anda livre pela face da tora
+            cursorY = Mth.clamp(cursorY + dy, -1F, 1F);
+            return;
+        }
         if (st != null && st.dragMode()) {
             // a mão anda livre sobre a esteira; segurando a ponta, só da esquerda para a direita (o rolinho vai junto)
             cursorX = Mth.clamp(cursorX + dx, -1F, 1F);
@@ -222,6 +237,26 @@ public final class GrindClient {
         }
     }
 
+    /** Uma batida no tambor (sem limite no cliente: o servidor confere o ritmo). */
+    private static void hit(int side) {
+        Minecraft mc = Minecraft.getInstance();
+        if (active == null || mc.player == null) {
+            return;
+        }
+        ClientPacketDistributor.sendToServer(new MortarNetwork.GrindPayload(active, side));
+        lastHitSide = side;
+        lastHitTime = mc.level == null ? 0 : mc.level.getGameTime();
+    }
+
+    /** Último lado batido no tambor e quando (para a baqueta descer na hora, sem esperar o servidor). */
+    public static int lastHitSide() {
+        return lastHitSide;
+    }
+
+    public static long lastHitTime() {
+        return lastHitTime;
+    }
+
     private static void stroke() {
         Minecraft mc = Minecraft.getInstance();
         if (active == null || mc.level == null || mc.player == null) {
@@ -232,7 +267,7 @@ public final class GrindClient {
             return;
         }
         lastSent = now;
-        ClientPacketDistributor.sendToServer(new MortarNetwork.GrindPayload(active));
+        ClientPacketDistributor.sendToServer(new MortarNetwork.GrindPayload(active, 0));
         mc.player.swing(InteractionHand.MAIN_HAND);
     }
 
@@ -248,8 +283,12 @@ public final class GrindClient {
         if (active == null) {
             return;
         }
-        boolean holding = p != null && p.getMainHandItem().isEmpty(); // a mão segura o socador do próprio pilão
         WorkStation st = station();
+        if (st == null && ticks < 10 && p != null) {
+            ticks++; // a tora acabou de virar entalhe no servidor: espera a entidade do bloco chegar
+            return;
+        }
+        boolean holding = p != null && st != null && st.canHold(p.getMainHandItem()); // a mão segura a ferramenta da estação
         boolean ready = st != null && st.canWork();
         if (p == null || !holding || p.isShiftKeyDown() || p.distanceToSqr(active.getCenter()) > 25 || !ready || mc.screen != null) {
             if (p != null && st != null && !ready) {
@@ -286,7 +325,7 @@ public final class GrindClient {
             return;
         }
         if (ticks++ % 40 == 0) {
-            mc.gui.setOverlayMessage(Component.translatable(st.hintKey()), false);
+            mc.gui.setOverlayMessage(st.hint(), false);
         }
     }
 
@@ -303,9 +342,39 @@ public final class GrindClient {
         }
         event.setCanceled(true);
         event.setSwingHand(false);
+        WorkStation st = station();
+        if (st != null && st.pointMode() && event.isAttack()) {
+            float[] t = st.target();
+            if (t != null && Math.abs(cursorX - t[0]) < 0.25F && Math.abs(cursorY - t[1]) < 0.25F) {
+                hit(0); // a faca em cima do ponto marcado: entalha
+            } else {
+                Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("mistech.carve.miss"), false);
+                ticks = 1;
+            }
+            return;
+        }
+        if (st != null && st.clickMode()) {
+            // tambor: esquerdo e direito são as duas batidas (sair só com Shift ou se afastando)
+            if (event.isAttack() || (event.isUseItem() && useReleased)) { // o clique que abriu o modo não conta
+                hit(event.isAttack() ? 0 : 1);
+            }
+            return;
+        }
         if (event.isUseItem() && useReleased) {
             stop();
         }
+    }
+
+    /** Entalhe: a rodinha do mouse troca o animal (só antes do primeiro golpe), sem trocar o item da mão. */
+    @SubscribeEvent
+    static void onScroll(InputEvent.MouseScrollingEvent event) {
+        WorkStation st = station();
+        if (active == null || st == null || !st.pointMode() || event.getScrollDeltaY() == 0) {
+            return;
+        }
+        event.setCanceled(true);
+        hit(event.getScrollDeltaY() > 0 ? 3 : 2);
+        ticks = 0; // mostra o novo nome logo
     }
 
     /** A mão some: quem aparece é o socador dentro da tigela (MortarRenderer). */

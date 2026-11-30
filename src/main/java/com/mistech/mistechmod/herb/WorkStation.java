@@ -32,4 +32,48 @@ public interface WorkStation {
     default boolean dragMode() {
         return false;
     }
+
+    /** Onde a câmera fica: quanto acima da superfície de trabalho e quanto para o lado de quem trabalha, em blocos. */
+    default float cameraHeight() {
+        return 0.85F;
+    }
+
+    default float cameraBack() {
+        return 0.45F;
+    }
+
+    /** O que a mão principal precisa segurar para trabalhar aqui (pilão, bule, tambor: mão vazia; entalhe: a faca). */
+    default boolean canHold(net.minecraft.world.item.ItemStack mainHand) {
+        return mainHand.isEmpty();
+    }
+
+    /** A câmera olha de frente para este lado do bloco (entalhe); null = do lado de quem trabalha. */
+    default net.minecraft.core.@org.jspecify.annotations.Nullable Direction viewSide() {
+        return null;
+    }
+
+    /** Modo de pontos (entalhe): a mão anda livre pela face; clicar com a faca em cima do ponto marcado é um golpe. */
+    default boolean pointMode() {
+        return false;
+    }
+
+    /** No modo de pontos: o ponto da vez, no cursor da tela (-1..1, x para a direita, y para baixo), ou null. */
+    default float @org.jspecify.annotations.Nullable [] target() {
+        return null;
+    }
+
+    /** A dica na tela (padrão: a tradução de hintKey()). */
+    default net.minecraft.network.chat.Component hint() {
+        return net.minecraft.network.chat.Component.translatable(hintKey());
+    }
+
+    /** Em vez do mouse: cada clique (esquerdo = lado 0, direito = lado 1) é um golpe. Tambor. */
+    default boolean clickMode() {
+        return false;
+    }
+
+    /** Um golpe de um lado (modo de clique); as outras estações ignoram o lado. */
+    default void work(ServerLevel level, Player player, int side) {
+        work(level, player);
+    }
 }

@@ -21,6 +21,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 /**
  * Conteúdo do Pilão: até 3 ervas secas e quanto já foram socadas.
  * Pronto: se todas são a mesma erva, sai a erva moída; se misturou ervas diferentes, sai Mistura de Ervas.
+ * Fragmentos de ametista (sozinhos) viram Ametista Fragmentada.
  * Sai uma unidade por erva colocada.
  */
 public class MortarBlockEntity extends BlockEntity implements WorkStation {
@@ -72,10 +74,16 @@ public class MortarBlockEntity extends BlockEntity implements WorkStation {
         return n;
     }
 
-    /** Coloca 1 erva seca, se houver espaço e ainda não começou a socar. */
+    /** Pode ir para o pilão: erva seca ou fragmento de ametista (que vira Ametista Fragmentada). */
+    public static boolean grindable(ItemStack stack) {
+        return Mistech.herbIndexOfDried(stack) >= 0 || stack.is(Items.AMETHYST_SHARD);
+    }
+
+    /** Coloca 1 erva seca (ou ametista), se houver espaço e ainda não começou a socar. Ametista não mistura com erva. */
     public boolean insert(ItemStack stack, Player player) {
         int n = count();
-        if (n >= SLOTS || progress > 0 || Mistech.herbIndexOfDried(stack) < 0) {
+        if (n >= SLOTS || progress > 0 || !grindable(stack)
+                || (n > 0 && herbs.get(0).is(Items.AMETHYST_SHARD) != stack.is(Items.AMETHYST_SHARD))) {
             return false;
         }
         herbs.set(n, stack.copyWithCount(1));
@@ -98,6 +106,9 @@ public class MortarBlockEntity extends BlockEntity implements WorkStation {
     /** O que vai sair do pilão com o que está dentro agora. */
     public ItemStack result() {
         int n = count();
+        if (n > 0 && herbs.get(0).is(Items.AMETHYST_SHARD)) {
+            return new ItemStack(Mistech.CRUSHED_AMETHYST.get(), n);
+        }
         TreeSet<Integer> kinds = new TreeSet<>();
         for (int i = 0; i < n; i++) {
             kinds.add(Mistech.herbIndexOfDried(herbs.get(i)));

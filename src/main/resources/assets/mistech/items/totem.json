@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "animal",
+    "cases": [
+      {
+        "when": "owl",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:block/totem_owl"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:block/totem_wolf"
+        }
+      },
+      {
+        "when": "bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:block/totem_bear"
+        }
+      },
+      {
+        "when": "serpent",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:block/totem_serpent"
+        }
+      },
+      {
+        "when": "eagle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:block/totem_eagle"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mistech:block/totem_owl"
+    }
+  }
+}

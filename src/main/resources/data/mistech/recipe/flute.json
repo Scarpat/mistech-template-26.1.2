@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mistech:knife",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "mistech:flute",
+    "count": 1
+  }
+}

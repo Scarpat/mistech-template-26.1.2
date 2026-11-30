@@ -1,0 +1,42 @@
+package com.mistech.mistechmod.ritual;
+
+import com.mojang.serialization.MapCodec;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Fogueira carregada: uma fogueira comum que recebeu Ametista Fragmentada. Queima com fogo roxo e solta faíscas
+ * de ametista; é o coração dos rituais (pronta para um ritual). Funciona como fogueira normal (cozinha, sinaliza).
+ */
+public class ChargedCampfireBlock extends CampfireBlock {
+    public static final MapCodec<CampfireBlock> CODEC = simpleCodec(ChargedCampfireBlock::new);
+
+    public ChargedCampfireBlock(Properties properties) {
+        super(true, 1, properties);
+    }
+
+    @Override
+    public MapCodec<CampfireBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        super.animateTick(state, level, pos, random);
+        if (!state.getValue(LIT)) {
+            return;
+        }
+        for (int i = 0; i < 2; i++) {
+            level.addParticle(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.4 + random.nextDouble() * 0.4,
+                    pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.02, 0);
+        }
+        if (random.nextInt(4) == 0) {
+            level.addParticle(ParticleTypes.WITCH, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 0, 0.05, 0);
+        }
+    }
+}

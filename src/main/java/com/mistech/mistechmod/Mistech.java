@@ -16,7 +16,17 @@ import com.mistech.mistechmod.herb.MortarBlock;
 import com.mistech.mistechmod.herb.MortarBlockEntity;
 import com.mistech.mistechmod.herb.WildHerbBlock;
 import com.mistech.mistechmod.gnome.GnomeEntity;
+import com.mistech.mistechmod.ritual.CarvingBlock;
+import com.mistech.mistechmod.ritual.CarvingBlockEntity;
+import com.mistech.mistechmod.ritual.ChargedCampfireBlock;
+import com.mistech.mistechmod.ritual.TotemBlock;
+import com.mistech.mistechmod.ritual.TotemDesign;
+import com.mistech.mistechmod.ritual.CrushedAmethystItem;
+import com.mistech.mistechmod.ritual.FluteItem;
+import com.mistech.mistechmod.ritual.KnifeItem;
 import com.mistech.mistechmod.smoke.RollingMatBlock;
+import com.mistech.mistechmod.tuning.DrumBlock;
+import com.mistech.mistechmod.tuning.DrumBlockEntity;
 import com.mistech.mistechmod.smoke.RollingMatBlockEntity;
 import com.mistech.mistechmod.smoke.SmokeItem;
 import com.mistech.mistechmod.tea.CupBlock;
@@ -160,6 +170,30 @@ public class Mistech {
     public static final DeferredItem<SpawnEggItem> GNOME_SPAWN_EGG = ITEMS.registerItem("gnome_spawn_egg", SpawnEggItem::new,
             p -> p.spawnEgg(GNOME.get()));
 
+    // ----- Ressonância, entrada: o Tambor (a Roda de Sintonia e o ritual vêm depois)
+    public static final DeferredBlock<DrumBlock> DRUM = BLOCKS.registerBlock("drum", DrumBlock::new,
+            p -> p.mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> DRUM_ITEM = ITEMS.registerSimpleBlockItem(DRUM);
+    public static final Supplier<BlockEntityType<DrumBlockEntity>> DRUM_BE = BLOCK_ENTITIES.register("drum",
+            () -> new BlockEntityType<>(DrumBlockEntity::new, DRUM.get()));
+
+    // ----- Rituais: faca, instrumentos, Ametista Fragmentada e Fogueira Carregada
+    public static final DeferredItem<KnifeItem> KNIFE = ITEMS.registerItem("knife", KnifeItem::new, p -> p.durability(64));
+    public static final DeferredItem<FluteItem> FLUTE = ITEMS.registerItem("flute", FluteItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<CrushedAmethystItem> CRUSHED_AMETHYST = ITEMS.registerItem("crushed_amethyst", CrushedAmethystItem::new);
+    public static final DeferredBlock<ChargedCampfireBlock> CHARGED_CAMPFIRE = BLOCKS.registerBlock("charged_campfire", ChargedCampfireBlock::new,
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()
+                    .lightLevel(s -> s.getValue(net.minecraft.world.level.block.CampfireBlock.LIT) ? 15 : 0));
+
+    /** Totens: a faca entalha uma tora descascada (CARVING_LOG, minigame) até virar um Totem de animal-espírito. */
+    public static final DeferredBlock<CarvingBlock> CARVING_LOG = BLOCKS.registerBlock("carving_log", CarvingBlock::new,
+            p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava());
+    public static final Supplier<BlockEntityType<CarvingBlockEntity>> CARVING_BE = BLOCK_ENTITIES.register("carving_log",
+            () -> new BlockEntityType<>(CarvingBlockEntity::new, CARVING_LOG.get()));
+    public static final DeferredBlock<TotemBlock> TOTEM = BLOCKS.registerBlock("totem", TotemBlock::new,
+            p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+    public static final DeferredItem<BlockItem> TOTEM_ITEM = ITEMS.registerSimpleBlockItem(TOTEM);
+
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
 
@@ -208,6 +242,15 @@ public class Mistech {
                 output.accept(WATER_CUP);
                 output.accept(ROLLING_MAT_ITEM);
                 output.accept(GNOME_SPAWN_EGG);
+                output.accept(DRUM_ITEM);
+                output.accept(KNIFE);
+                output.accept(FLUTE);
+                output.accept(CRUSHED_AMETHYST);
+                for (TotemDesign d : TotemDesign.values()) {
+                    ItemStack totem = new ItemStack(TOTEM_ITEM.get());
+                    totem.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(TotemBlock.ANIMAL, d));
+                    output.accept(totem);
+                }
                 output.accept(HEMP_PAPER);
                 output.accept(withBlend(JOINT, List.of(4)));
                 output.accept(withBlend(CIGAR, List.of(5)));
@@ -235,6 +278,9 @@ public class Mistech {
         MOB_EFFECTS.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
+        // a Fogueira Carregada usa a entidade de bloco da fogueira do vanilla (assar comida, sinal de fumaça)
+        modEventBus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e) ->
+                e.modify(BlockEntityType.CAMPFIRE, CHARGED_CAMPFIRE.get()));
     }
 
     private static Herb herb(String name, String product, int color, MapColor mapColor, boolean tall) {

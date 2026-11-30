@@ -1,0 +1,161 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "mistech:block/drum_side",
+    "top": "mistech:block/drum_top",
+    "bottom": "mistech:block/drum_bottom",
+    "particle": "mistech:block/drum_side"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        10,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            12,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            12,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            12,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            12,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            4,
+            3,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            4,
+            3,
+            12,
+            13
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    }
+  }
+}

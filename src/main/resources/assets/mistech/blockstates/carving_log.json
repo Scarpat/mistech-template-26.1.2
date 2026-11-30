@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mistech:block/carving_log"
+    },
+    "facing=east": {
+      "model": "mistech:block/carving_log"
+    },
+    "facing=south": {
+      "model": "mistech:block/carving_log"
+    },
+    "facing=west": {
+      "model": "mistech:block/carving_log"
+    }
+  }
+}

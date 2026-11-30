@@ -22,6 +22,8 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
         event.registerBlockEntityRenderer(Mistech.ROLLING_MAT_BE.get(), RollingMatRenderer::new);
         event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.DRUM_BE.get(), DrumRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
     }
 
     @SubscribeEvent
@@ -33,6 +35,7 @@ public final class MistechClient {
     @SubscribeEvent
     static void onClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
         event.registerItem(new SmokeHandExtension(), Mistech.JOINT.get(), Mistech.CIGAR.get());
+        event.registerItem(new FluteHandExtension(), Mistech.FLUTE.get());
     }
 
     /** "mistech:vibe": usada pelo modelo do Pêndulo para trocar a cor do cristal. */
