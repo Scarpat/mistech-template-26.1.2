@@ -62,6 +62,25 @@ public interface WorkStation {
         return null;
     }
 
+    /** Modo de pontos: quantas opções tem o seletor à esquerda (runas, animais); 0 = sem seletor. Clicar numa = lado 10+i. */
+    default float selectorX() {
+        return -1.35F;
+    }
+
+    default int selectorSize() {
+        return 0;
+    }
+
+    /** Modo de pontos: o aviso quando o clique erra o alvo. */
+    default String missKey() {
+        return "mistech.carve.miss";
+    }
+
+    /** O aviso quando o trabalho termina (padrão: a tradução de doneKey()). */
+    default net.minecraft.network.chat.Component doneMessage() {
+        return net.minecraft.network.chat.Component.translatable(doneKey());
+    }
+
     /** A dica na tela (padrão: a tradução de hintKey()). */
     default net.minecraft.network.chat.Component hint() {
         return net.minecraft.network.chat.Component.translatable(hintKey());

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "P P"
+  ],
+  "key": {
+    "S": "#minecraft:wooden_slabs",
+    "C": "mistech:tuned_crystal",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "mistech:rune_desk",
+    "count": 1
+  }
+}

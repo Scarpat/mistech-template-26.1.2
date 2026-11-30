@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ink": "mistech:block/rune_ink_still",
+    "particle": "mistech:block/rune_ink_still"
+  },
+  "elements": [
+    {
+      "from": [
+        11.6,
+        15.5,
+        11.6
+      ],
+      "to": [
+        14.4,
+        16.2,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ink"
+        },
+        "south": {
+          "texture": "#ink"
+        },
+        "east": {
+          "texture": "#ink"
+        },
+        "west": {
+          "texture": "#ink"
+        },
+        "up": {
+          "texture": "#ink"
+        },
+        "down": {
+          "texture": "#ink"
+        }
+      }
+    }
+  ]
+}

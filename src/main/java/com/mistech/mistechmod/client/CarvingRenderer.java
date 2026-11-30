@@ -64,6 +64,8 @@ public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity, 
         ItemStackRenderState target = new ItemStackRenderState();
         ItemStackRenderState knife = new ItemStackRenderState();
         ItemStackRenderState point = new ItemStackRenderState();
+        List<ItemStackRenderState> animals = new ArrayList<>();
+        int selected;
     }
 
     @Override
@@ -108,6 +110,18 @@ public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity, 
         itemModelResolver.updateForTopItem(state.target, TARGET.get(), ItemDisplayContext.FIXED, be.getLevel(), null, 2);
         itemModelResolver.updateForTopItem(state.knife, KNIFE.get(), ItemDisplayContext.FIXED, be.getLevel(), null, 3);
         itemModelResolver.updateForTopItem(state.point, POINT.get(), ItemDisplayContext.FIXED, be.getLevel(), null, 4);
+        state.selected = d.ordinal();
+        state.animals = new ArrayList<>();
+        if (state.active) {
+            for (TotemDesign t : TotemDesign.values()) {
+                ItemStack icon = new ItemStack(Mistech.TOTEM_ITEM.get());
+                icon.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                        net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(com.mistech.mistechmod.ritual.TotemBlock.ANIMAL, t));
+                ItemStackRenderState r = new ItemStackRenderState();
+                itemModelResolver.updateForTopItem(r, icon, ItemDisplayContext.FIXED, be.getLevel(), null, 30 + t.ordinal());
+                state.animals.add(r);
+            }
+        }
     }
 
     @Override
@@ -127,6 +141,15 @@ public class CarvingRenderer implements BlockEntityRenderer<CarvingBlockEntity, 
                     4F * PX * pulse, 0.005F);
         }
         if (state.active) {
+            // seletor de animais à esquerda da tora: o escolhido com o alvo em volta
+            int n = state.animals.size();
+            for (int i = 0; i < n; i++) {
+                float su = (GrindClient.SELECTOR_X + 1F) / 2F, sv = (GrindClient.selectorY(i, n) + 1F) / 2F;
+                onFace(state.animals.get(i), pose, collector, state.faceLight, su, sv, 0.16F, 0.05F);
+                if (i == state.selected) {
+                    onFace(state.target, pose, collector, LightCoordsUtil.FULL_BRIGHT, su, sv, 0.24F, 0.02F);
+                }
+            }
             // a bolinha amarela é a ponta da faca: exatamente onde o clique conta; a faca fica logo abaixo dela
             float u = (state.cursorX + 1F) / 2F, v = (state.cursorY + 1F) / 2F;
             // o ícone da faca aparece espelhado na face: a ponta da lâmina fica no canto de cima à esquerda,

@@ -20,6 +20,9 @@ import net.minecraft.world.item.Items;
  */
 public final class TeaIngredients {
     public static final int MUSHROOM = 7;
+    /** Ametista Fragmentada: com uma erva na panela, em vez de chá sai Tinta Rúnica (só no frasco de vidro). */
+    public static final int AMETHYST = 8;
+    private static final int AMETHYST_COLOR = 0x9A5FE0;
     private static final int MUSHROOM_COLOR = 0xA0785A;
 
     private TeaIngredients() {}
@@ -28,6 +31,9 @@ public final class TeaIngredients {
     public static List<Integer> of(ItemStack stack) {
         if (stack.is(Items.BROWN_MUSHROOM) || stack.is(Items.RED_MUSHROOM)) {
             return List.of(MUSHROOM);
+        }
+        if (stack.is(Mistech.CRUSHED_AMETHYST)) {
+            return List.of(AMETHYST);
         }
         if (stack.is(Mistech.HERB_BLEND)) {
             return stack.getOrDefault(Mistech.BLEND.get(), List.of());
@@ -42,19 +48,24 @@ public final class TeaIngredients {
     }
 
     public static boolean valid(int i) {
-        return i >= 0 && i <= MUSHROOM;
+        return i >= 0 && i <= AMETHYST;
     }
 
     public static int color(int i) {
-        return i == MUSHROOM ? MUSHROOM_COLOR : i >= 0 && i < Mistech.HERBS.size() ? Mistech.HERBS.get(i).color() : 0xB0A080;
+        return i == AMETHYST ? AMETHYST_COLOR : i == MUSHROOM ? MUSHROOM_COLOR : i >= 0 && i < Mistech.HERBS.size() ? Mistech.HERBS.get(i).color() : 0xB0A080;
     }
 
     public static String key(int i) {
-        return i == MUSHROOM ? "herb.mistech.mushroom" : "herb.mistech." + Mistech.HERBS.get(i).name();
+        return i == AMETHYST ? "item.mistech.crushed_amethyst" : i == MUSHROOM ? "herb.mistech.mushroom" : "herb.mistech." + Mistech.HERBS.get(i).name();
     }
 
     public static ItemStack icon(int i) {
-        return i == MUSHROOM ? new ItemStack(Items.BROWN_MUSHROOM) : new ItemStack(Mistech.HERBS.get(i).dried().get());
+        return i == AMETHYST ? new ItemStack(Mistech.CRUSHED_AMETHYST.get()) : i == MUSHROOM ? new ItemStack(Items.BROWN_MUSHROOM) : new ItemStack(Mistech.HERBS.get(i).dried().get());
+    }
+
+    /** Ametista + pelo menos uma erva = Tinta Rúnica em vez de chá. */
+    public static boolean isInk(List<Integer> ingredients) {
+        return ingredients.contains(AMETHYST) && ingredients.stream().anyMatch(i -> i >= 0 && i < Mistech.HERBS.size());
     }
 
     /** Média das cores dos ingredientes (RGB). */

@@ -41,7 +41,7 @@ public final class MortarNetwork {
     static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(GrindPayload.TYPE, GrindPayload.STREAM_CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) {
-                context.enqueueWork(() -> grind(player, payload.pos(), Math.floorMod(payload.side(), 4)));
+                context.enqueueWork(() -> grind(player, payload.pos(), Math.max(0, Math.min(payload.side(), 31))));
             }
         });
     }

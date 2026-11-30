@@ -1,0 +1,230 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk"
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_inkwell"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ink": "1"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ink": "2"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ink": "3"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "ink": "4"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_inkwell",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ink": "1"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ink": "2"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ink": "3"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "ink": "4"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_inkwell",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ink": "1"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ink": "2"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ink": "3"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "ink": "4"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_inkwell",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ink": "1"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ink": "2"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ink": "3"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "ink": "4"
+      },
+      "apply": {
+        "model": "mistech:block/rune_desk_ink_4",
+        "y": 270
+      }
+    }
+  ]
+}

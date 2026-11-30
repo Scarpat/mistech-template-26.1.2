@@ -104,6 +104,13 @@ public final class GrindClient {
         return active != null && dragging;
     }
 
+    /** Seletor (modo de pontos): coluna à esquerda da área de trabalho, no cursor da tela (WorkStation.selectorX). */
+    public static final float SELECTOR_X = -1.35F;
+
+    public static float selectorY(int i, int n) {
+        return n <= 1 ? 0F : -0.8F + i * 1.6F / (n - 1);
+    }
+
     /** Modo de arrastar: cursor (a mão) sobre a esteira, -1..1; y = 1 perto do jogador, -1 longe. */
     public static float cursorX() {
         return cursorX;
@@ -198,7 +205,8 @@ public final class GrindClient {
             return; // tambor: o mouse não faz nada, só os cliques
         }
         if (st != null && st.pointMode()) {
-            cursorX = Mth.clamp(cursorX + dx, -1F, 1F); // a faca anda livre pela face da tora
+            // a ferramenta anda livre pela face; com seletor, dá para ir até a coluna dele, à esquerda
+            cursorX = Mth.clamp(cursorX + dx, st.selectorSize() > 0 ? st.selectorX() - 0.25F : -1F, 1F);
             cursorY = Mth.clamp(cursorY + dy, -1F, 1F);
             return;
         }
@@ -292,7 +300,7 @@ public final class GrindClient {
         boolean ready = st != null && st.canWork();
         if (p == null || !holding || p.isShiftKeyDown() || p.distanceToSqr(active.getCenter()) > 25 || !ready || mc.screen != null) {
             if (p != null && st != null && !ready) {
-                mc.gui.setOverlayMessage(Component.translatable(st.doneKey()), false);
+                mc.gui.setOverlayMessage(st.doneMessage(), false);
             }
             stop();
             return;
@@ -344,11 +352,19 @@ public final class GrindClient {
         event.setSwingHand(false);
         WorkStation st = station();
         if (st != null && st.pointMode() && event.isAttack()) {
+            int n = st.selectorSize();
+            for (int i = 0; i < n; i++) {
+                if (Math.abs(cursorX - st.selectorX()) < 0.22F && Math.abs(cursorY - selectorY(i, n)) < 0.18F) {
+                    hit(10 + i); // escolheu uma opção do seletor
+                    ticks = 0;
+                    return;
+                }
+            }
             float[] t = st.target();
             if (t != null && Math.abs(cursorX - t[0]) < 0.25F && Math.abs(cursorY - t[1]) < 0.25F) {
                 hit(0); // a faca em cima do ponto marcado: entalha
             } else {
-                Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("mistech.carve.miss"), false);
+                Minecraft.getInstance().gui.setOverlayMessage(Component.translatable(st.missKey()), false);
                 ticks = 1;
             }
             return;

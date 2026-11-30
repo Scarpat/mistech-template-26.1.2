@@ -36,6 +36,7 @@ import com.mistech.mistechmod.tea.CupBlockEntity;
 import com.mistech.mistechmod.tea.CupItem;
 import com.mistech.mistechmod.tea.KettleBlock;
 import com.mistech.mistechmod.tea.KettleBlockEntity;
+import com.mistech.mistechmod.tea.TeaIngredients;
 import com.mistech.mistechmod.tea.TeaItem;
 import com.mistech.mistechmod.tea.VisionEffect;
 import com.mistech.mistechmod.vibe.PendulumItem;
@@ -220,7 +221,24 @@ public class Mistech {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     /** As runas que o jogador já aprendeu ("fire", "water"...). Fica com ele ao morrer. */
     public static final Supplier<AttachmentType<List<String>>> KNOWN_RUNES = ATTACHMENT_TYPES.register("known_runes",
-            () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("runes")).copyOnDeath().build());
+            () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("runes")).copyOnDeath()
+                    .sync((holder, to) -> holder == to, ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())).build());
+
+    // ----- Escrita rúnica: Tinta Rúnica (panela: água + erva + Ametista Fragmentada), Pena e Escrivaninha -> Papel Rúnico
+    /** A runa escrita num Papel Rúnico ("fire", "water", "earth", "air"). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> RUNE = COMPONENTS.registerComponentType("rune",
+            b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    public static final DeferredItem<Item> QUILL = ITEMS.registerSimpleItem("quill", p -> p.stacksTo(1));
+    public static final DeferredItem<Item> RUNE_INK = ITEMS.registerSimpleItem("rune_ink", p -> p.stacksTo(16));
+    public static final DeferredItem<com.mistech.mistechmod.rune.RunePaperItem> RUNE_PAPER = ITEMS.registerItem("rune_paper",
+            com.mistech.mistechmod.rune.RunePaperItem::new);
+    public static final DeferredItem<com.mistech.mistechmod.rune.RunePaperItem> RUNE_HEMP_PAPER = ITEMS.registerItem("rune_hemp_paper",
+            com.mistech.mistechmod.rune.RunePaperItem::new);
+    public static final DeferredBlock<com.mistech.mistechmod.rune.RuneDeskBlock> RUNE_DESK = BLOCKS.registerBlock("rune_desk",
+            com.mistech.mistechmod.rune.RuneDeskBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> RUNE_DESK_ITEM = ITEMS.registerSimpleBlockItem(RUNE_DESK);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.rune.RuneDeskBlockEntity>> RUNE_DESK_BE = BLOCK_ENTITIES.register("rune_desk",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.rune.RuneDeskBlockEntity::new, RUNE_DESK.get()));
 
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
@@ -275,6 +293,13 @@ public class Mistech {
                 output.accept(FLUTE);
                 output.accept(CRUSHED_AMETHYST);
                 output.accept(TUNED_CRYSTAL);
+                output.accept(QUILL);
+                output.accept(withBlend(RUNE_INK, List.of(1, TeaIngredients.AMETHYST)));
+                output.accept(RUNE_DESK_ITEM);
+                for (com.mistech.mistechmod.rune.RuneType r : com.mistech.mistechmod.rune.RuneType.values()) {
+                    output.accept(com.mistech.mistechmod.rune.RunePaperItem.of(RUNE_PAPER, r));
+                    output.accept(com.mistech.mistechmod.rune.RunePaperItem.of(RUNE_HEMP_PAPER, r));
+                }
                 for (com.mistech.mistechmod.rune.RuneType r : com.mistech.mistechmod.rune.RuneType.values()) {
                     ItemStack stone = new ItemStack(RUNE_STONE_ITEM.get());
                     stone.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(RuneStoneBlock.RUNE, r));

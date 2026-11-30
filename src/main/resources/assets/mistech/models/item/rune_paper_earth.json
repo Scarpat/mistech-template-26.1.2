@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mistech:item/rune_scroll",
+    "layer1": "mistech:item/rune_overlay_earth"
+  }
+}

@@ -66,6 +66,11 @@ public class CarvingBlockEntity extends BlockEntity implements WorkStation {
     }
 
     @Override
+    public int selectorSize() {
+        return TotemDesign.values().length;
+    }
+
+    @Override
     public boolean pointMode() {
         return true;
     }
@@ -91,6 +96,14 @@ public class CarvingBlockEntity extends BlockEntity implements WorkStation {
 
     @Override
     public void work(ServerLevel level, Player player, int side) {
+        if (side >= 10) { // seletor à esquerda: escolhe o animal, só antes de começar
+            if (progress == 0) {
+                design = TotemDesign.values()[Math.min(side - 10, TotemDesign.values().length - 1)];
+                level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.6F, 1.3F);
+                markUpdated();
+            }
+            return;
+        }
         if (side >= 2) { // rodinha: troca o animal, só antes de começar
             if (progress == 0) {
                 design = design.next(side == 2 ? 1 : -1);

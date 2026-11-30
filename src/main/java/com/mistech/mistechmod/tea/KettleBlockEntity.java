@@ -96,12 +96,18 @@ public class KettleBlockEntity extends BlockEntity implements WorkStation {
         return true;
     }
 
-    /** Um chá pronto, na xícara de barro ou na garrafa (ou vazio se não tem). */
+    /** Ametista + erva na panela: o que sai é Tinta Rúnica. */
+    public boolean isInk() {
+        return TeaIngredients.isInk(ingredients);
+    }
+
+    /** Um chá pronto, na xícara de barro ou na garrafa (ou vazio se não tem). Tinta Rúnica só sai no frasco. */
     public ItemStack pour(boolean cup) {
-        if (!brewed || water == 0) {
+        if (!brewed || water == 0 || (cup && isInk())) {
             return ItemStack.EMPTY;
         }
-        ItemStack tea = Mistech.withBlend(cup ? Mistech.TEA_CUP : Mistech.TEA, List.copyOf(ingredients));
+        ItemStack tea = isInk() ? Mistech.withBlend(Mistech.RUNE_INK, List.copyOf(ingredients))
+                : Mistech.withBlend(cup ? Mistech.TEA_CUP : Mistech.TEA, List.copyOf(ingredients));
         if (--water == 0) {
             clear();
         }

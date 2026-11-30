@@ -141,6 +141,12 @@ public class KettleBlock extends BaseEntityBlock {
             if (!kettle.isBrewed()) {
                 return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
+            if (cup && kettle.isInk()) {
+                if (level.isClientSide()) {
+                    player.sendOverlayMessage(Component.translatable("mistech.kettle.ink_bottle"));
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (!level.isClientSide()) {
                 ItemStack tea = kettle.pour(cup);
                 stack.consume(1, player);

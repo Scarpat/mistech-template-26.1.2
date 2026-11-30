@@ -1,0 +1,91 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "mistech:rune",
+    "cases": [
+      {
+        "when": "fire",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_fire",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      },
+      {
+        "when": "water",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_water",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      },
+      {
+        "when": "earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_earth",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      },
+      {
+        "when": "air",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_air",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mistech:item/rune_paper_fire",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 14281388
+        },
+        {
+          "type": "minecraft:constant",
+          "value": 16777215
+        }
+      ]
+    }
+  }
+}

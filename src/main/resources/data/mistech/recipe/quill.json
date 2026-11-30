@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mistech:knife",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "mistech:quill",
+    "count": 1
+  }
+}
