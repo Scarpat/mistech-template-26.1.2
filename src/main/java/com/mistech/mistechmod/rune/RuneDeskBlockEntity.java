@@ -226,7 +226,7 @@ public class RuneDeskBlockEntity extends BlockEntity implements WorkStation {
             return;
         }
         if (side >= 10) { // seletor: escolhe a runa (só as aprendidas, só antes do primeiro traço)
-            RuneType pick = RuneType.values()[Math.min(side - 10, RuneType.values().length - 1)];
+            RuneType pick = RuneType.BASIC[Math.min(side - 10, RuneType.BASIC.length - 1)];
             if (progress > 0) {
                 return;
             }
@@ -246,7 +246,7 @@ public class RuneDeskBlockEntity extends BlockEntity implements WorkStation {
         if (side >= 2) { // rodinha: próxima runa conhecida, só antes do primeiro traço
             if (progress == 0) {
                 // na ordem dos espaços do seletor (Fogo, Água, Terra, Ar), pulando as que não aprendeu
-                RuneType[] all = RuneType.values();
+                RuneType[] all = RuneType.BASIC;
                 int k = rune.ordinal();
                 do {
                     k = Math.floorMod(k + (side == 2 ? 1 : -1), all.length);
@@ -305,7 +305,7 @@ public class RuneDeskBlockEntity extends BlockEntity implements WorkStation {
 
     @Override
     public int selectorSize() {
-        return RuneType.values().length;
+        return RuneType.BASIC.length;
     }
 
     @Override

@@ -33,7 +33,7 @@ public class RuneStoneRenderer implements BlockEntityRenderer<RuneStoneBlockEnti
     private static final Map<RuneType, Supplier<ItemStack>> GLYPHS = new EnumMap<>(RuneType.class);
 
     static {
-        for (RuneType r : RuneType.values()) {
+        for (RuneType r : RuneType.BASIC) {
             GLYPHS.put(r, com.google.common.base.Suppliers.memoize(() -> {
                 ItemStack s = new ItemStack(net.minecraft.world.item.Items.STICK);
                 s.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,

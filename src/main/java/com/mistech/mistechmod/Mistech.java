@@ -220,6 +220,9 @@ public class Mistech {
             () -> new PoiType(java.util.Set.copyOf(RUNE_STONE.get().getStateDefinition().getPossibleStates()), 0, 1));
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     /** As runas que o jogador já aprendeu ("fire", "water"...). Fica com ele ao morrer. */
+    /** Os livros-guia que o jogador já ganhou ("herbal", "runes"): cada um vem uma vez só. */
+    public static final Supplier<AttachmentType<List<String>>> GUIDES_GIVEN = ATTACHMENT_TYPES.register("guides_given",
+            () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("guides")).copyOnDeath().build());
     public static final Supplier<AttachmentType<List<String>>> KNOWN_RUNES = ATTACHMENT_TYPES.register("known_runes",
             () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("runes")).copyOnDeath()
                     .sync((holder, to) -> holder == to, ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())).build());
@@ -237,8 +240,15 @@ public class Mistech {
     // ----- Cajado de Foco: carrega Papeis Runicos e solta a runa mais forte; Terra levanta uma parede que some
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> STAFF_RUNES = COMPONENTS.registerComponentType("staff_runes",
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
+    public static final DeferredItem<com.mistech.mistechmod.guide.GuideBookItem> HERBAL_GUIDE = ITEMS.registerItem("herbal_guide",
+            p -> new com.mistech.mistechmod.guide.GuideBookItem("herbal", 12, p), p -> p.stacksTo(1));
+    public static final DeferredItem<com.mistech.mistechmod.guide.GuideBookItem> RUNE_GRIMOIRE = ITEMS.registerItem("rune_grimoire",
+            p -> new com.mistech.mistechmod.guide.GuideBookItem("runes", 13, p), p -> p.stacksTo(1));
     public static final DeferredItem<com.mistech.mistechmod.rune.FocusStaffItem> FOCUS_STAFF = ITEMS.registerItem("focus_staff",
             com.mistech.mistechmod.rune.FocusStaffItem::new, p -> p.durability(128));
+    public static final DeferredBlock<com.mistech.mistechmod.rune.ResonanceAltarBlock> RESONANCE_ALTAR = BLOCKS.registerBlock("resonance_altar",
+            com.mistech.mistechmod.rune.ResonanceAltarBlock::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(2.5F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(s -> 5));
+    public static final DeferredItem<BlockItem> RESONANCE_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(RESONANCE_ALTAR);
     public static final DeferredBlock<com.mistech.mistechmod.rune.EarthWallBlock> EARTH_WALL = BLOCKS.registerBlock("earth_wall",
             com.mistech.mistechmod.rune.EarthWallBlock::new, p -> p.mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.ROOTED_DIRT).noLootTable());
     public static final DeferredBlock<com.mistech.mistechmod.rune.RuneDeskBlock> RUNE_DESK = BLOCKS.registerBlock("rune_desk",
@@ -300,7 +310,10 @@ public class Mistech {
                 output.accept(FLUTE);
                 output.accept(CRUSHED_AMETHYST);
                 output.accept(TUNED_CRYSTAL);
+                output.accept(HERBAL_GUIDE);
+                output.accept(RUNE_GRIMOIRE);
                 output.accept(FOCUS_STAFF);
+                output.accept(RESONANCE_ALTAR_ITEM);
                 output.accept(QUILL);
                 output.accept(withBlend(RUNE_INK, List.of(1, TeaIngredients.AMETHYST)));
                 output.accept(RUNE_DESK_ITEM);
@@ -308,7 +321,7 @@ public class Mistech {
                     output.accept(com.mistech.mistechmod.rune.RunePaperItem.of(RUNE_PAPER, r));
                     output.accept(com.mistech.mistechmod.rune.RunePaperItem.of(RUNE_HEMP_PAPER, r));
                 }
-                for (com.mistech.mistechmod.rune.RuneType r : com.mistech.mistechmod.rune.RuneType.values()) {
+                for (com.mistech.mistechmod.rune.RuneType r : com.mistech.mistechmod.rune.RuneType.BASIC) {
                     ItemStack stone = new ItemStack(RUNE_STONE_ITEM.get());
                     stone.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(RuneStoneBlock.RUNE, r));
                     output.accept(stone);

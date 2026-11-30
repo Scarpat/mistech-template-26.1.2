@@ -55,6 +55,45 @@
             }
           ]
         }
+      },
+      {
+        "when": "lava",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16726544
+            }
+          ]
+        }
+      },
+      {
+        "when": "ice",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 12579071
+            }
+          ]
+        }
+      },
+      {
+        "when": "energy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16771130
+            }
+          ]
+        }
       }
     ],
     "fallback": {

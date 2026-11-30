@@ -31,6 +31,27 @@
           "type": "minecraft:model",
           "model": "mistech:item/rune_paper_air"
         }
+      },
+      {
+        "when": "lava",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_lava"
+        }
+      },
+      {
+        "when": "ice",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_ice"
+        }
+      },
+      {
+        "when": "energy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_energy"
+        }
       }
     ],
     "fallback": {

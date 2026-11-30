@@ -60,6 +60,9 @@ public class RunePaperItem extends Item {
             case WATER -> placeWater(level, ctx.getClickedPos(), ctx.getClickedFace(), player);
             case EARTH -> grow(level, ctx.getClickedPos());
             case AIR -> InteractionResult.PASS;
+            case LAVA -> placeFluid(level, ctx.getClickedPos(), ctx.getClickedFace(), Blocks.LAVA.defaultBlockState(), SoundEvents.BUCKET_EMPTY_LAVA);
+            case ICE -> freeze(level, ctx.getClickedPos(), 2);
+            case ENERGY -> strike(level, ctx.getClickedPos().relative(ctx.getClickedFace()));
         };
         if (r.consumesAction() && !level.isClientSide() && player != null) {
             stack.consume(1, player);
@@ -91,6 +94,50 @@ public class RunePaperItem extends Item {
             level.destroyBlock(pos, true);
             level.setBlock(pos, Blocks.WATER.defaultBlockState(), 11);
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private static InteractionResult placeFluid(Level level, BlockPos clicked, net.minecraft.core.Direction face,
+                                                net.minecraft.world.level.block.state.BlockState fluid, net.minecraft.sounds.SoundEvent sound) {
+        BlockPos pos = level.getBlockState(clicked).canBeReplaced() ? clicked : clicked.relative(face);
+        if (!level.getBlockState(pos).canBeReplaced()) {
+            return InteractionResult.FAIL;
+        }
+        if (!level.isClientSide()) {
+            level.destroyBlock(pos, true);
+            level.setBlock(pos, fluid, 11);
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, 1F, 1F);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Gelo: a água em volta vira gelo (fontes) ou gelo quebradiço (correntes). */
+    public static InteractionResult freeze(Level level, BlockPos center, int r) {
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        boolean any = false;
+        for (BlockPos p : BlockPos.betweenClosed(center.offset(-r, -1, -r), center.offset(r, 1, r))) {
+            var s = level.getBlockState(p);
+            if (s.is(Blocks.WATER)) {
+                level.setBlockAndUpdate(p, s.getFluidState().isSource() ? Blocks.ICE.defaultBlockState() : Blocks.FROSTED_ICE.defaultBlockState());
+                any = true;
+            }
+        }
+        ((ServerLevel) level).sendParticles(ParticleTypes.SNOWFLAKE, center.getX() + 0.5, center.getY() + 1, center.getZ() + 0.5, 30, r, 0.5, r, 0.02);
+        level.playSound(null, center, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1F, 1.6F);
+        return any ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+    }
+
+    /** Energia: um raio cai ali. */
+    public static InteractionResult strike(Level level, BlockPos at) {
+        if (level instanceof ServerLevel server) {
+            var bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(server, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (bolt != null) {
+                bolt.snapTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(at));
+                server.addFreshEntity(bolt);
+            }
         }
         return InteractionResult.SUCCESS;
     }

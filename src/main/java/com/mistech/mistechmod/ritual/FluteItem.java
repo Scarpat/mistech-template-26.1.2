@@ -43,6 +43,7 @@ public class FluteItem extends Item {
     public static void play(ServerLevel level, LivingEntity player) {
         if (player instanceof Player p) {
             RitualCircle.instrument(level, player.blockPosition(), RitualCircle.Instrument.FLUTE, p);
+            com.mistech.mistechmod.rune.ResonanceAltarBlock.hearFlute(level, player.blockPosition(), p);
         }
         com.mistech.mistechmod.gnome.GnomeEntity.hearMusic(level, player.blockPosition());
         int note = Math.round((90F - player.getXRot()) / 180F * 24F);

@@ -123,6 +123,9 @@ public class SmokeItem extends Item {
                     case WATER -> MobEffects.WATER_BREATHING;
                     case EARTH -> MobEffects.RESISTANCE;
                     case AIR -> MobEffects.SLOW_FALLING;
+                    case LAVA -> MobEffects.STRENGTH;
+                    case ICE -> MobEffects.SPEED;
+                    case ENERGY -> MobEffects.HASTE;
                 };
                 MobEffectInstance cur = player.getEffect(effect);
                 player.addEffect(new MobEffectInstance(effect, (cur == null ? 0 : cur.getDuration()) + 600, 0));
@@ -134,6 +137,9 @@ public class SmokeItem extends Item {
                     case WATER -> ParticleTypes.FALLING_WATER;
                     case EARTH -> ParticleTypes.COMPOSTER;
                     case AIR -> ParticleTypes.CLOUD;
+                    case LAVA -> ParticleTypes.LAVA;
+                    case ICE -> ParticleTypes.SNOWFLAKE;
+                    case ENERGY -> ParticleTypes.ELECTRIC_SPARK;
                 };
                 server.sendParticles(puff, mouth.x + look.x * 0.6, mouth.y + look.y * 0.6, mouth.z + look.z * 0.6, 8, 0.15, 0.1, 0.15, 0.01);
             }

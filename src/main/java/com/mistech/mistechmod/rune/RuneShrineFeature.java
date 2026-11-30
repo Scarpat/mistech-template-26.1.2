@@ -69,7 +69,7 @@ public class RuneShrineFeature extends Feature<NoneFeatureConfiguration> {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             level.setBlock(c.relative(d).below(), Blocks.POLISHED_ANDESITE.defaultBlockState(), 2);
         }
-        RuneType rune = RuneType.values()[rnd.nextInt(RuneType.values().length)];
+        RuneType rune = RuneType.BASIC[rnd.nextInt(RuneType.BASIC.length)];
         level.setBlock(c, Mistech.RUNE_STONE.get().defaultBlockState().setValue(RuneStoneBlock.RUNE, rune), 2);
         // pilares quebrados nos cantos
         for (int sx = -1; sx <= 1; sx += 2) {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "PPP"
+  ],
+  "key": {
+    "C": "mistech:tuned_crystal",
+    "P": "minecraft:polished_deepslate"
+  },
+  "result": {
+    "id": "mistech:resonance_altar",
+    "count": 1
+  }
+}

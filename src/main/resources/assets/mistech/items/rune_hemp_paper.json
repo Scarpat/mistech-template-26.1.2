@@ -71,6 +71,57 @@
             }
           ]
         }
+      },
+      {
+        "when": "lava",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_lava",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      },
+      {
+        "when": "ice",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_ice",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
+      },
+      {
+        "when": "energy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/rune_paper_energy",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 14281388
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 16777215
+            }
+          ]
+        }
       }
     ],
     "fallback": {

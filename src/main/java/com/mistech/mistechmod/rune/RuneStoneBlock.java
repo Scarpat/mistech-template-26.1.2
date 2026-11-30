@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class RuneStoneBlock extends BaseEntityBlock {
     public static final MapCodec<RuneStoneBlock> CODEC = simpleCodec(RuneStoneBlock::new);
-    public static final EnumProperty<RuneType> RUNE = EnumProperty.create("rune", RuneType.class);
+    public static final EnumProperty<RuneType> RUNE = EnumProperty.create("rune", RuneType.class, RuneType::basic);
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
 
     public RuneStoneBlock(Properties properties) {
@@ -66,6 +66,7 @@ public class RuneStoneBlock extends BaseEntityBlock {
         updated.add(rune.getSerializedName());
         player.setData(Mistech.KNOWN_RUNES, updated);
         player.sendOverlayMessage(Component.translatable("mistech.rune.learned", name));
+        com.mistech.mistechmod.guide.GuideBookItem.giveOnce(player, Mistech.RUNE_GRIMOIRE.get(), "runes");
         server.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 60, 0.4, 0.5, 0.4, 0.8);
         server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.2, 0.3, 0.2, 0.03);
         server.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, 0.8F);

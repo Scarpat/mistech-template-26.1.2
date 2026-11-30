@@ -23,7 +23,14 @@ public enum RuneType implements StringRepresentable {
     AIR("air", new int[][][]{
             {{3, 4}, {10, 4}, {12, 2}},                     // três correntes de vento
             {{2, 8}, {13, 8}},
-            {{12, 12}, {5, 12}, {3, 14}}});
+            {{12, 12}, {5, 12}, {3, 14}}}),
+    // fundidas no Altar de Ressonância (não se aprendem nas pedras)
+    LAVA("lava", new int[][][]{{{8, 2}, {3, 12}, {12, 12}, {8, 2}}, {{2, 14}, {6, 13}, {9, 14}, {13, 13}}}),
+    ICE("ice", new int[][][]{{{8, 1}, {8, 14}}, {{2, 4}, {13, 11}}, {{2, 11}, {13, 4}}}),
+    ENERGY("energy", new int[][][]{{{10, 1}, {5, 8}, {10, 8}, {5, 14}}});
+
+    /** As quatro que se aprendem nas Pedras Rúnicas e se escrevem na Escrivaninha. */
+    public static final RuneType[] BASIC = {FIRE, WATER, EARTH, AIR};
 
     private final String name;
     private final StrokeSet strokes;
@@ -36,6 +43,25 @@ public enum RuneType implements StringRepresentable {
     @Override
     public String getSerializedName() {
         return name;
+    }
+
+    public boolean basic() {
+        return ordinal() < 4;
+    }
+
+    /** Altar de Ressonância: duas runas básicas que se fundem (em qualquer ordem), ou null. */
+    public static @Nullable RuneType fuse(RuneType a, RuneType b) {
+        java.util.Set<RuneType> s = java.util.EnumSet.of(a, b);
+        if (s.equals(java.util.EnumSet.of(FIRE, EARTH))) {
+            return LAVA;
+        }
+        if (s.equals(java.util.EnumSet.of(WATER, AIR))) {
+            return ICE;
+        }
+        if (s.equals(java.util.EnumSet.of(FIRE, AIR))) {
+            return ENERGY;
+        }
+        return null;
     }
 
     public String key() {
@@ -53,6 +79,9 @@ public enum RuneType implements StringRepresentable {
             case WATER -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.KELP, net.minecraft.world.item.Items.CLAY_BALL};
             case EARTH -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.BONE_MEAL, net.minecraft.world.item.Items.WHEAT_SEEDS};
             case AIR -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.FEATHER, net.minecraft.world.item.Items.SUGAR};
+            case LAVA -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.MAGMA_CREAM, net.minecraft.world.item.Items.BLAZE_POWDER};
+            case ICE -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.PACKED_ICE, net.minecraft.world.item.Items.SNOWBALL};
+            case ENERGY -> new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.REDSTONE, net.minecraft.world.item.Items.GLOWSTONE_DUST};
         };
     }
 

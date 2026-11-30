@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "mistech:crushed_amethyst"
+  ],
+  "result": {
+    "id": "mistech:rune_grimoire",
+    "count": 1
+  }
+}

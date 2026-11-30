@@ -47,7 +47,7 @@ public class RuneDeskRenderer implements BlockEntityRenderer<RuneDeskBlockEntity
     private static final List<Supplier<ItemStack>> GLYPHS = new ArrayList<>();
 
     static {
-        for (RuneType r : RuneType.values()) {
+        for (RuneType r : RuneType.BASIC) {
             GLYPHS.add(marker("rune_glyph_" + r.getSerializedName()));
         }
     }
@@ -75,7 +75,7 @@ public class RuneDeskRenderer implements BlockEntityRenderer<RuneDeskBlockEntity
         float cursorX, cursorY, time;
         int selected;
         float selectorX;
-        boolean[] known = new boolean[RuneType.values().length];
+        boolean[] known = new boolean[RuneType.BASIC.length];
         ItemStackRenderState paper = new ItemStackRenderState();
         ItemStackRenderState ink = new ItemStackRenderState();
         ItemStackRenderState light = new ItemStackRenderState();
@@ -142,7 +142,7 @@ public class RuneDeskRenderer implements BlockEntityRenderer<RuneDeskBlockEntity
         var player = Minecraft.getInstance().player;
         List<String> known = player == null ? List.of() : player.getData(Mistech.KNOWN_RUNES);
         state.glyphs = new ArrayList<>();
-        for (RuneType r : RuneType.values()) {
+        for (RuneType r : RuneType.BASIC) {
             state.known[r.ordinal()] = known.contains(r.getSerializedName());
             ItemStackRenderState g = new ItemStackRenderState();
             itemModelResolver.updateForTopItem(g, GLYPHS.get(r.ordinal()).get(), ItemDisplayContext.FIXED, level, null, 10 + r.ordinal());

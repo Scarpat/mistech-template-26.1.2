@@ -1,0 +1,707 @@
+{
+  "title": "guide.mistech.runes.title",
+  "subtitle": "guide.mistech.runes.subtitle",
+  "intro": "guide.mistech.runes.intro",
+  "categories": [
+    {
+      "id": "discovery",
+      "icon": "mistech:rune_stone",
+      "name": "guide.mistech.runes.cat.discovery",
+      "description": "guide.mistech.runes.cat.discovery.desc",
+      "links": [],
+      "entries": [
+        {
+          "id": "first_rune",
+          "icon": "mistech:rune_grimoire",
+          "name": "guide.mistech.runes.entry.first_rune",
+          "deps": [],
+          "task": {
+            "type": "read"
+          },
+          "x": 0.0,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.first_rune.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.first_rune.2"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "rune_stones",
+          "icon": "mistech:rune_stone",
+          "name": "guide.mistech.runes.entry.rune_stones",
+          "deps": [
+            "first_rune"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "spotlight",
+              "item": "mistech:rune_stone",
+              "text": "guide.mistech.runes.rune_stones.spot"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_stones.1"
+            }
+          ]
+        },
+        {
+          "id": "hunting",
+          "icon": "mistech:pendulum",
+          "name": "guide.mistech.runes.entry.hunting",
+          "deps": [
+            "rune_stones"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.hunting.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "icon": "mistech:totem",
+      "name": "guide.mistech.runes.cat.circle",
+      "description": "guide.mistech.runes.cat.circle.desc",
+      "links": [
+        {
+          "id": "first_rune",
+          "x": 0.0,
+          "y": 0.6
+        }
+      ],
+      "entries": [
+        {
+          "id": "crushed_amethyst",
+          "icon": "mistech:crushed_amethyst",
+          "name": "guide.mistech.runes.entry.crushed_amethyst",
+          "deps": [
+            "first_rune"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:crushed_amethyst"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.crushed_amethyst.1"
+            }
+          ]
+        },
+        {
+          "id": "charged_campfire",
+          "icon": "minecraft:soul_campfire",
+          "name": "guide.mistech.runes.entry.charged_campfire",
+          "deps": [
+            "crushed_amethyst"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.charged_campfire.1"
+            }
+          ]
+        },
+        {
+          "id": "knife",
+          "icon": "mistech:knife",
+          "name": "guide.mistech.runes.entry.knife",
+          "deps": [
+            "first_rune"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:knife"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:flint",
+                "",
+                "minecraft:stick",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:knife",
+              "text": "guide.mistech.runes.knife.recipe"
+            }
+          ]
+        },
+        {
+          "id": "totems",
+          "icon": "mistech:totem",
+          "name": "guide.mistech.runes.entry.totems",
+          "deps": [
+            "knife"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:totem"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.totems.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.totems.2"
+            }
+          ]
+        },
+        {
+          "id": "instruments",
+          "icon": "mistech:drum",
+          "name": "guide.mistech.runes.entry.instruments",
+          "deps": [
+            "knife"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:drum",
+              "mistech:flute"
+            ]
+          },
+          "x": 3.2,
+          "y": 2.4,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:leather",
+                "minecraft:leather",
+                "minecraft:leather",
+                "minecraft:oak_planks",
+                "minecraft:string",
+                "minecraft:oak_planks",
+                "minecraft:oak_planks",
+                "minecraft:oak_planks",
+                "minecraft:oak_planks"
+              ],
+              "result": "mistech:drum",
+              "text": "guide.mistech.runes.instruments.recipe"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:knife",
+                "minecraft:stick",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:flute",
+              "text": "guide.mistech.runes.flute.recipe",
+              "shapeless": true
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.instruments.1"
+            }
+          ]
+        },
+        {
+          "id": "ring",
+          "icon": "minecraft:soul_campfire",
+          "name": "guide.mistech.runes.entry.ring",
+          "deps": [
+            "charged_campfire",
+            "totems",
+            "instruments"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "T000T",
+                "00I00",
+                "0ICI0",
+                "00000",
+                "T000T"
+              ],
+              "key": {
+                "T": "mistech:totem",
+                "I": "mistech:incense_holder",
+                "C": "minecraft:campfire"
+              },
+              "text": "guide.mistech.runes.ring.legend"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.ring.1"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "rituals",
+          "icon": "mistech:flute",
+          "name": "guide.mistech.runes.entry.rituals",
+          "deps": [
+            "ring"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rituals.1"
+            }
+          ]
+        },
+        {
+          "id": "tuned_crystal",
+          "icon": "mistech:tuned_crystal",
+          "name": "guide.mistech.runes.entry.tuned_crystal",
+          "deps": [
+            "rituals"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:tuned_crystal"
+            ]
+          },
+          "x": 8.0,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.tuned_crystal.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "icon": "mistech:rune_desk",
+      "name": "guide.mistech.runes.cat.writing",
+      "description": "guide.mistech.runes.cat.writing.desc",
+      "links": [
+        {
+          "id": "crushed_amethyst",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "tuned_crystal",
+          "x": 0.0,
+          "y": 0.6
+        }
+      ],
+      "entries": [
+        {
+          "id": "rune_ink",
+          "icon": "mistech:rune_ink",
+          "name": "guide.mistech.runes.entry.rune_ink",
+          "deps": [
+            "crushed_amethyst"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rune_ink"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_ink.1"
+            }
+          ]
+        },
+        {
+          "id": "quill",
+          "icon": "mistech:quill",
+          "name": "guide.mistech.runes.entry.quill",
+          "deps": [
+            "rune_ink"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:quill"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:knife",
+                "minecraft:feather",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:quill",
+              "text": "guide.mistech.runes.quill.recipe",
+              "shapeless": true
+            }
+          ]
+        },
+        {
+          "id": "rune_desk",
+          "icon": "mistech:rune_desk",
+          "name": "guide.mistech.runes.entry.rune_desk",
+          "deps": [
+            "quill",
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rune_desk"
+            ]
+          },
+          "x": 4.8,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "#minecraft:wooden_slabs",
+                "mistech:tuned_crystal",
+                "#minecraft:wooden_slabs",
+                "#minecraft:planks",
+                "#minecraft:planks",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:rune_desk",
+              "text": "guide.mistech.runes.rune_desk.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_desk.1"
+            }
+          ]
+        },
+        {
+          "id": "rune_paper",
+          "icon": "mistech:rune_paper",
+          "name": "guide.mistech.runes.entry.rune_paper",
+          "deps": [
+            "rune_desk"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rune_paper"
+            ]
+          },
+          "x": 6.4,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_paper.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_paper.2"
+            }
+          ]
+        },
+        {
+          "id": "paper_uses",
+          "icon": "mistech:rune_paper",
+          "name": "guide.mistech.runes.entry.paper_uses",
+          "deps": [
+            "rune_paper"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.paper_uses.1"
+            }
+          ]
+        },
+        {
+          "id": "rune_joint",
+          "icon": "mistech:rune_hemp_paper",
+          "name": "guide.mistech.runes.entry.rune_joint",
+          "deps": [
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rune_hemp_paper"
+            ]
+          },
+          "x": 8.0,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_joint.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "icon": "mistech:focus_staff",
+      "name": "guide.mistech.runes.cat.staff",
+      "description": "guide.mistech.runes.cat.staff.desc",
+      "links": [
+        {
+          "id": "rune_paper",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "focus_staff",
+          "icon": "mistech:focus_staff",
+          "name": "guide.mistech.runes.entry.focus_staff",
+          "deps": [
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:focus_staff"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "minecraft:stick",
+                "",
+                "minecraft:stick",
+                "",
+                ""
+              ],
+              "result": "mistech:focus_staff",
+              "text": "guide.mistech.runes.focus_staff.recipe"
+            }
+          ]
+        },
+        {
+          "id": "staff_ritual",
+          "icon": "minecraft:soul_campfire",
+          "name": "guide.mistech.runes.entry.staff_ritual",
+          "deps": [
+            "focus_staff",
+            "ring"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.staff_ritual.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.staff_ritual.2"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "staff_use",
+          "icon": "mistech:focus_staff",
+          "name": "guide.mistech.runes.entry.staff_use",
+          "deps": [
+            "staff_ritual"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.staff_use.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.staff_use.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resonance",
+      "icon": "mistech:resonance_altar",
+      "name": "guide.mistech.runes.cat.resonance",
+      "description": "guide.mistech.runes.cat.resonance.desc",
+      "links": [
+        {
+          "id": "rune_paper",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "resonance_altar",
+          "icon": "mistech:resonance_altar",
+          "name": "guide.mistech.runes.entry.resonance_altar",
+          "deps": [
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:resonance_altar"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "minecraft:polished_deepslate",
+                "minecraft:polished_deepslate",
+                "minecraft:polished_deepslate",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:resonance_altar",
+              "text": "guide.mistech.runes.resonance_altar.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.resonance_altar.1"
+            }
+          ]
+        },
+        {
+          "id": "fusions",
+          "icon": "mistech:rune_paper",
+          "name": "guide.mistech.runes.entry.fusions",
+          "deps": [
+            "resonance_altar"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.fusions.1"
+            }
+          ]
+        },
+        {
+          "id": "fused_runes",
+          "icon": "mistech:rune_paper",
+          "name": "guide.mistech.runes.entry.fused_runes",
+          "deps": [
+            "fusions"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.fused_runes.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.fused_runes.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

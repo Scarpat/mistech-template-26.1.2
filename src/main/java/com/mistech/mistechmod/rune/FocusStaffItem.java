@@ -93,7 +93,7 @@ public class FocusStaffItem extends Item {
             return InteractionResult.FAIL;
         }
         if (player.isShiftKeyDown()) { // próxima runa do cajado (na ordem Fogo, Água, Terra, Ar)
-            RuneType[] types = RuneType.values();
+            RuneType[] types = RuneType.values(); // as fundidas também entram no cajado
             int k = rune.ordinal();
             do {
                 k = (k + 1) % types.length;
@@ -160,6 +160,31 @@ public class FocusStaffItem extends Item {
                 level.playSound(null, base, SoundEvents.ROOTED_DIRT_PLACE, SoundSource.PLAYERS, 1F, 0.7F);
                 level.sendParticles(ParticleTypes.COMPOSTER, base.getX() + 0.5, base.getY() + 1.5, base.getZ() + 0.5, 20, 1, 1, 1, 0);
             }
+            case LAVA -> { // poça de magma onde se olha (3x3 no chão)
+                BlockPos hit = looked(level, player, 24);
+                if (hit != null) {
+                    for (BlockPos p : BlockPos.betweenClosed(hit.offset(-1, 0, -1), hit.offset(1, 0, 1))) {
+                        if (!level.getBlockState(p).isAir() && level.getBlockState(p).isSolidRender() && level.getBlockState(p.above()).canBeReplaced()) {
+                            level.setBlockAndUpdate(p, Blocks.MAGMA_BLOCK.defaultBlockState());
+                        }
+                    }
+                    level.sendParticles(ParticleTypes.LAVA, hit.getX() + 0.5, hit.getY() + 1, hit.getZ() + 0.5, 20, 1, 0.2, 1, 0);
+                    level.playSound(null, hit, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.PLAYERS, 1F, 0.8F);
+                }
+            }
+            case ICE -> { // congela a água em volta e deixa lentos os bichos perto
+                RunePaperItem.freeze(level, player.blockPosition().below(), 5);
+                for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(6), e -> e != player)) {
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 120, 2));
+                    e.setTicksFrozen(Math.max(e.getTicksFrozen(), 140));
+                }
+            }
+            case ENERGY -> { // raio onde se olha
+                BlockPos hit = looked(level, player, 32);
+                if (hit != null) {
+                    RunePaperItem.strike(level, hit.above());
+                }
+            }
             case AIR -> { // rajada em cone: empurra tudo à frente
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(7), e -> e != player)) {
                     Vec3 to = e.position().add(0, e.getBbHeight() / 2, 0).subtract(eye);
@@ -175,6 +200,13 @@ public class FocusStaffItem extends Item {
                 level.playSound(null, player.blockPosition(), SoundEvents.BREEZE_SHOOT, SoundSource.PLAYERS, 1F, 1F);
             }
         }
+    }
+
+    private static BlockPos looked(ServerLevel level, Player player, double reach) {
+        Vec3 eye = player.getEyePosition();
+        var hit = level.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(player.getLookAngle().scale(reach)),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+        return hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? hit.getBlockPos() : null;
     }
 
     @Override

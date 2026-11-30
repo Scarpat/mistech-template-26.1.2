@@ -1,0 +1,731 @@
+{
+  "title": "guide.mistech.herbal.title",
+  "subtitle": "guide.mistech.herbal.subtitle",
+  "intro": "guide.mistech.herbal.intro",
+  "categories": [
+    {
+      "id": "start",
+      "icon": "mistech:sage_leaf",
+      "name": "guide.mistech.herbal.cat.start",
+      "description": "guide.mistech.herbal.cat.start.desc",
+      "links": [],
+      "entries": [
+        {
+          "id": "welcome",
+          "icon": "mistech:herbal_guide",
+          "name": "guide.mistech.herbal.entry.welcome",
+          "deps": [],
+          "task": {
+            "type": "read"
+          },
+          "x": 0.0,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.welcome.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.welcome.2"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "wild",
+          "icon": "mistech:sage_leaf",
+          "name": "guide.mistech.herbal.entry.wild",
+          "deps": [
+            "welcome"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:sage_leaf",
+              "mistech:lavender_flower",
+              "mistech:chamomile_flower",
+              "mistech:rosemary_sprig",
+              "mistech:cannabis_leaf",
+              "mistech:tobacco_leaf",
+              "mistech:belladonna_berries"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.wild.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.wild.2"
+            }
+          ]
+        },
+        {
+          "id": "farming",
+          "icon": "mistech:sage_seeds",
+          "name": "guide.mistech.herbal.entry.farming",
+          "deps": [
+            "wild"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:sage_seeds",
+              "mistech:lavender_seeds",
+              "mistech:chamomile_seeds",
+              "mistech:rosemary_seeds",
+              "mistech:cannabis_seeds",
+              "mistech:tobacco_seeds",
+              "mistech:belladonna_seeds"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.farming.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.farming.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drying",
+      "icon": "mistech:drying_rack",
+      "name": "guide.mistech.herbal.cat.drying",
+      "description": "guide.mistech.herbal.cat.drying.desc",
+      "links": [
+        {
+          "id": "wild",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "drying_rack",
+          "icon": "mistech:drying_rack",
+          "name": "guide.mistech.herbal.entry.drying_rack",
+          "deps": [
+            "wild"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:drying_rack"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:stick",
+                "minecraft:string",
+                "minecraft:stick",
+                "minecraft:stick",
+                "",
+                "minecraft:stick",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:drying_rack",
+              "text": "guide.mistech.herbal.drying_rack.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.drying_rack.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.drying_rack.2"
+            }
+          ]
+        },
+        {
+          "id": "dried",
+          "icon": "mistech:dried_sage_leaf",
+          "name": "guide.mistech.herbal.entry.dried",
+          "deps": [
+            "drying_rack"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:dried_sage_leaf",
+              "mistech:dried_lavender_flower",
+              "mistech:dried_chamomile_flower",
+              "mistech:dried_rosemary_sprig",
+              "mistech:dried_cannabis_leaf",
+              "mistech:dried_tobacco_leaf",
+              "mistech:dried_belladonna_berries"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.dried.1"
+            }
+          ]
+        },
+        {
+          "id": "mortar",
+          "icon": "mistech:mortar",
+          "name": "guide.mistech.herbal.entry.mortar",
+          "deps": [
+            "dried"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:mortar"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "",
+                "minecraft:stick",
+                "minecraft:cobblestone",
+                "",
+                "minecraft:cobblestone",
+                "",
+                "minecraft:cobblestone",
+                ""
+              ],
+              "result": "mistech:mortar",
+              "text": "guide.mistech.herbal.mortar.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.mortar.1"
+            }
+          ]
+        },
+        {
+          "id": "ground",
+          "icon": "mistech:herb_blend",
+          "name": "guide.mistech.herbal.entry.ground",
+          "deps": [
+            "mortar"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:ground_sage",
+              "mistech:ground_lavender",
+              "mistech:ground_chamomile",
+              "mistech:ground_rosemary",
+              "mistech:ground_cannabis",
+              "mistech:ground_tobacco",
+              "mistech:ground_belladonna",
+              "mistech:herb_blend"
+            ]
+          },
+          "x": 4.8,
+          "y": 1.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.ground.1"
+            },
+            {
+              "type": "spotlight",
+              "item": "mistech:herb_blend",
+              "text": "guide.mistech.herbal.ground.spot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brews",
+      "icon": "mistech:kettle",
+      "name": "guide.mistech.herbal.cat.brews",
+      "description": "guide.mistech.herbal.cat.brews.desc",
+      "links": [
+        {
+          "id": "ground",
+          "x": 0.0,
+          "y": 0.6
+        }
+      ],
+      "entries": [
+        {
+          "id": "incense",
+          "icon": "mistech:incense",
+          "name": "guide.mistech.herbal.entry.incense",
+          "deps": [
+            "ground"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:incense"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:ground_sage",
+                "minecraft:stick",
+                "minecraft:honeycomb",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:incense",
+              "text": "guide.mistech.herbal.incense.recipe",
+              "shapeless": true
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.incense.1"
+            }
+          ]
+        },
+        {
+          "id": "incense_holder",
+          "icon": "mistech:incense_holder",
+          "name": "guide.mistech.herbal.entry.incense_holder",
+          "deps": [
+            "incense"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:incense_holder"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:stick",
+                "",
+                "minecraft:oak_slab",
+                "minecraft:oak_slab",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:incense_holder",
+              "text": "guide.mistech.herbal.incense_holder.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.incense_holder.1"
+            }
+          ]
+        },
+        {
+          "id": "kettle",
+          "icon": "mistech:kettle",
+          "name": "guide.mistech.herbal.entry.kettle",
+          "deps": [
+            "ground"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:kettle"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "",
+                "minecraft:stick",
+                "minecraft:brick",
+                "",
+                "minecraft:brick",
+                "minecraft:brick",
+                "minecraft:brick",
+                "minecraft:brick"
+              ],
+              "result": "mistech:kettle",
+              "text": "guide.mistech.herbal.kettle.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.kettle.1"
+            }
+          ]
+        },
+        {
+          "id": "cups",
+          "icon": "mistech:clay_cup",
+          "name": "guide.mistech.herbal.entry.cups",
+          "deps": [
+            "kettle"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:clay_cup"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:clay_ball",
+                "",
+                "minecraft:clay_ball",
+                "",
+                "minecraft:clay_ball",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:unfired_clay_cup",
+              "text": "guide.mistech.herbal.cups.recipe"
+            },
+            {
+              "type": "smelting",
+              "input": "mistech:unfired_clay_cup",
+              "result": "mistech:clay_cup",
+              "text": "guide.mistech.herbal.cups.smelt"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.cups.1"
+            }
+          ]
+        },
+        {
+          "id": "tea",
+          "icon": "mistech:tea",
+          "name": "guide.mistech.herbal.entry.tea",
+          "deps": [
+            "cups"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:tea"
+            ]
+          },
+          "x": 4.8,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.tea.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.tea.2"
+            }
+          ]
+        },
+        {
+          "id": "effects",
+          "icon": "mistech:lavender_flower",
+          "name": "guide.mistech.herbal.entry.effects",
+          "deps": [
+            "tea"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.effects.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.effects.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "icon": "mistech:joint",
+      "name": "guide.mistech.herbal.cat.smoke",
+      "description": "guide.mistech.herbal.cat.smoke.desc",
+      "links": [
+        {
+          "id": "ground",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "rolling_mat",
+          "icon": "mistech:rolling_mat",
+          "name": "guide.mistech.herbal.entry.rolling_mat",
+          "deps": [
+            "ground"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rolling_mat"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:bamboo",
+                "minecraft:string",
+                "minecraft:bamboo",
+                "minecraft:bamboo",
+                "minecraft:bamboo",
+                "minecraft:bamboo",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:rolling_mat",
+              "text": "guide.mistech.herbal.rolling_mat.recipe"
+            }
+          ]
+        },
+        {
+          "id": "hemp_paper",
+          "icon": "mistech:hemp_paper",
+          "name": "guide.mistech.herbal.entry.hemp_paper",
+          "deps": [
+            "rolling_mat"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:hemp_paper"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:hemp_paper",
+              "text": "guide.mistech.herbal.hemp_paper.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.hemp_paper.1"
+            }
+          ]
+        },
+        {
+          "id": "joint",
+          "icon": "mistech:joint",
+          "name": "guide.mistech.herbal.entry.joint",
+          "deps": [
+            "hemp_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:joint",
+              "mistech:cigar"
+            ]
+          },
+          "x": 4.8,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.joint.1"
+            }
+          ]
+        },
+        {
+          "id": "smoking",
+          "icon": "mistech:cigar",
+          "name": "guide.mistech.herbal.entry.smoking",
+          "deps": [
+            "joint"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.smoking.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.smoking.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "icon": "mistech:pendulum",
+      "name": "guide.mistech.herbal.cat.vision",
+      "description": "guide.mistech.herbal.cat.vision.desc",
+      "links": [
+        {
+          "id": "effects",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "vision",
+          "icon": "minecraft:brown_mushroom",
+          "name": "guide.mistech.herbal.entry.vision",
+          "deps": [
+            "effects"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.vision.1"
+            }
+          ]
+        },
+        {
+          "id": "gnomes",
+          "icon": "mistech:gnome_spawn_egg",
+          "name": "guide.mistech.herbal.entry.gnomes",
+          "deps": [
+            "vision"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnomes.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnomes.2"
+            }
+          ]
+        },
+        {
+          "id": "pendulum",
+          "icon": "mistech:pendulum",
+          "name": "guide.mistech.herbal.entry.pendulum",
+          "deps": [
+            "vision"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:pendulum"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:string",
+                "",
+                "",
+                "minecraft:gold_nugget",
+                "",
+                "",
+                "minecraft:amethyst_shard",
+                ""
+              ],
+              "result": "mistech:pendulum",
+              "text": "guide.mistech.herbal.pendulum.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.pendulum.1"
+            }
+          ]
+        },
+        {
+          "id": "next_path",
+          "icon": "mistech:rune_grimoire",
+          "name": "guide.mistech.herbal.entry.next_path",
+          "deps": [
+            "pendulum",
+            "gnomes"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 0.5,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.next_path.1"
+            }
+          ],
+          "size": "big"
+        }
+      ]
+    }
+  ]
+}
