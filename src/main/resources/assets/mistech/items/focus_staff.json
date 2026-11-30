@@ -1,0 +1,71 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "mistech:rune",
+    "cases": [
+      {
+        "when": "fire",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 16742942
+            }
+          ]
+        }
+      },
+      {
+        "when": "water",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 3963110
+            }
+          ]
+        }
+      },
+      {
+        "when": "earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 5154860
+            }
+          ]
+        }
+      },
+      {
+        "when": "air",
+        "model": {
+          "type": "minecraft:model",
+          "model": "mistech:item/focus_staff",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": 8378090
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mistech:item/focus_staff",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 6284240
+        }
+      ]
+    }
+  }
+}

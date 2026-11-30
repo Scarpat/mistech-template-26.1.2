@@ -185,5 +185,13 @@
   "mistech.desk.ink_full": "O tinteiro já está cheio.",
   "mistech.desk.needs": "Runa traçada! Agora entregue: %s",
   "mistech.desk.unknown": "Você ainda não aprendeu a Runa do %s.",
-  "mistech.desk.miss": "Leve a bolinha (ponta da pena) até o alvo, ou até uma runa do seletor."
+  "mistech.desk.miss": "Leve a bolinha (ponta da pena) até o alvo, ou até uma runa do seletor.",
+  "item.mistech.focus_staff": "Cajado de Foco",
+  "block.mistech.earth_wall": "Parede de Terra",
+  "mistech.staff.empty": "O cajado ainda não tem runa: faça o ritual com ele na Fogueira Carregada.",
+  "mistech.staff.hint_use": "Botão direito: lança | Shift + botão direito: troca a runa | Cristal Sintonizado: recarrega",
+  "mistech.staff.drained": "O cajado está sem carga: clique com Cristal Sintonizado em cima dele no inventário.",
+  "mistech.staff.hint_ritual": "Ponha na Fogueira Carregada e ofereça a runa nos totens",
+  "mistech.ritual.staff.no_offer": "Os totens não oferecem uma runa: Papel Rúnico, os materiais dela e Ametista Fragmentada.",
+  "mistech.ritual.staff.done": "A runa entrou no cajado!"
 }

@@ -43,6 +43,38 @@ public class TotemBlock extends HorizontalDirectionalBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    /** Totem como altar: botão direito com um item põe um dele flutuando em cima; mão vazia pega de volta. */
+    @Override
+    protected net.minecraft.world.InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level,
+                                                             BlockPos pos, net.minecraft.world.entity.player.Player player,
+                                                             net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        if (stack.isEmpty()) {
+            return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND; // mão vazia: useWithoutItem pega de volta
+        }
+        net.minecraft.world.phys.AABB top = new net.minecraft.world.phys.AABB(pos.above()).inflate(0, 0.3, 0);
+        if (level instanceof ServerLevel server && RitualCircle.altarItems(server, top).isEmpty()) {
+            RitualCircle.floatItem(server, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, stack.copyWithCount(1));
+            stack.consume(1, player);
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, 1.3F);
+        }
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                                  net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+        if (level instanceof ServerLevel server) {
+            RitualCircle.takeFrom(server, new net.minecraft.world.phys.AABB(pos.above()).inflate(0, 0.3, 0), player);
+        }
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        RitualCircle.release(level, new net.minecraft.world.phys.AABB(pos.above()).inflate(0, 0.3, 0));
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    }
+
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(AWAKE)) {

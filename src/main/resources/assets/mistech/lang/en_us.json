@@ -185,5 +185,13 @@
   "mistech.desk.ink_full": "The inkwell is already full.",
   "mistech.desk.needs": "Rune traced! Now hand over: %s",
   "mistech.desk.unknown": "You have not learned the %s Rune yet.",
-  "mistech.desk.miss": "Bring the dot (quill tip) to the target, or to a rune on the selector."
+  "mistech.desk.miss": "Bring the dot (quill tip) to the target, or to a rune on the selector.",
+  "item.mistech.focus_staff": "Focus Staff",
+  "block.mistech.earth_wall": "Earth Wall",
+  "mistech.staff.empty": "The staff has no rune yet: do the ritual with it on a Charged Campfire.",
+  "mistech.staff.hint_use": "Right-click: cast | Shift + right-click: switch rune | Tuned Crystal: recharge",
+  "mistech.staff.drained": "The staff is drained: click a Tuned Crystal onto it in your inventory.",
+  "mistech.staff.hint_ritual": "Place it on a Charged Campfire and offer the rune on the totems",
+  "mistech.ritual.staff.no_offer": "The totems offer no rune: Rune Paper, its materials and Crushed Amethyst.",
+  "mistech.ritual.staff.done": "The rune flowed into the staff!"
 }

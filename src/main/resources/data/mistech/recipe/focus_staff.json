@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "C": "mistech:tuned_crystal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "mistech:focus_staff",
+    "count": 1
+  }
+}

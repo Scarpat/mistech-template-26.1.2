@@ -39,7 +39,48 @@ public class ChargedCampfireBlock extends CampfireBlock {
         if (RitualCircle.isReady(level, pos)) {
             RitualCircle.awaken(level, pos);
         }
+        RitualCircle.tickInfusion(level, pos);
+        if (!level.getBlockState(pos).is(this)) {
+            return; // o ritual terminou e a fogueira voltou a ser comum
+        }
         level.scheduleTick(pos, this, 20);
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        RitualCircle.release(level, new net.minecraft.world.phys.AABB(pos).inflate(0.3, 1.2, 0.3)); // inclusive no fim do ritual
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+    }
+
+    /** O Cajado de Foco vai em cima da fogueira, flutuando no fogo; mão vazia pega de volta. */
+    @Override
+    protected net.minecraft.world.InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                                             net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+                                                             net.minecraft.world.phys.BlockHitResult hit) {
+        if (stack.isEmpty()) { // mão vazia pega o cajado de volta
+            if (level instanceof ServerLevel server) {
+                RitualCircle.takeFrom(server, new net.minecraft.world.phys.AABB(pos).inflate(0.3, 1.2, 0.3), player);
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        if (!stack.is(com.mistech.mistechmod.Mistech.FOCUS_STAFF)) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level instanceof ServerLevel server && RitualCircle.altarItems(server, new net.minecraft.world.phys.AABB(pos).inflate(0.3, 1.2, 0.3)).isEmpty()) {
+            RitualCircle.floatItem(server, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, stack.copyWithCount(1));
+            stack.consume(1, player);
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 1.0F);
+        }
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                                  net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+        if (level instanceof ServerLevel server && RitualCircle.takeFrom(server, new net.minecraft.world.phys.AABB(pos).inflate(0.3, 1.2, 0.3), player)) {
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return super.useWithoutItem(state, level, pos, player, hit);
     }
 
     @Override

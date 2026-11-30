@@ -234,6 +234,13 @@ public class Mistech {
             com.mistech.mistechmod.rune.RunePaperItem::new);
     public static final DeferredItem<com.mistech.mistechmod.rune.RunePaperItem> RUNE_HEMP_PAPER = ITEMS.registerItem("rune_hemp_paper",
             com.mistech.mistechmod.rune.RunePaperItem::new);
+    // ----- Cajado de Foco: carrega Papeis Runicos e solta a runa mais forte; Terra levanta uma parede que some
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> STAFF_RUNES = COMPONENTS.registerComponentType("staff_runes",
+            b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
+    public static final DeferredItem<com.mistech.mistechmod.rune.FocusStaffItem> FOCUS_STAFF = ITEMS.registerItem("focus_staff",
+            com.mistech.mistechmod.rune.FocusStaffItem::new, p -> p.durability(128));
+    public static final DeferredBlock<com.mistech.mistechmod.rune.EarthWallBlock> EARTH_WALL = BLOCKS.registerBlock("earth_wall",
+            com.mistech.mistechmod.rune.EarthWallBlock::new, p -> p.mapColor(MapColor.DIRT).strength(0.5F).sound(SoundType.ROOTED_DIRT).noLootTable());
     public static final DeferredBlock<com.mistech.mistechmod.rune.RuneDeskBlock> RUNE_DESK = BLOCKS.registerBlock("rune_desk",
             com.mistech.mistechmod.rune.RuneDeskBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> RUNE_DESK_ITEM = ITEMS.registerSimpleBlockItem(RUNE_DESK);
@@ -293,6 +300,7 @@ public class Mistech {
                 output.accept(FLUTE);
                 output.accept(CRUSHED_AMETHYST);
                 output.accept(TUNED_CRYSTAL);
+                output.accept(FOCUS_STAFF);
                 output.accept(QUILL);
                 output.accept(withBlend(RUNE_INK, List.of(1, TeaIngredients.AMETHYST)));
                 output.accept(RUNE_DESK_ITEM);

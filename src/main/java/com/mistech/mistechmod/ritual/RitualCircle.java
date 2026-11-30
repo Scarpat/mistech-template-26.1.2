@@ -4,6 +4,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.ArrayList;
+
+import com.mistech.mistechmod.rune.FocusStaffItem;
+import com.mistech.mistechmod.rune.RuneType;
 
 import com.mistech.mistechmod.Mistech;
 import com.mistech.mistechmod.herb.IncenseHolderBlock;
@@ -29,6 +34,9 @@ import net.minecraft.world.phys.AABB;
  * Pronta, os olhos dos totens brilham em roxo (TotemBlock.AWAKE). Tocar instrumentos perto conduz o ritual:
  * 16 notas no total; só tambor = Chuva, só flauta = Crescimento, os dois (4+ de cada) = Sintonia.
  * No fim a fogueira gasta a carga e volta a ser comum.
+ * Com o Cajado de Foco em cima da fogueira, o ritual é outro: os totens são altares (itens flutuando em cima deles,
+ * ALTAR_TAG); se oferecem Papel Rúnico + os materiais da runa + Ametista Fragmentada, no fim das notas os itens voam
+ * para o cajado e a runa entra nele (INFUSE_TICKS depois, no tick da fogueira).
  */
 public final class RitualCircle {
     public static final int RADIUS = 6;
@@ -46,6 +54,115 @@ public final class RitualCircle {
     }
 
     private static final Map<Key, Progress> PROGRESS = new HashMap<>();
+
+    public static final String ALTAR_TAG = "mistech_altar";
+    private static final int INFUSE_TICKS = 40;
+
+    private record Infusion(List<UUID> items, UUID staff, RuneType rune, long end) {}
+
+    private static final Map<Key, Infusion> INFUSING = new HashMap<>();
+
+    /** Um item parado no ar, sem gravidade, que ninguém pega andando por cima: o que está num altar. */
+    public static ItemEntity floatItem(ServerLevel level, double x, double y, double z, ItemStack stack) {
+        ItemEntity e = new ItemEntity(level, x, y, z, stack, 0, 0, 0);
+        e.setNoGravity(true);
+        e.setNeverPickUp();
+        e.setUnlimitedLifetime();
+        e.addTag(ALTAR_TAG);
+        level.addFreshEntity(e);
+        return e;
+    }
+
+    public static List<ItemEntity> altarItems(ServerLevel level, AABB box) {
+        return level.getEntitiesOfClass(ItemEntity.class, box, e -> e.entityTags().contains(ALTAR_TAG));
+    }
+
+    /** O altar sumiu (totem quebrado, fogueira apagada ou trocada): o que estava em cima cai como item comum. */
+    public static void release(ServerLevel level, AABB box) {
+        for (ItemEntity e : altarItems(level, box)) {
+            e.removeTag(ALTAR_TAG);
+            e.setNoGravity(false);
+            e.setDefaultPickUpDelay();
+        }
+    }
+
+    /** Botão direito num altar (totem ou fogueira) sem nada na mão: devolve o que está em cima. */
+    public static boolean takeFrom(ServerLevel level, AABB box, Player player) {
+        List<ItemEntity> on = altarItems(level, box);
+        if (on.isEmpty()) {
+            return false;
+        }
+        for (Infusion inf : INFUSING.values()) {
+            if (inf.items().contains(on.get(0).getUUID()) || inf.staff().equals(on.get(0).getUUID())) {
+                return true; // já está indo para o cajado
+            }
+        }
+        ItemStack s = on.get(0).getItem().copy();
+        on.get(0).discard();
+        if (!player.getInventory().add(s)) {
+            player.drop(s, false);
+        }
+        level.playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.2F);
+        return true;
+    }
+
+    private static AABB onFire(BlockPos fire) {
+        return new AABB(fire).inflate(0.3, 1.2, 0.3);
+    }
+
+    /** A runa que os altares em volta oferecem (Papel Rúnico dela + os materiais dela + Ametista Fragmentada). */
+    private static RuneType offered(List<ItemEntity> altars, List<ItemEntity> used) {
+        for (RuneType r : RuneType.values()) {
+            List<ItemEntity> pick = new ArrayList<>();
+            ItemEntity paper = altars.stream().filter(e -> e.getItem().is(Mistech.RUNE_PAPER)
+                    && r.getSerializedName().equals(e.getItem().get(Mistech.RUNE.get()))).findFirst().orElse(null);
+            if (paper == null) {
+                continue;
+            }
+            pick.add(paper);
+            List<net.minecraft.world.item.Item> want = new ArrayList<>(List.of(r.materials()));
+            want.add(Mistech.CRUSHED_AMETHYST.get());
+            boolean ok = true;
+            for (net.minecraft.world.item.Item w : want) {
+                ItemEntity m = altars.stream().filter(e -> e.getItem().is(w) && !pick.contains(e)).findFirst().orElse(null);
+                if (m == null) {
+                    ok = false;
+                    break;
+                }
+                pick.add(m);
+            }
+            if (ok) {
+                used.addAll(pick);
+                return r;
+            }
+        }
+        return null;
+    }
+
+    /** Tick da Fogueira Carregada: termina a infusão quando os itens chegam ao cajado. */
+    public static void tickInfusion(ServerLevel level, BlockPos fire) {
+        Key key = new Key(level, fire);
+        Infusion inf = INFUSING.get(key);
+        if (inf == null) {
+            return;
+        }
+        level.sendParticles(ParticleTypes.ENCHANT, fire.getX() + 0.5, fire.getY() + 1.2, fire.getZ() + 0.5, 30, 0.8, 0.6, 0.8, 0.6);
+        if (level.getGameTime() < inf.end()) {
+            return;
+        }
+        INFUSING.remove(key);
+        for (UUID id : inf.items()) {
+            if (level.getEntity(id) instanceof ItemEntity e) {
+                e.discard();
+            }
+        }
+        if (level.getEntity(inf.staff()) instanceof ItemEntity staff) {
+            ItemStack s = staff.getItem().copy();
+            FocusStaffItem.bind(s, inf.rune());
+            staff.setItem(s);
+        }
+        finish(level, fire, "staff");
+    }
 
     private RitualCircle() {}
 
@@ -93,6 +210,9 @@ public final class RitualCircle {
         }
         BlockPos fire = found.get().immutable();
         Key key = new Key(level, fire);
+        if (INFUSING.containsKey(key)) {
+            return;
+        }
         Progress pr = PROGRESS.computeIfAbsent(key, k -> new Progress());
         long now = level.getGameTime();
         if (now - pr.last > TIMEOUT) {
@@ -110,6 +230,26 @@ public final class RitualCircle {
                 0, total / 24.0, 0, 0, 1);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, fire.getX() + 0.5, fire.getY() + 0.6, fire.getZ() + 0.5, 4 + total, 0.3, 0.4, 0.3, 0.05);
         if (total < NOTES) {
+            return;
+        }
+        List<ItemEntity> staff = altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList();
+        if (!staff.isEmpty()) { // ritual do cajado: os itens dos altares voam para ele
+            PROGRESS.remove(key);
+            List<ItemEntity> used = new ArrayList<>();
+            RuneType rune = offered(altarItems(level, new AABB(fire).inflate(RADIUS, 3, RADIUS)).stream()
+                    .filter(e -> !e.getItem().is(Mistech.FOCUS_STAFF)).toList(), used);
+            if (rune == null) {
+                player.sendOverlayMessage(Component.translatable("mistech.ritual.staff.no_offer"));
+                return;
+            }
+            ItemEntity target = staff.get(0);
+            for (ItemEntity e : used) {
+                // atrito do ar 0.98 por tick: (1 - 0.98^40) / 0.02 = 27.7, chega perto do cajado em uns 40 ticks
+                e.setDeltaMovement(target.position().subtract(e.position()).scale(1 / 27.7));
+                level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 0.2, e.getZ(), 6, 0.1, 0.1, 0.1, 0.02);
+            }
+            INFUSING.put(key, new Infusion(used.stream().map(ItemEntity::getUUID).toList(), target.getUUID(), rune, now + INFUSE_TICKS));
+            level.playSound(null, fire, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1F, 1.4F);
             return;
         }
         boolean both = pr.drum >= BOTH && pr.flute >= BOTH;
