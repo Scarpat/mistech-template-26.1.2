@@ -55,7 +55,7 @@ public class RollingMatBlockEntity extends BlockEntity implements WorkStation {
     }
 
     public static boolean isWrapper(ItemStack stack) {
-        return stack.is(Mistech.HEMP_PAPER) || stack.is(Mistech.TOBACCO.dried());
+        return stack.is(Mistech.HEMP_PAPER) || stack.is(Mistech.RUNE_HEMP_PAPER) || stack.is(Mistech.TOBACCO.dried());
     }
 
     /** Erva moída ou Mistura de Ervas (cogumelo não vai no fumo). */
@@ -104,7 +104,12 @@ public class RollingMatBlockEntity extends BlockEntity implements WorkStation {
         if (wrapper.isEmpty() || filling.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        return Mistech.withBlend(wrapper.is(Mistech.HEMP_PAPER) ? Mistech.JOINT : Mistech.CIGAR, List.copyOf(filling));
+        ItemStack out = Mistech.withBlend(wrapper.is(Mistech.TOBACCO.dried()) ? Mistech.CIGAR : Mistech.JOINT, List.copyOf(filling));
+        String rune = wrapper.get(Mistech.RUNE.get());
+        if (rune != null) { // Papel de Cânhamo Rúnico: baseado rúnico, a runa vai junto
+            out.set(Mistech.RUNE.get(), rune);
+        }
+        return out;
     }
 
     // ----- WorkStation (bolar)

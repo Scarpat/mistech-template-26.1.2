@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import com.mistech.mistechmod.Mistech;
 import com.mistech.mistechmod.gnome.GnomeEntity;
+import com.mistech.mistechmod.rune.RuneType;
 import com.mistech.mistechmod.tea.TeaIngredients;
 
 import net.minecraft.ChatFormatting;
@@ -16,6 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -32,6 +34,8 @@ import net.minecraft.world.phys.Vec3;
  * Apagado: botão direito com isqueiro (pederneira) ou carga de fogo na outra mão acende.
  * Aceso (mistech:puffs = tragadas que faltam): segurar o botão direito dá uma tragada — fumaça sai da boca e
  * as ervas fazem efeito (como no chá, a cada tragada). Cannabis no recheio abre um pouco a Visão.
+ * Baseado rúnico (enrolado no Papel de Cânhamo Rúnico, mistech:rune): cada tragada também dá o efeito do elemento,
+ * e a fumaça sai com a cor dele.
  */
 public class SmokeItem extends Item {
     public static final int PUFFS = 4;
@@ -112,6 +116,27 @@ public class SmokeItem extends Item {
             }
             Vec3 mouth = player.getEyePosition().add(0, -0.1, 0);
             Vec3 look = player.getLookAngle();
+            RuneType rune = RuneType.byName(stack.getOrDefault(Mistech.RUNE.get(), ""));
+            if (rune != null) {
+                var effect = switch (rune) {
+                    case FIRE -> MobEffects.FIRE_RESISTANCE;
+                    case WATER -> MobEffects.WATER_BREATHING;
+                    case EARTH -> MobEffects.RESISTANCE;
+                    case AIR -> MobEffects.SLOW_FALLING;
+                };
+                MobEffectInstance cur = player.getEffect(effect);
+                player.addEffect(new MobEffectInstance(effect, (cur == null ? 0 : cur.getDuration()) + 600, 0));
+                if (rune == RuneType.AIR) {
+                    player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 0));
+                }
+                var puff = switch (rune) {
+                    case FIRE -> ParticleTypes.FLAME;
+                    case WATER -> ParticleTypes.FALLING_WATER;
+                    case EARTH -> ParticleTypes.COMPOSTER;
+                    case AIR -> ParticleTypes.CLOUD;
+                };
+                server.sendParticles(puff, mouth.x + look.x * 0.6, mouth.y + look.y * 0.6, mouth.z + look.z * 0.6, 8, 0.15, 0.1, 0.15, 0.01);
+            }
             for (int i = 0; i < 10; i++) {
                 double s = 0.05 + i * 0.012;
                 server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x + look.x * 0.4, mouth.y + look.y * 0.4, mouth.z + look.z * 0.4,
@@ -137,8 +162,39 @@ public class SmokeItem extends Item {
         return stack;
     }
 
+    /** Aceso: barrinha de "durabilidade" com as tragadas que faltam, cor de brasa. */
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return isLit(stack);
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Math.round(13F * stack.getOrDefault(Mistech.PUFFS.get(), 0) / PUFFS);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return 0xFF8A2A;
+    }
+
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return stack.has(Mistech.RUNE.get()) || super.isFoil(stack);
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        RuneType rune = RuneType.byName(stack.getOrDefault(Mistech.RUNE.get(), ""));
+        return rune == null ? super.getName(stack) : Component.translatable("item.mistech.joint.rune", Component.translatable(rune.key()));
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        RuneType rune = RuneType.byName(stack.getOrDefault(Mistech.RUNE.get(), ""));
+        if (rune != null) {
+            tooltip.accept(Component.translatable("item.mistech.joint.rune." + rune.getSerializedName()).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
         List<Integer> herbs = stack.getOrDefault(Mistech.BLEND.get(), List.of());
         for (int i : herbs) {
             if (TeaIngredients.valid(i)) {
