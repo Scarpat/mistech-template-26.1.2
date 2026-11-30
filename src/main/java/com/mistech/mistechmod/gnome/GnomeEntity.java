@@ -51,6 +51,12 @@ public class GnomeEntity extends PathfinderMob {
     private static final int FADE_TICKS = 100;
     private int unseen;
     private int offeringCooldown;
+    /** Música por perto (tambor, flauta): o gnomo vem até quem toca e dança. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DANCING =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(GnomeEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final int DANCE_TICKS = 100, HEAR_RANGE = 12;
+    private int danceTicks;
+    private @Nullable BlockPos musician;
 
     public GnomeEntity(EntityType<? extends GnomeEntity> type, Level level) {
         super(type, level);
@@ -64,9 +70,28 @@ public class GnomeEntity extends PathfinderMob {
     }
 
     @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DANCING, false);
+    }
+
+    public boolean isDancing() {
+        return entityData.get(DANCING);
+    }
+
+    /** Alguém tocou tambor ou flauta aqui: os gnomos em volta vêm dançar (renova a cada nota). */
+    public static void hearMusic(ServerLevel level, BlockPos at) {
+        for (GnomeEntity g : level.getEntitiesOfClass(GnomeEntity.class, new net.minecraft.world.phys.AABB(at).inflate(HEAR_RANGE))) {
+            g.danceTicks = DANCE_TICKS;
+            g.musician = at.immutable();
+        }
+    }
+
+    @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.6));
+        goalSelector.addGoal(2, new DanceGoal(this));
         goalSelector.addGoal(2, new TakeItemGoal(this, true));   // oferenda de tabaco
         goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Player.class, 7F, 1.1, 1.5) {
             @Override
@@ -99,6 +124,13 @@ public class GnomeEntity extends PathfinderMob {
         }
         if (offeringCooldown > 0) {
             offeringCooldown--;
+        }
+        if (danceTicks > 0) {
+            danceTicks--;
+        }
+        boolean dancing = danceTicks > 0 && musician != null && distanceToSqr(Vec3.atCenterOf(musician)) < 4.5 * 4.5;
+        if (dancing != isDancing()) {
+            entityData.set(DANCING, dancing);
         }
         if (tickCount % 20 == 0) {
             boolean seen = server.players().stream()
@@ -297,6 +329,47 @@ public class GnomeEntity extends PathfinderMob {
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, gnome.getX(), gnome.getY() + 0.8, gnome.getZ(), 5, 0.2, 0.2, 0.2, 0);
             gnome.giggle();
             cup = null;
+            gnome.getNavigation().stop();
+        }
+    }
+
+    /** Vai até quem está tocando; perto, para, olha para a música e dança: pulinhos e notinhas no ar. */
+    static class DanceGoal extends Goal {
+        private final GnomeEntity gnome;
+
+        DanceGoal(GnomeEntity gnome) {
+            this.gnome = gnome;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return gnome.danceTicks > 0 && gnome.musician != null && !gnome.isCarrying();
+        }
+
+        @Override
+        public void tick() {
+            BlockPos m = gnome.musician;
+            if (m == null) {
+                return;
+            }
+            Vec3 target = Vec3.atCenterOf(m);
+            gnome.getLookControl().setLookAt(target.x, target.y + 0.5, target.z);
+            if (gnome.distanceToSqr(target) > 3.5 * 3.5) {
+                gnome.getNavigation().moveTo(target.x, target.y, target.z, 1.2);
+                return;
+            }
+            gnome.getNavigation().stop();
+            if (gnome.onGround() && gnome.random.nextInt(8) == 0) {
+                gnome.getJumpControl().jump();
+            }
+            if (gnome.tickCount % 12 == 0 && gnome.level() instanceof ServerLevel level) {
+                level.sendParticles(ParticleTypes.NOTE, gnome.getX(), gnome.getY() + 1.1, gnome.getZ(), 0, gnome.random.nextDouble(), 0, 0, 1);
+            }
+        }
+
+        @Override
+        public void stop() {
             gnome.getNavigation().stop();
         }
     }

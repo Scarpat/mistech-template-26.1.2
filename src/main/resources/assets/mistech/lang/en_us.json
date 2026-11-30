@@ -145,5 +145,21 @@
   "totem.mistech.wolf": "Wolf",
   "totem.mistech.bear": "Bear",
   "totem.mistech.serpent": "Serpent",
-  "totem.mistech.eagle": "Eagle"
+  "totem.mistech.eagle": "Eagle",
+  "item.mistech.tuned_crystal": "Tuned Crystal",
+  "mistech.ritual.rain.done": "Rain Ritual: the sky answers the drum.",
+  "mistech.ritual.growth.done": "Growth Ritual: the earth answers the flute.",
+  "mistech.ritual.attune.done": "Attunement Ritual: the crystal tuned itself to this place!",
+  "mistech.ritual.attune.no_crystal": "Drum and flute together ask for an amethyst shard on the campfire.",
+  "block.mistech.rune_stone": "Rune Stone",
+  "rune.mistech.fire": "Fire",
+  "rune.mistech.water": "Water",
+  "rune.mistech.earth": "Earth",
+  "rune.mistech.air": "Air",
+  "mistech.rune.blind": "Only worn scratches on the stone... maybe other eyes would see more.",
+  "mistech.rune.learned": "The stone speaks to you: you learned the %s Rune!",
+  "mistech.rune.known": "You already know the %s Rune.",
+  "mistech.pendulum.pull": "The pendulum pulls to the %s... an ancient stone, about %s steps away.",
+  "mistech.pendulum.nothing": "The pendulum spins aimlessly: no ancient stone nearby.",
+  "mistech.gnome.hint.stone": "\"There is an old talking stone to the %s, about %s steps away.\""
 }

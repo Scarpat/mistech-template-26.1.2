@@ -1,78 +1,153 @@
 {
   "variants": {
-    "animal=owl,facing=north": {
+    "animal=owl,awake=false,facing=north": {
       "model": "mistech:block/totem_owl"
     },
-    "animal=owl,facing=east": {
+    "animal=owl,awake=true,facing=north": {
+      "model": "mistech:block/totem_owl_awake"
+    },
+    "animal=owl,awake=false,facing=east": {
       "model": "mistech:block/totem_owl",
       "y": 90
     },
-    "animal=owl,facing=south": {
+    "animal=owl,awake=true,facing=east": {
+      "model": "mistech:block/totem_owl_awake",
+      "y": 90
+    },
+    "animal=owl,awake=false,facing=south": {
       "model": "mistech:block/totem_owl",
       "y": 180
     },
-    "animal=owl,facing=west": {
+    "animal=owl,awake=true,facing=south": {
+      "model": "mistech:block/totem_owl_awake",
+      "y": 180
+    },
+    "animal=owl,awake=false,facing=west": {
       "model": "mistech:block/totem_owl",
       "y": 270
     },
-    "animal=wolf,facing=north": {
+    "animal=owl,awake=true,facing=west": {
+      "model": "mistech:block/totem_owl_awake",
+      "y": 270
+    },
+    "animal=wolf,awake=false,facing=north": {
       "model": "mistech:block/totem_wolf"
     },
-    "animal=wolf,facing=east": {
+    "animal=wolf,awake=true,facing=north": {
+      "model": "mistech:block/totem_wolf_awake"
+    },
+    "animal=wolf,awake=false,facing=east": {
       "model": "mistech:block/totem_wolf",
       "y": 90
     },
-    "animal=wolf,facing=south": {
+    "animal=wolf,awake=true,facing=east": {
+      "model": "mistech:block/totem_wolf_awake",
+      "y": 90
+    },
+    "animal=wolf,awake=false,facing=south": {
       "model": "mistech:block/totem_wolf",
       "y": 180
     },
-    "animal=wolf,facing=west": {
+    "animal=wolf,awake=true,facing=south": {
+      "model": "mistech:block/totem_wolf_awake",
+      "y": 180
+    },
+    "animal=wolf,awake=false,facing=west": {
       "model": "mistech:block/totem_wolf",
       "y": 270
     },
-    "animal=bear,facing=north": {
+    "animal=wolf,awake=true,facing=west": {
+      "model": "mistech:block/totem_wolf_awake",
+      "y": 270
+    },
+    "animal=bear,awake=false,facing=north": {
       "model": "mistech:block/totem_bear"
     },
-    "animal=bear,facing=east": {
+    "animal=bear,awake=true,facing=north": {
+      "model": "mistech:block/totem_bear_awake"
+    },
+    "animal=bear,awake=false,facing=east": {
       "model": "mistech:block/totem_bear",
       "y": 90
     },
-    "animal=bear,facing=south": {
+    "animal=bear,awake=true,facing=east": {
+      "model": "mistech:block/totem_bear_awake",
+      "y": 90
+    },
+    "animal=bear,awake=false,facing=south": {
       "model": "mistech:block/totem_bear",
       "y": 180
     },
-    "animal=bear,facing=west": {
+    "animal=bear,awake=true,facing=south": {
+      "model": "mistech:block/totem_bear_awake",
+      "y": 180
+    },
+    "animal=bear,awake=false,facing=west": {
       "model": "mistech:block/totem_bear",
       "y": 270
     },
-    "animal=serpent,facing=north": {
+    "animal=bear,awake=true,facing=west": {
+      "model": "mistech:block/totem_bear_awake",
+      "y": 270
+    },
+    "animal=serpent,awake=false,facing=north": {
       "model": "mistech:block/totem_serpent"
     },
-    "animal=serpent,facing=east": {
+    "animal=serpent,awake=true,facing=north": {
+      "model": "mistech:block/totem_serpent_awake"
+    },
+    "animal=serpent,awake=false,facing=east": {
       "model": "mistech:block/totem_serpent",
       "y": 90
     },
-    "animal=serpent,facing=south": {
+    "animal=serpent,awake=true,facing=east": {
+      "model": "mistech:block/totem_serpent_awake",
+      "y": 90
+    },
+    "animal=serpent,awake=false,facing=south": {
       "model": "mistech:block/totem_serpent",
       "y": 180
     },
-    "animal=serpent,facing=west": {
+    "animal=serpent,awake=true,facing=south": {
+      "model": "mistech:block/totem_serpent_awake",
+      "y": 180
+    },
+    "animal=serpent,awake=false,facing=west": {
       "model": "mistech:block/totem_serpent",
       "y": 270
     },
-    "animal=eagle,facing=north": {
+    "animal=serpent,awake=true,facing=west": {
+      "model": "mistech:block/totem_serpent_awake",
+      "y": 270
+    },
+    "animal=eagle,awake=false,facing=north": {
       "model": "mistech:block/totem_eagle"
     },
-    "animal=eagle,facing=east": {
+    "animal=eagle,awake=true,facing=north": {
+      "model": "mistech:block/totem_eagle_awake"
+    },
+    "animal=eagle,awake=false,facing=east": {
       "model": "mistech:block/totem_eagle",
       "y": 90
     },
-    "animal=eagle,facing=south": {
+    "animal=eagle,awake=true,facing=east": {
+      "model": "mistech:block/totem_eagle_awake",
+      "y": 90
+    },
+    "animal=eagle,awake=false,facing=south": {
       "model": "mistech:block/totem_eagle",
       "y": 180
     },
-    "animal=eagle,facing=west": {
+    "animal=eagle,awake=true,facing=south": {
+      "model": "mistech:block/totem_eagle_awake",
+      "y": 180
+    },
+    "animal=eagle,awake=false,facing=west": {
       "model": "mistech:block/totem_eagle",
+      "y": 270
+    },
+    "animal=eagle,awake=true,facing=west": {
+      "model": "mistech:block/totem_eagle_awake",
       "y": 270
     }
   }

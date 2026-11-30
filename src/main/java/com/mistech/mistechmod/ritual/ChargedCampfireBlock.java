@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -23,6 +24,22 @@ public class ChargedCampfireBlock extends CampfireBlock {
     @Override
     public MapCodec<CampfireBlock> codec() {
         return CODEC;
+    }
+
+    /** A cada segundo confere a roda em volta; pronta, acorda os totens (olhos roxos). */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        level.scheduleTick(pos, this, 20);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        super.tick(state, level, pos, random);
+        if (RitualCircle.isReady(level, pos)) {
+            RitualCircle.awaken(level, pos);
+        }
+        level.scheduleTick(pos, this, 20);
     }
 
     @Override

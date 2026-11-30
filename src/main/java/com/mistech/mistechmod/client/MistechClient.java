@@ -24,6 +24,7 @@ public final class MistechClient {
         event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
         event.registerBlockEntityRenderer(Mistech.DRUM_BE.get(), DrumRenderer::new);
         event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.RUNE_STONE_BE.get(), RuneStoneRenderer::new);
     }
 
     @SubscribeEvent

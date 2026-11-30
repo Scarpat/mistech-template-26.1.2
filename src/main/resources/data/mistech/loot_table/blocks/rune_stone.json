@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mistech:blocks/rune_stone",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mistech:rune_stone",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "mistech:rune_stone",
+              "properties": [
+                "rune"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

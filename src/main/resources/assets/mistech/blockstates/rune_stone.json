@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "rune=fire": {
+      "model": "mistech:block/rune_stone_fire"
+    },
+    "rune=water": {
+      "model": "mistech:block/rune_stone_water"
+    },
+    "rune=earth": {
+      "model": "mistech:block/rune_stone_earth"
+    },
+    "rune=air": {
+      "model": "mistech:block/rune_stone_air"
+    }
+  }
+}

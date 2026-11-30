@@ -22,7 +22,17 @@ public final class GnomeHints {
     private GnomeHints() {}
 
     public static void tell(ServerLevel level, GnomeEntity gnome, Player player) {
-        Component hint = level.getRandom().nextBoolean() ? herbHint(level, gnome.blockPosition()) : null;
+        Component hint = null;
+        int roll = level.getRandom().nextInt(3);
+        if (roll == 0) {
+            hint = herbHint(level, gnome.blockPosition());
+        } else if (roll == 1) { // onde tem uma Pedra Rúnica
+            BlockPos from = gnome.blockPosition();
+            hint = com.mistech.mistechmod.rune.RuneLocator.nearest(level, from)
+                    .map(to -> (Component) Component.translatable("mistech.gnome.hint.stone",
+                            com.mistech.mistechmod.rune.RuneLocator.direction(from, to), com.mistech.mistechmod.rune.RuneLocator.distance(from, to)))
+                    .orElse(null);
+        }
         if (hint == null) {
             hint = Component.translatable("mistech.gnome.lore." + level.getRandom().nextInt(LORE));
         }

@@ -55,6 +55,8 @@ public class DrumBlockEntity extends BlockEntity implements WorkStation {
         level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.RECORDS, 1.0F, side == 0 ? 0.8F : 1.35F);
         level.sendParticles(ParticleTypes.NOTE, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5,
                 0, (side == 0 ? 0.3 : 0.7) + level.getRandom().nextDouble() * 0.2, 0, 0, 1);
+        com.mistech.mistechmod.gnome.GnomeEntity.hearMusic(level, worldPosition);
+        com.mistech.mistechmod.ritual.RitualCircle.instrument(level, worldPosition, com.mistech.mistechmod.ritual.RitualCircle.Instrument.DRUM, player);
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }

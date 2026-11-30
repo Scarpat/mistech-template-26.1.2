@@ -32,6 +32,7 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
     public void extractRenderState(GnomeEntity entity, GnomeRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.attackAnim = entity.getAttackAnim(partialTicks);
+        state.dancing = entity.isDancing();
     }
 
     @Override

@@ -145,5 +145,21 @@
   "totem.mistech.wolf": "Lobo",
   "totem.mistech.bear": "Urso",
   "totem.mistech.serpent": "Serpente",
-  "totem.mistech.eagle": "Águia"
+  "totem.mistech.eagle": "Águia",
+  "item.mistech.tuned_crystal": "Cristal Sintonizado",
+  "mistech.ritual.rain.done": "Ritual da Chuva: o céu responde ao tambor.",
+  "mistech.ritual.growth.done": "Ritual do Crescimento: a terra responde à flauta.",
+  "mistech.ritual.attune.done": "Ritual da Sintonia: o cristal se afinou com o lugar!",
+  "mistech.ritual.attune.no_crystal": "Tambor e flauta juntos pedem um fragmento de ametista na fogueira.",
+  "block.mistech.rune_stone": "Pedra Rúnica",
+  "rune.mistech.fire": "Fogo",
+  "rune.mistech.water": "Água",
+  "rune.mistech.earth": "Terra",
+  "rune.mistech.air": "Ar",
+  "mistech.rune.blind": "Só riscos gastos na pedra... talvez outros olhos vejam mais.",
+  "mistech.rune.learned": "A pedra fala com você: você aprendeu a Runa do %s!",
+  "mistech.rune.known": "Você já conhece a Runa do %s.",
+  "mistech.pendulum.pull": "O pêndulo puxa para o %s... uma pedra antiga, a uns %s passos.",
+  "mistech.pendulum.nothing": "O pêndulo gira sem rumo: nenhuma pedra antiga por perto.",
+  "mistech.gnome.hint.stone": "\"Tem uma pedra velha que fala, pro lado %s, uns %s passos.\""
 }

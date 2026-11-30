@@ -105,5 +105,22 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
 
         // ponta do chapéu balança
         this.hat.zRot = Mth.sin(state.ageInTicks * 0.1F) * 0.04F + Mth.sin(walk) * 0.05F * speed;
+
+        if (state.dancing) {
+            // dança: sobe e desce no ritmo, gira devagar, braços para o alto balançando e pezinhos batendo
+            float t = state.ageInTicks;
+            float hop = Math.abs(Mth.sin(t * 0.45F)) * 2.2F;
+            this.face.y -= hop;
+            this.hat.y -= hop;
+            this.staffHand.y -= hop + 3.5F; // a mão do cajado sobe sem virar: o cajado continua apontando para cima
+            this.otherHand.y -= hop + 1.5F;
+            this.staffHand.zRot = Mth.sin(t * 0.45F) * 0.35F;
+            this.otherHand.zRot = -2.6F - Mth.sin(t * 0.45F + Mth.PI) * 0.5F;
+            this.staffHand.xRot = Mth.sin(t * 0.3F) * 0.3F;
+            this.leftFoot.xRot = Mth.sin(t * 0.9F) * 0.6F;
+            this.rightFoot.xRot = -Mth.sin(t * 0.9F) * 0.6F;
+            this.hat.zRot = Mth.sin(t * 0.45F) * 0.25F;
+            this.root().yRot = t * 0.15F;
+        }
     }
 }

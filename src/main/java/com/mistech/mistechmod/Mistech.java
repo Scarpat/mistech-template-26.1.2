@@ -24,6 +24,8 @@ import com.mistech.mistechmod.ritual.TotemDesign;
 import com.mistech.mistechmod.ritual.CrushedAmethystItem;
 import com.mistech.mistechmod.ritual.FluteItem;
 import com.mistech.mistechmod.ritual.KnifeItem;
+import com.mistech.mistechmod.rune.RuneStoneBlock;
+import com.mistech.mistechmod.rune.RuneStoneBlockEntity;
 import com.mistech.mistechmod.smoke.RollingMatBlock;
 import com.mistech.mistechmod.tuning.DrumBlock;
 import com.mistech.mistechmod.tuning.DrumBlockEntity;
@@ -61,6 +63,9 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -191,8 +196,31 @@ public class Mistech {
     public static final Supplier<BlockEntityType<CarvingBlockEntity>> CARVING_BE = BLOCK_ENTITIES.register("carving_log",
             () -> new BlockEntityType<>(CarvingBlockEntity::new, CARVING_LOG.get()));
     public static final DeferredBlock<TotemBlock> TOTEM = BLOCKS.registerBlock("totem", TotemBlock::new,
-            p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava().noOcclusion());
+            p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).ignitedByLava().noOcclusion()
+                    .lightLevel(s -> s.getValue(TotemBlock.AWAKE) ? 6 : 0));
+    /** Cristal Sintonizado: sai do Ritual da Sintonia (tambor + flauta na roda); a primeira peça que guarda Vibe. */
+    public static final DeferredItem<Item> TUNED_CRYSTAL = ITEMS.registerSimpleItem("tuned_crystal",
+            p -> p.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
     public static final DeferredItem<BlockItem> TOTEM_ITEM = ITEMS.registerSimpleBlockItem(TOTEM);
+
+    // ----- Runas: Pedras Rúnicas pelo mundo ensinam as runas (com Visão); o Pêndulo e os gnomos ajudam a achar
+    public static final DeferredBlock<RuneStoneBlock> RUNE_STONE = BLOCKS.registerBlock("rune_stone", RuneStoneBlock::new,
+            p -> p.mapColor(MapColor.STONE).strength(2.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> RUNE_STONE_ITEM = ITEMS.registerSimpleBlockItem(RUNE_STONE);
+    public static final Supplier<BlockEntityType<RuneStoneBlockEntity>> RUNE_STONE_BE = BLOCK_ENTITIES.register("rune_stone",
+            () -> new BlockEntityType<>(RuneStoneBlockEntity::new, RUNE_STONE.get()));
+    /** O santuário em ruínas com a Pedra Rúnica no centro (worldgen: configured_feature/rune_stone.json). */
+    public static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES =
+            DeferredRegister.create(Registries.FEATURE, MODID);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, com.mistech.mistechmod.rune.RuneShrineFeature> RUNE_SHRINE =
+            FEATURES.register("rune_shrine", com.mistech.mistechmod.rune.RuneShrineFeature::new);
+    public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, MODID);
+    public static final DeferredHolder<PoiType, PoiType> RUNE_STONE_POI = POI_TYPES.register("rune_stone",
+            () -> new PoiType(java.util.Set.copyOf(RUNE_STONE.get().getStateDefinition().getPossibleStates()), 0, 1));
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
+    /** As runas que o jogador já aprendeu ("fire", "water"...). Fica com ele ao morrer. */
+    public static final Supplier<AttachmentType<List<String>>> KNOWN_RUNES = ATTACHMENT_TYPES.register("known_runes",
+            () -> AttachmentType.<List<String>>builder(() -> List.of()).serialize(Codec.STRING.listOf().fieldOf("runes")).copyOnDeath().build());
 
     // ----- Pêndulo: sente a Vibe do lugar
     public static final DeferredItem<PendulumItem> PENDULUM = ITEMS.registerItem("pendulum", PendulumItem::new, p -> p.stacksTo(1));
@@ -246,6 +274,12 @@ public class Mistech {
                 output.accept(KNIFE);
                 output.accept(FLUTE);
                 output.accept(CRUSHED_AMETHYST);
+                output.accept(TUNED_CRYSTAL);
+                for (com.mistech.mistechmod.rune.RuneType r : com.mistech.mistechmod.rune.RuneType.values()) {
+                    ItemStack stone = new ItemStack(RUNE_STONE_ITEM.get());
+                    stone.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(RuneStoneBlock.RUNE, r));
+                    output.accept(stone);
+                }
                 for (TotemDesign d : TotemDesign.values()) {
                     ItemStack totem = new ItemStack(TOTEM_ITEM.get());
                     totem.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(TotemBlock.ANIMAL, d));
@@ -277,6 +311,9 @@ public class Mistech {
         COMPONENTS.register(modEventBus);
         MOB_EFFECTS.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
+        POI_TYPES.register(modEventBus);
+        FEATURES.register(modEventBus);
+        ATTACHMENT_TYPES.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
         // a Fogueira Carregada usa a entidade de bloco da fogueira do vanilla (assar comida, sinal de fumaça)
         modEventBus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e) ->

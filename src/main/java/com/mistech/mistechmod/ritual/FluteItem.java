@@ -41,6 +41,10 @@ public class FluteItem extends Item {
 
     /** Uma nota, conforme o olhar: 2 oitavas em semitons, como o bloco musical. */
     public static void play(ServerLevel level, LivingEntity player) {
+        if (player instanceof Player p) {
+            RitualCircle.instrument(level, player.blockPosition(), RitualCircle.Instrument.FLUTE, p);
+        }
+        com.mistech.mistechmod.gnome.GnomeEntity.hearMusic(level, player.blockPosition());
         int note = Math.round((90F - player.getXRot()) / 180F * 24F);
         float pitch = (float) Math.pow(2.0, (note - 12) / 12.0);
         level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.RECORDS, 0.9F, pitch);
