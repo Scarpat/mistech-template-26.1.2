@@ -38,10 +38,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * dao colisao e repassam os cliques. Quebrar um desmonta tudo (StallBlockEntity devolve as pecas).
  */
 public class StallBlock extends BaseEntityBlock {
-    /** MILL = Moenda (moedor atras, ervas viram po); BAR = Bar (caldeirao atras, ervas e xicaras viram cha). */
-    public enum Kind { MILL, BAR }
+    /** MILL = Moenda (moedor atras, ervas viram po); BAR = Bar (caldeirao atras, ervas e xicaras viram cha);
+     * ROLL = Tabacaria (esteira de bolar atras, papel ou folha de tabaco com erva moida viram baseado ou charuto). */
+    public enum Kind { MILL, BAR, ROLL }
 
-    private static final MapCodec<StallBlock> MILL_CODEC = simpleCodec(p -> new StallBlock(Kind.MILL, p)), BAR_CODEC = simpleCodec(p -> new StallBlock(Kind.BAR, p));
+    private static final MapCodec<StallBlock> MILL_CODEC = simpleCodec(p -> new StallBlock(Kind.MILL, p)), BAR_CODEC = simpleCodec(p -> new StallBlock(Kind.BAR, p)),
+            ROLL_CODEC = simpleCodec(p -> new StallBlock(Kind.ROLL, p));
     private final Kind kind;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 11);
@@ -57,7 +59,7 @@ public class StallBlock extends BaseEntityBlock {
 
     @Override
     protected MapCodec<StallBlock> codec() {
-        return kind == Kind.MILL ? MILL_CODEC : BAR_CODEC;
+        return kind == Kind.MILL ? MILL_CODEC : kind == Kind.BAR ? BAR_CODEC : ROLL_CODEC;
     }
 
     public Kind kind() {

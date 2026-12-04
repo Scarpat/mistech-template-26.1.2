@@ -412,7 +412,7 @@
   "mistech.stall.free": "O gnomo está livre.",
   "mistech.stall.need_crystal": "Falta Cristal Sintonizado.",
   "mistech.stall.working": "Trabalhando. Na fila: %s",
-  "mistech.stall.incomplete": "Falta peça ou espaço: baú, bancada, baú, e o moedor ou caldeirão atrás da bancada.",
+  "mistech.stall.incomplete": "Falta peça ou espaço: baú, bancada, baú, e atrás da bancada o moedor, o caldeirão ou a esteira de bolar.",
   "mistech.stall.tab_menu": "Cardápio",
   "mistech.stall.tab_orders": "Pedidos (%s)",
   "mistech.stall.no_orders": "Nenhum pedido na fila.",
@@ -449,5 +449,13 @@
   "guide.mistech.runes.entry.gnome_bar": "Bar do Gnomo",
   "mistech.ritual.notes": "A roda pede %s notas.",
   "mistech.ritual.bear": "O espírito do urso segura o fogo: a fogueira continua carregada.",
-  "guide.mistech.runes.totems.3": "§lO que cada espírito faz§r\n§2Coruja§r: 2 notas a menos\n§2Águia§r: o cajado recebe mais rápido\n§2Lobo§r: Sintonia pede menos de cada instrumento\n§2Urso§r: chance de a fogueira seguir carregada\n§2Serpente§r: Crescimento vai mais longe"
+  "guide.mistech.runes.totems.3": "§lO que cada espírito faz§r\n§2Coruja§r: 2 notas a menos\n§2Águia§r: o cajado recebe mais rápido\n§2Lobo§r: Sintonia pede menos de cada instrumento\n§2Urso§r: chance de a fogueira seguir carregada\n§2Serpente§r: Crescimento vai mais longe",
+  "block.mistech.gnome_tobacconist": "Tabacaria do Gnomo",
+  "mistech.stall.in.roll": "Papel, folhas de tabaco e ervas moídas",
+  "mistech.stall.out.roll": "Fumos",
+  "mistech.stall.roll": "Bolar",
+  "mistech.stall.no_herbs.roll": "Nada pra bolar. Ponha ervas moídas, e papel de cânhamo ou folhas de tabaco secas, no bauzinho da esquerda.",
+  "guide.mistech.runes.entry.gnome_tobacconist": "Tabacaria do Gnomo",
+  "guide.mistech.runes.gnome_tobacconist.build": "Igual à Moenda, com a Esteira de Bolar atrás da bancada.",
+  "guide.mistech.runes.gnome_tobacconist.1": "§2Esquerda§r: ervas moídas, papel de cânhamo e folhas de tabaco secas.\n§2Direita§r: os fumos prontos.\n§2Meio§r: o cardápio. Escolha até 3 ervas e troque entre baseado e charuto.\n\nCada §5Cristal Sintonizado§r enrola 32."
 }

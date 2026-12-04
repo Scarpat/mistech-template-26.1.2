@@ -268,8 +268,12 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.stall.StallBlock> BAR = BLOCKS.registerBlock("gnome_bar",
             p -> new com.mistech.mistechmod.stall.StallBlock(com.mistech.mistechmod.stall.StallBlock.Kind.BAR, p), p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
                     .lightLevel(s -> s.getValue(com.mistech.mistechmod.stall.StallBlock.PART) == com.mistech.mistechmod.stall.StallBlock.CONTROLLER ? 12 : 0));
+    /** Tabacaria do Gnomo: com a Esteira de Bolar atras, ele enrola baseados e charutos. */
+    public static final DeferredBlock<com.mistech.mistechmod.stall.StallBlock> ROLL_STALL = BLOCKS.registerBlock("gnome_tobacconist",
+            p -> new com.mistech.mistechmod.stall.StallBlock(com.mistech.mistechmod.stall.StallBlock.Kind.ROLL, p), p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.stall.StallBlock.PART) == com.mistech.mistechmod.stall.StallBlock.CONTROLLER ? 12 : 0));
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.stall.StallBlockEntity>> STALL_BE = BLOCK_ENTITIES.register("gnome_stall",
-            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.StallBlockEntity::new, STALL.get(), BAR.get()));
+            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.StallBlockEntity::new, STALL.get(), BAR.get(), ROLL_STALL.get()));
 
     // ----- Cajado de Foco: carrega Papeis Runicos e solta a runa mais forte; Terra levanta uma parede que some
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> STAFF_RUNES = COMPONENTS.registerComponentType("staff_runes",

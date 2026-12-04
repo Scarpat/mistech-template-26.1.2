@@ -956,6 +956,39 @@
             }
           ],
           "size": "big"
+        },
+        {
+          "id": "gnome_tobacconist",
+          "icon": "mistech:rolling_mat",
+          "name": "guide.mistech.runes.entry.gnome_tobacconist",
+          "deps": [
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 1.8,
+          "size": "big",
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:rolling_mat",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_tobacconist.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_tobacconist.1"
+            }
+          ]
         }
       ]
     }

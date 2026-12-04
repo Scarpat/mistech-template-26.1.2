@@ -99,9 +99,15 @@ public final class StallEvents {
         if (!(level instanceof ServerLevel server)) {
             return;
         }
-        boolean bar = front(level, c, Mistech.CAULDRON.get()) != null;
-        Direction f = front(level, c, bar ? Mistech.CAULDRON.get() : Mistech.GRINDER.get());
-        BlockState made = (bar ? Mistech.BAR : Mistech.STALL).get().defaultBlockState();
+        // a peca de tras diz o que vira: moedor = Moenda, caldeirao = Bar, esteira de bolar = Tabacaria
+        net.minecraft.world.level.block.Block[] backs = {Mistech.GRINDER.get(), Mistech.CAULDRON.get(), Mistech.ROLLING_MAT.get()};
+        net.minecraft.world.level.block.Block[] made_ = {Mistech.STALL.get(), Mistech.BAR.get(), Mistech.ROLL_STALL.get()};
+        Direction f = null;
+        BlockState made = null;
+        for (int k = 0; k < backs.length && f == null; k++) {
+            f = front(level, c, backs[k]);
+            made = made_[k].defaultBlockState();
+        }
         if (f == null) {
             event.getEntity().sendOverlayMessage(Component.translatable("mistech.stall.incomplete"));
             return;

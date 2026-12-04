@@ -412,7 +412,7 @@
   "mistech.stall.free": "The gnome is free.",
   "mistech.stall.need_crystal": "Needs a Tuned Crystal.",
   "mistech.stall.working": "Working. In line: %s",
-  "mistech.stall.incomplete": "Missing a piece or space: chest, crafting table, chest, and the grinder or cauldron behind the table.",
+  "mistech.stall.incomplete": "Missing a piece or space: chest, crafting table, chest, and behind the table the grinder, cauldron or rolling mat.",
   "mistech.stall.tab_menu": "Menu",
   "mistech.stall.tab_orders": "Orders (%s)",
   "mistech.stall.no_orders": "No orders in line.",
@@ -449,5 +449,13 @@
   "guide.mistech.runes.entry.gnome_bar": "Gnome Bar",
   "mistech.ritual.notes": "The circle asks for %s notes.",
   "mistech.ritual.bear": "The bear spirit holds the flame: the campfire stays charged.",
-  "guide.mistech.runes.totems.3": "§lWhat each spirit does§r\n§2Owl§r: 2 fewer notes\n§2Eagle§r: the staff fills faster\n§2Wolf§r: Attunement needs less of each instrument\n§2Bear§r: chance the fire stays charged\n§2Serpent§r: Growth reaches farther"
+  "guide.mistech.runes.totems.3": "§lWhat each spirit does§r\n§2Owl§r: 2 fewer notes\n§2Eagle§r: the staff fills faster\n§2Wolf§r: Attunement needs less of each instrument\n§2Bear§r: chance the fire stays charged\n§2Serpent§r: Growth reaches farther",
+  "block.mistech.gnome_tobacconist": "Gnome Tobacconist",
+  "mistech.stall.in.roll": "Paper, tobacco leaves and ground herbs",
+  "mistech.stall.out.roll": "Smokes",
+  "mistech.stall.roll": "Roll",
+  "mistech.stall.no_herbs.roll": "Nothing to roll. Put ground herbs, plus hemp paper or dried tobacco leaves, in the left chest.",
+  "guide.mistech.runes.entry.gnome_tobacconist": "Gnome Tobacconist",
+  "guide.mistech.runes.gnome_tobacconist.build": "Like the Mill, with the Rolling Mat behind the table.",
+  "guide.mistech.runes.gnome_tobacconist.1": "§2Left§r: ground herbs, hemp paper and dried tobacco leaves.\n§2Right§r: the finished smokes.\n§2Middle§r: the menu. Pick up to 3 herbs and switch between joint and cigar.\n\nEach §5Tuned Crystal§r rolls 32."
 }

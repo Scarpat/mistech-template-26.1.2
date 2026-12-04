@@ -42,7 +42,8 @@ public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, Stal
         });
     }
 
-    private static final Supplier<ItemStack> BAR = marker("gnome_bar"), SPOON = marker("gnome_bar_spoon");
+    private static final Supplier<ItemStack> BAR = marker("gnome_bar"), SPOON = marker("gnome_bar_spoon"),
+            ROLL = marker("gnome_roll"), ROLLER = marker("gnome_roll_roller");
     private static final Supplier<ItemStack> MILL = com.google.common.base.Suppliers.memoize(() -> {
         ItemStack s = new ItemStack(Items.STICK);
         s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, "gnome_mill"));
@@ -67,6 +68,7 @@ public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, Stal
 
     public static class State extends BlockEntityRenderState {
         float yaw, gnomeX, gnomeY, gnomeZ, gnomeYaw, spin;
+        boolean roll;
         final ItemStackRenderState mill = new ItemStackRenderState(), top = new ItemStackRenderState(), chest = new ItemStackRenderState(), carry = new ItemStackRenderState();
         GnomeRenderState gnome = new GnomeRenderState();
     }
@@ -137,8 +139,9 @@ public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, Stal
         g.crank = phase == StallBlockEntity.GRIND ? state.spin * Mth.DEG_TO_RAD : Float.NaN;
         state.gnome = g;
         boolean bar = be.bar();
-        items.updateForTopItem(state.mill, (bar ? BAR : MILL).get(), ItemDisplayContext.NONE, level, null, 0);
-        items.updateForTopItem(state.top, (bar ? SPOON : TOP).get(), ItemDisplayContext.NONE, level, null, 3);
+        state.roll = be.roll();
+        items.updateForTopItem(state.mill, (bar ? BAR : state.roll ? ROLL : MILL).get(), ItemDisplayContext.NONE, level, null, 0);
+        items.updateForTopItem(state.top, (bar ? SPOON : state.roll ? ROLLER : TOP).get(), ItemDisplayContext.NONE, level, null, 3);
         items.updateForTopItem(state.chest, new ItemStack(Items.CHEST), ItemDisplayContext.NONE, level, null, 1);
         items.updateForTopItem(state.carry, carrying ? be.getCarry() : ItemStack.EMPTY, ItemDisplayContext.FIXED, level, null, 2);
     }
@@ -160,9 +163,15 @@ public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, Stal
         state.mill.submit(pose, collector, light, none, 0);
         pose.popPose();
         pose.pushPose(); // pedra de cima, manivela e cristal giram no eixo do moedor
-        at(pose, 8F, 0F, 8.5F);
-        pose.translate(0F, 1F, 0F);
-        pose.mulPose(Axis.YP.rotationDegrees(state.spin));
+        if (state.roll) { // rolinho: vai e volta na esteira, girando
+            at(pose, 8F, 10.5F, 11.7F - 3F * Mth.sin(state.spin * Mth.DEG_TO_RAD / 2F));
+            pose.mulPose(Axis.XP.rotationDegrees(state.spin * 2F));
+            pose.translate(0F, 1F - 10.5F / 16F, 0F);
+        } else {
+            at(pose, 8F, 0F, 8.5F);
+            pose.translate(0F, 1F, 0F);
+            pose.mulPose(Axis.YP.rotationDegrees(state.spin));
+        }
         pose.scale(2F, 2F, 2F);
         state.top.submit(pose, collector, light, none, 0);
         pose.popPose();
