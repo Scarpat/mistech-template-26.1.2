@@ -34,12 +34,21 @@ import net.minecraft.world.phys.Vec3;
  */
 public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, StallRenderer.State> {
     private static final Identifier GNOME = Identifier.fromNamespaceAndPath(Mistech.MODID, "textures/entity/gnome.png");
+    private static Supplier<ItemStack> marker(String name) {
+        return com.google.common.base.Suppliers.memoize(() -> {
+            ItemStack s = new ItemStack(Items.STICK);
+            s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, name));
+            return s;
+        });
+    }
+
+    private static final Supplier<ItemStack> BAR = marker("gnome_bar"), SPOON = marker("gnome_bar_spoon");
     private static final Supplier<ItemStack> MILL = com.google.common.base.Suppliers.memoize(() -> {
         ItemStack s = new ItemStack(Items.STICK);
         s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, "gnome_mill"));
         return s;
     });
-    private static final Supplier<ItemStack> TOP = com.google.common.base.Suppliers.memoize(() -> {
+    static final Supplier<ItemStack> TOP = com.google.common.base.Suppliers.memoize(() -> {
         ItemStack s = new ItemStack(Items.STICK);
         s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, "gnome_mill_top"));
         return s;
@@ -127,8 +136,9 @@ public class StallRenderer implements BlockEntityRenderer<StallBlockEntity, Stal
         g.worker = true;
         g.crank = phase == StallBlockEntity.GRIND ? state.spin * Mth.DEG_TO_RAD : Float.NaN;
         state.gnome = g;
-        items.updateForTopItem(state.mill, MILL.get(), ItemDisplayContext.NONE, level, null, 0);
-        items.updateForTopItem(state.top, TOP.get(), ItemDisplayContext.NONE, level, null, 3);
+        boolean bar = be.bar();
+        items.updateForTopItem(state.mill, (bar ? BAR : MILL).get(), ItemDisplayContext.NONE, level, null, 0);
+        items.updateForTopItem(state.top, (bar ? SPOON : TOP).get(), ItemDisplayContext.NONE, level, null, 3);
         items.updateForTopItem(state.chest, new ItemStack(Items.CHEST), ItemDisplayContext.NONE, level, null, 1);
         items.updateForTopItem(state.carry, carrying ? be.getCarry() : ItemStack.EMPTY, ItemDisplayContext.FIXED, level, null, 2);
     }

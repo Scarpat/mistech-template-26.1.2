@@ -66,10 +66,13 @@ public class KettleBlock extends BaseEntityBlock {
 
     /** Fundo interno da panela acima do bloco, em blocos. */
     public static float baseY(BlockState state) {
-        return 1F / 16F;
+        return (state.getBlock() instanceof CauldronBlock ? 4F : 1F) / 16F;
     }
 
     public static boolean isHeated(BlockGetter level, BlockPos pos) {
+        if (level.getBlockState(pos).getBlock() instanceof CauldronBlock) {
+            return true; // esquenta sozinho
+        }
         BlockState below = level.getBlockState(pos.below());
         return (below.getBlock() instanceof CampfireBlock && below.getValue(CampfireBlock.LIT))
                 || below.is(BlockTags.FIRE) || below.is(Blocks.MAGMA_BLOCK) || below.getFluidState().is(FluidTags.LAVA);

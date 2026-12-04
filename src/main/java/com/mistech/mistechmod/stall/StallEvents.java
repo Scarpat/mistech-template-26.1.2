@@ -68,9 +68,9 @@ public final class StallEvents {
     }
 
     /** A frente da Moenda com a bancada em {@code c}, se as pecas e o espaco estiverem certos; senao null. */
-    private static Direction front(Level level, BlockPos c) {
+    private static Direction front(Level level, BlockPos c, net.minecraft.world.level.block.Block back) {
         for (Direction f : Direction.Plane.HORIZONTAL) {
-            boolean ok = level.getBlockState(StallBlock.cell(c, f, 4)).is(Mistech.GRINDER) && chest(level, StallBlock.cell(c, f, 0)) && chest(level, StallBlock.cell(c, f, 2));
+            boolean ok = level.getBlockState(StallBlock.cell(c, f, 4)).is(back) && chest(level, StallBlock.cell(c, f, 0)) && chest(level, StallBlock.cell(c, f, 2));
             for (int p : new int[]{3, 5, 6, 7, 8, 9, 10, 11}) {
                 BlockState s = level.getBlockState(StallBlock.cell(c, f, p));
                 ok &= s.canBeReplaced() && s.getFluidState().isEmpty();
@@ -99,7 +99,9 @@ public final class StallEvents {
         if (!(level instanceof ServerLevel server)) {
             return;
         }
-        Direction f = front(level, c);
+        boolean bar = front(level, c, Mistech.CAULDRON.get()) != null;
+        Direction f = front(level, c, bar ? Mistech.CAULDRON.get() : Mistech.GRINDER.get());
+        BlockState made = (bar ? Mistech.BAR : Mistech.STALL).get().defaultBlockState();
         if (f == null) {
             event.getEntity().sendOverlayMessage(Component.translatable("mistech.stall.incomplete"));
             return;
@@ -107,7 +109,7 @@ public final class StallEvents {
         List<ItemStack> herbs = take(level, StallBlock.cell(c, f, 0)), powders = take(level, StallBlock.cell(c, f, 2));
         for (int p = 0; p < 12; p++) {
             BlockPos at = StallBlock.cell(c, f, p);
-            server.setBlock(at, Mistech.STALL.get().defaultBlockState().setValue(StallBlock.FACING, f).setValue(StallBlock.PART, p), 3);
+            server.setBlock(at, made.setValue(StallBlock.FACING, f).setValue(StallBlock.PART, p), 3);
             server.sendParticles(ParticleTypes.POOF, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 6, 0.4, 0.4, 0.4, 0.02);
             server.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 3, 0.4, 0.4, 0.4, 0);
         }

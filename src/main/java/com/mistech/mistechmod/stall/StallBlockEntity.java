@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.mistech.mistechmod.Mistech;
+import com.mistech.mistechmod.tea.TeaIngredients;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.BlockPos;
@@ -44,7 +45,16 @@ public class StallBlockEntity extends BlockEntity {
     /** Duracao de cada etapa, em ticks. */
     public static final int[] TICKS = {0, 22, 12, 32, 72, 46, 12, 40, 22};
 
-    public record Order(int mask, int qty) {}
+    /** Na mascara do pedido do Bar, este bit quer dizer frasco (sem ele, xicara). */
+    public static final int BOTTLE = 1 << 16;
+    private static final int HERBS = 0xFFFF;
+
+    /** Os bits 0..6 sao as ervas, 7 e o cogumelo (so no Bar); BOTTLE e o recipiente. */
+    public record Order(int mask, int qty) {
+        public boolean has(int i) {
+            return (mask & 1 << i) != 0;
+        }
+    }
 
     private final SimpleContainer in = box(), out = box();
     private final List<Order> orders = new ArrayList<>();
@@ -69,6 +79,49 @@ public class StallBlockEntity extends BlockEntity {
                 return !isRemoved() && player.distanceToSqr(worldPosition.getCenter()) < 64;
             }
         };
+    }
+
+    public boolean bar() {
+        return getBlockState().getBlock() instanceof StallBlock b && b.kind() == StallBlock.Kind.BAR;
+    }
+
+    /** Quantos ingredientes existem: a Moenda so mói ervas, o Bar tambem usa cogumelo. */
+    public int kinds() {
+        return Mistech.HERBS.size() + (bar() ? 1 : 0);
+    }
+
+    public ItemStack icon(int i) {
+        return bar() ? TeaIngredients.icon(i) : new ItemStack(Mistech.HERBS.get(i).dried().get());
+    }
+
+    /** Este item serve como o ingrediente i? Moenda: erva seca. Bar: erva seca, moida ou cogumelo. */
+    private boolean matches(ItemStack s, int i) {
+        if (!bar()) {
+            return Mistech.herbIndexOfDried(s) == i;
+        }
+        return !s.is(Mistech.TEA) && !s.is(Mistech.TEA_CUP) && !s.is(Mistech.RUNE_INK) && TeaIngredients.of(s).equals(List.of(i));
+    }
+
+    public int count(int i) {
+        int n = 0;
+        for (ItemStack s : in.getItems()) {
+            n += matches(s, i) ? s.getCount() : 0;
+        }
+        return n;
+    }
+
+    public static net.minecraft.world.item.Item vessel(int mask) {
+        return (mask & BOTTLE) != 0 ? Items.GLASS_BOTTLE : Mistech.CLAY_CUP.get();
+    }
+
+    private void take(int i, int n) {
+        for (ItemStack s : in.getItems()) {
+            if (n > 0 && matches(s, i)) {
+                int k = Math.min(n, s.getCount());
+                s.shrink(k);
+                n -= k;
+            }
+        }
     }
 
     public SimpleContainer input() {
@@ -101,7 +154,7 @@ public class StallBlockEntity extends BlockEntity {
 
     public MenuProvider chestMenu(boolean herbs) {
         return new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, herbs ? in : out),
-                Component.translatable(herbs ? "mistech.stall.in" : "mistech.stall.out"));
+                Component.translatable((herbs ? "mistech.stall.in" : "mistech.stall.out") + (bar() ? ".bar" : "")));
     }
 
     public boolean addCrystal() {
@@ -114,22 +167,23 @@ public class StallBlockEntity extends BlockEntity {
     }
 
     /** Quantas porcoes desta mistura da para fazer com o que esta no bau. */
-    public static int available(SimpleContainer in, int mask) {
+    public int available(int mask) {
         int n = Integer.MAX_VALUE;
-        for (int i = 0; i < Mistech.HERBS.size(); i++) {
+        for (int i = 0; i < kinds(); i++) {
             if ((mask & 1 << i) != 0) {
-                n = Math.min(n, in.countItem(Mistech.HERBS.get(i).dried().get()));
+                n = Math.min(n, count(i));
             }
         }
-        return n == Integer.MAX_VALUE ? 0 : n;
+        n = n == Integer.MAX_VALUE ? 0 : n;
+        return bar() ? Math.min(n, in.countItem(vessel(mask))) : n;
     }
 
     public boolean order(int mask, int qty) {
-        int kinds = Integer.bitCount(mask);
-        if (orders.size() >= MAX_ORDERS || kinds < 1 || kinds > 3 || mask >= 1 << Mistech.HERBS.size()) {
+        int kinds = Integer.bitCount(mask & HERBS);
+        if (orders.size() >= MAX_ORDERS || kinds < 1 || kinds > 3 || (mask & HERBS) >= 1 << kinds() || (mask & ~(bar() ? HERBS | BOTTLE : HERBS)) != 0) {
             return false;
         }
-        int n = Math.min(Math.min(qty, 64), available(in, mask));
+        int n = Math.min(Math.min(qty, 64), available(mask));
         if (n <= 0) {
             return false;
         }
@@ -146,6 +200,11 @@ public class StallBlockEntity extends BlockEntity {
         }
     }
 
+    /** Carga por porcao: a Moenda gasta 1 por erva, o Bar 1 por cha. */
+    public int cost(int mask) {
+        return bar() ? 1 : Integer.bitCount(mask & HERBS);
+    }
+
     private void go(int next) {
         phase = next;
         phaseStart = level == null ? 0 : level.getGameTime();
@@ -160,16 +219,16 @@ public class StallBlockEntity extends BlockEntity {
 
     public void serverTick(ServerLevel level) {
         if (phase == IDLE) {
-            if (!orders.isEmpty() && charge >= Integer.bitCount(orders.get(0).mask())) {
+            if (!orders.isEmpty() && charge >= cost(orders.get(0).mask())) {
                 go(TO_IN);
             }
             return;
         }
         long t = level.getGameTime() - phaseStart;
         if (phase == GRIND && t % 12 == 0) {
-            sound(SoundEvents.GRINDSTONE_USE, 0.35F, 1.1F + level.getRandom().nextFloat() * 0.2F);
+            sound(bar() ? SoundEvents.BREWING_STAND_BREW : SoundEvents.GRINDSTONE_USE, 0.35F, 1.1F + level.getRandom().nextFloat() * 0.2F);
             BlockPos g = StallBlock.cell(worldPosition, getBlockState().getValue(StallBlock.FACING), 4);
-            level.sendParticles(ParticleTypes.CRIT, g.getX() + 0.5, g.getY() + 0.9, g.getZ() + 0.5, 4, 0.2, 0.1, 0.2, 0.05);
+            level.sendParticles(bar() ? ParticleTypes.WITCH : ParticleTypes.CRIT, g.getX() + 0.5, g.getY() + 0.9, g.getZ() + 0.5, 4, 0.2, 0.1, 0.2, 0.05);
         }
         if (t < TICKS[phase]) {
             return;
@@ -205,25 +264,33 @@ public class StallBlockEntity extends BlockEntity {
     /** Tira as ervas do bau para esta viagem. Se alguem levou as ervas, o pedido e cancelado. */
     private boolean pick() {
         Order o = orders.isEmpty() ? null : orders.get(0);
-        int kinds = o == null ? 1 : Integer.bitCount(o.mask());
-        int n = o == null ? 0 : Math.min(Math.min(o.qty(), available(in, o.mask())), Math.min(Math.max(1, BATCH / kinds), charge / kinds));
+        int kinds = o == null ? 1 : Integer.bitCount(o.mask() & HERBS), cost = o == null ? 1 : cost(o.mask());
+        List<Integer> herbs = new ArrayList<>();
+        for (int i = 0; o != null && i < kinds(); i++) {
+            if (o.has(i)) {
+                herbs.add(i);
+            }
+        }
+        ItemStack made = o == null ? ItemStack.EMPTY : bar() ? Mistech.withBlend((o.mask() & BOTTLE) != 0 ? Mistech.TEA : Mistech.TEA_CUP, List.copyOf(herbs))
+                : kinds == 1 ? new ItemStack(Mistech.HERBS.get(herbs.get(0)).ground().get()) : Mistech.withBlend(Mistech.HERB_BLEND, List.copyOf(herbs));
+        int each = bar() ? 1 : kinds; // como no pilao: a Moenda da uma porcao de po por erva
+        int n = o == null ? 0 : Math.min(Math.min(o.qty(), available(o.mask())), Math.min(Math.max(1, Math.min(BATCH, made.getMaxStackSize()) / each), charge / cost));
         if (n <= 0) {
-            if (o != null && available(in, o.mask()) <= 0) {
+            if (o != null && available(o.mask()) <= 0) {
                 orders.remove(0);
             }
             go(BACK_IN);
             return false;
         }
-        List<Integer> herbs = new ArrayList<>();
-        for (int i = 0; i < Mistech.HERBS.size(); i++) {
-            if ((o.mask() & 1 << i) != 0) {
-                herbs.add(i);
-                in.removeItemType(Mistech.HERBS.get(i).dried().get(), n);
-            }
+        for (int i : herbs) {
+            take(i, n);
         }
-        charge -= n * kinds;
-        carry = kinds == 1 ? new ItemStack(Mistech.HERBS.get(herbs.get(0)).ground().get()) : Mistech.withBlend(Mistech.HERB_BLEND, List.copyOf(herbs));
-        carry.setCount(n * kinds); // como no pilao: sai uma porcao de po por erva
+        if (bar()) {
+            in.removeItemType(vessel(o.mask()), n);
+        }
+        in.setChanged();
+        charge -= n * cost;
+        carry = made.copyWithCount(n * each);
         if (o.qty() - n <= 0) {
             orders.remove(0);
         } else {
@@ -240,7 +307,7 @@ public class StallBlockEntity extends BlockEntity {
         }
         Containers.dropContents(level, pos, in);
         Containers.dropContents(level, pos, out);
-        for (ItemStack s : List.of(carry, new ItemStack(Items.CHEST, 2), new ItemStack(Items.CRAFTING_TABLE), new ItemStack(Mistech.GRINDER_ITEM.get()),
+        for (ItemStack s : List.of(carry, new ItemStack(Items.CHEST, 2), new ItemStack(Items.CRAFTING_TABLE), new ItemStack(bar() ? Mistech.CAULDRON_ITEM.get() : Mistech.GRINDER_ITEM.get()),
                 new ItemStack(Mistech.BOTTLED_GNOME_ITEM.get()), new ItemStack(Mistech.TUNED_CRYSTAL.get(), charge / CHARGE_PER_CRYSTAL))) {
             if (!s.isEmpty()) {
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, s);

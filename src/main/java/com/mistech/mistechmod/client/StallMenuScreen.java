@@ -3,7 +3,6 @@ package com.mistech.mistechmod.client;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.mistech.mistechmod.Mistech;
 import com.mistech.mistechmod.stall.StallBlockEntity;
 import com.mistech.mistechmod.stall.StallEvents;
 
@@ -27,7 +26,13 @@ public class StallMenuScreen extends Screen {
     private static final int ORDER_Y = 80;
     private final BlockPos pos;
     private int mask, qty = 1, age;
-    private boolean ordersTab;
+    private boolean ordersTab, bottle;
+    private static final int ROW = 14;
+
+    /** O pedido como o servidor entende: os ingredientes e, no Bar, o recipiente. */
+    private int key() {
+        return mask | (bottle ? StallBlockEntity.BOTTLE : 0);
+    }
 
     public StallMenuScreen(BlockPos pos) {
         super(Component.translatable("mistech.stall.menu"));
@@ -53,8 +58,8 @@ public class StallMenuScreen extends Screen {
             onClose();
             return;
         }
-        for (int i = 0; i < Mistech.HERBS.size(); i++) {
-            if (count(s, i) == 0) {
+        for (int i = 0; i < s.kinds(); i++) {
+            if (s.count(i) == 0) {
                 mask &= ~(1 << i);
             }
         }
@@ -64,18 +69,14 @@ public class StallMenuScreen extends Screen {
         }
     }
 
-    private static int count(StallBlockEntity s, int herb) {
-        return s.input().countItem(Mistech.HERBS.get(herb).dried().get());
-    }
-
     private int max(StallBlockEntity s) {
-        return Math.max(1, Math.min(64, StallBlockEntity.available(s.input(), mask)));
+        return Math.max(1, Math.min(64, s.available(key())));
     }
 
     private static List<Integer> listed(StallBlockEntity s) {
         List<Integer> out = new ArrayList<>();
-        for (int i = 0; i < Mistech.HERBS.size(); i++) {
-            if (count(s, i) > 0) {
+        for (int i = 0; i < s.kinds(); i++) {
+            if (s.count(i) > 0) {
                 out.add(i);
             }
         }
@@ -94,7 +95,7 @@ public class StallMenuScreen extends Screen {
     }
 
     private boolean ready(StallBlockEntity s) {
-        return mask != 0 && s.getOrders().size() < StallBlockEntity.MAX_ORDERS;
+        return mask != 0 && s.available(key()) > 0 && s.getOrders().size() < StallBlockEntity.MAX_ORDERS;
     }
 
     @Override
@@ -134,16 +135,16 @@ public class StallMenuScreen extends Screen {
     private void menu(GuiGraphicsExtractor g, StallBlockEntity s, int mouseX, int mouseY, int x, int y) {
         List<Integer> herbs = listed(s);
         if (herbs.isEmpty()) {
-            g.textWithWordWrap(font, Component.translatable("mistech.stall.no_herbs"), x + 16, y + 40, W - 32, SOFT, false);
+            g.textWithWordWrap(font, Component.translatable(s.bar() ? "mistech.stall.no_herbs.bar" : "mistech.stall.no_herbs"), x + 16, y + 40, W - 32, SOFT, false);
         }
         for (int r = 0; r < herbs.size(); r++) {
-            int i = herbs.get(r), ry = y + 27 + r * 16;
+            int i = herbs.get(r), ry = y + 26 + r * ROW;
             boolean on = (mask & 1 << i) != 0;
-            if (on || inside(mouseX, mouseY, x + 10, ry, W - 20)) {
-                g.fill(x + 10, ry, x + W - 10, ry + 16, on ? 0x50649A4A : 0x28806A40);
+            if (on || inside(mouseX, mouseY, x + 10, ry, W - 20) && mouseY < ry + ROW) {
+                g.fill(x + 10, ry, x + W - 10, ry + ROW, on ? 0x50649A4A : 0x28806A40);
             }
-            row(g, i, x, ry, on ? GREEN : INK);
-            String n = "x" + count(s, i);
+            row(g, s.icon(i), x, ry - 1, on ? GREEN : INK);
+            String n = "x" + s.count(i);
             g.text(font, n, x + W - 14 - font.width(n), ry + 4, SOFT, false);
         }
         g.fill(x + 24, y + 141, x + W - 24, y + 142, LINE);
@@ -153,17 +154,23 @@ public class StallMenuScreen extends Screen {
         String q = String.valueOf(qty);
         g.text(font, q, x + 71 - font.width(q) / 2, y + 149, INK, false);
         button(g, mouseX, mouseY, x + W - 78, y + 164, 64,
-                Component.translatable(Integer.bitCount(mask) > 1 ? "mistech.stall.blend" : "mistech.stall.grind").getString(), ready(s));
+                Component.translatable(s.bar() ? "mistech.stall.serve" : Integer.bitCount(mask) > 1 ? "mistech.stall.blend" : "mistech.stall.grind").getString(), ready(s));
+        if (s.bar()) { // xicara ou frasco: clique troca; o numero e quantos tem no bau
+            ItemStack v = new ItemStack(StallBlockEntity.vessel(key()));
+            int n = s.input().countItem(v.getItem());
+            button(g, mouseX, mouseY, x + W - 100, y + 164, 18, "", true);
+            g.item(v, x + W - 99, y + 164);
+            g.itemDecorations(font, v, x + W - 99, y + 164, String.valueOf(n));
+        }
         g.text(font, Component.translatable("mistech.stall.charge", s.getCharge()), x + 14, y + 168,
-                s.getCharge() < Integer.bitCount(mask) * qty ? RED : SOFT, false);
+                s.getCharge() < s.cost(mask) * qty ? RED : SOFT, false);
         boolean idle = s.getPhase() == StallBlockEntity.IDLE;
         Component st = !idle ? Component.translatable("mistech.stall.working", s.getOrders().size())
                 : Component.translatable(s.getOrders().isEmpty() ? "mistech.stall.free" : "mistech.stall.need_crystal");
         g.text(font, st, x + 14, y + 181, SOFT, false);
     }
 
-    private void row(GuiGraphicsExtractor g, int herb, int x, int y, int color) {
-        ItemStack icon = new ItemStack(Mistech.HERBS.get(herb).dried().get());
+    private void row(GuiGraphicsExtractor g, ItemStack icon, int x, int y, int color) {
         g.item(icon, x + 12, y);
         g.text(font, font.plainSubstrByWidth(icon.getHoverName().getString(), W - 66), x + 31, y + 4, color, false);
     }
@@ -182,9 +189,9 @@ public class StallMenuScreen extends Screen {
         g.text(font, Component.translatable(list.isEmpty() ? "mistech.stall.no_orders" : "mistech.stall.queue"), x + 14, y + 66, SOFT, false);
         for (int k = 0; k < list.size(); k++) {
             int ry = y + ORDER_Y + k * 24, ix = x + 12;
-            for (int i = 0; i < Mistech.HERBS.size(); i++) {
-                if ((list.get(k).mask() & 1 << i) != 0) {
-                    g.item(new ItemStack(Mistech.HERBS.get(i).dried().get()), ix, ry);
+            for (int i = 0; i < s.kinds(); i++) {
+                if (list.get(k).has(i)) {
+                    g.item(s.icon(i), ix, ry);
                     ix += 17;
                 }
             }
@@ -232,7 +239,7 @@ public class StallMenuScreen extends Screen {
         List<Integer> herbs = listed(s);
         for (int r = 0; r < herbs.size(); r++) {
             int bit = 1 << herbs.get(r);
-            if (inside(mx, my, x + 10, y + 27 + r * 16, W - 20)) {
+            if (inside(mx, my, x + 10, y + 26 + r * ROW, W - 20) && my < y + 26 + r * ROW + ROW) {
                 if ((mask & bit) != 0 || Integer.bitCount(mask) < 3) {
                     mask ^= bit;
                     qty = Mth.clamp(qty, 1, max(s));
@@ -240,6 +247,12 @@ public class StallMenuScreen extends Screen {
                 }
                 return true;
             }
+        }
+        if (s.bar() && inside(mx, my, x + W - 100, y + 164, 18)) {
+            bottle = !bottle;
+            qty = Mth.clamp(qty, 1, max(s));
+            play(SoundEvents.UI_BUTTON_CLICK.value());
+            return true;
         }
         if (mask != 0) {
             int[] next = {qty - 10, qty - 1, qty + 1, qty == 1 ? 10 : qty + 10, 64}; // do 1, +10 vai para 10: fica de 10 em 10 redondo
@@ -251,7 +264,7 @@ public class StallMenuScreen extends Screen {
                 }
             }
             if (ready(s) && inside(mx, my, x + W - 78, y + 164, 64)) {
-                ClientPacketDistributor.sendToServer(new StallEvents.OrderPayload(pos, mask, qty));
+                ClientPacketDistributor.sendToServer(new StallEvents.OrderPayload(pos, key(), qty));
                 play(SoundEvents.UI_BUTTON_CLICK.value());
                 onClose(); // a camera volta e da para ver o gnomo trabalhando
                 return true;

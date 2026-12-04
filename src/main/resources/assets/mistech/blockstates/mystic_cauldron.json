@@ -1,0 +1,1 @@
+{"multipart": [{"apply": {"model": "mistech:block/mystic_cauldron"}}, {"when": {"level": "1"}, "apply": {"model": "mistech:block/mystic_cauldron_water_1"}}, {"when": {"level": "2"}, "apply": {"model": "mistech:block/mystic_cauldron_water_2"}}, {"when": {"level": "3"}, "apply": {"model": "mistech:block/mystic_cauldron_water_3"}}]}

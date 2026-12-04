@@ -139,7 +139,7 @@ public class Mistech {
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0F).sound(SoundType.DECORATED_POT).noOcclusion());
     public static final DeferredItem<BlockItem> KETTLE_ITEM = ITEMS.registerSimpleBlockItem(KETTLE);
     public static final Supplier<BlockEntityType<KettleBlockEntity>> KETTLE_BE = BLOCK_ENTITIES.register("kettle",
-            () -> new BlockEntityType<>(KettleBlockEntity::new, KETTLE.get()));
+            () -> new BlockEntityType<>(KettleBlockEntity::new, KETTLE.get(), Mistech.CAULDRON.get()));
     public static final DeferredItem<TeaItem> TEA = ITEMS.registerItem("tea", TeaItem::new,
             p -> p.stacksTo(16).component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(Items.GLASS_BOTTLE));
     /**
@@ -251,14 +251,25 @@ public class Mistech {
             () -> new BlockEntityType<>(com.mistech.mistechmod.jar.GlassJarBlockEntity::new, GLASS_JAR.get()));
 
     // ----- Moenda do Gnomo (multibloco): bau, bancada, bau, moedor atras e o Gnomo Engarrafado
-    public static final DeferredBlock<net.minecraft.world.level.block.Block> GRINDER = BLOCKS.registerSimpleBlock("grinder",
+    public static final DeferredBlock<com.mistech.mistechmod.stall.GrinderBlock> GRINDER = BLOCKS.registerBlock("grinder",
+            com.mistech.mistechmod.stall.GrinderBlock::new,
             p -> p.mapColor(MapColor.STONE).strength(2.0F).sound(SoundType.STONE).noOcclusion());
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.stall.GrinderBlockEntity>> GRINDER_BE = BLOCK_ENTITIES.register("grinder",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.GrinderBlockEntity::new, GRINDER.get()));
     public static final DeferredItem<BlockItem> GRINDER_ITEM = ITEMS.registerSimpleBlockItem(GRINDER);
     public static final DeferredBlock<com.mistech.mistechmod.stall.StallBlock> STALL = BLOCKS.registerBlock("gnome_stall",
-            com.mistech.mistechmod.stall.StallBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
+            p -> new com.mistech.mistechmod.stall.StallBlock(com.mistech.mistechmod.stall.StallBlock.Kind.MILL, p), p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.stall.StallBlock.PART) == com.mistech.mistechmod.stall.StallBlock.CONTROLLER ? 12 : 0));
+    /** Bar do Gnomo: igual a Moenda, com o Caldeirao Mistico no lugar do moedor. */
+    public static final DeferredBlock<com.mistech.mistechmod.tea.CauldronBlock> CAULDRON = BLOCKS.registerBlock("mystic_cauldron",
+            com.mistech.mistechmod.tea.CauldronBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(2.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 5));
+    public static final DeferredItem<BlockItem> CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CAULDRON);
+    public static final DeferredBlock<com.mistech.mistechmod.stall.StallBlock> BAR = BLOCKS.registerBlock("gnome_bar",
+            p -> new com.mistech.mistechmod.stall.StallBlock(com.mistech.mistechmod.stall.StallBlock.Kind.BAR, p), p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
                     .lightLevel(s -> s.getValue(com.mistech.mistechmod.stall.StallBlock.PART) == com.mistech.mistechmod.stall.StallBlock.CONTROLLER ? 12 : 0));
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.stall.StallBlockEntity>> STALL_BE = BLOCK_ENTITIES.register("gnome_stall",
-            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.StallBlockEntity::new, STALL.get()));
+            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.StallBlockEntity::new, STALL.get(), BAR.get()));
 
     // ----- Cajado de Foco: carrega Papeis Runicos e solta a runa mais forte; Terra levanta uma parede que some
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> STAFF_RUNES = COMPONENTS.registerComponentType("staff_runes",
@@ -349,6 +360,7 @@ public class Mistech {
                 output.accept(BOTTLED_LIGHTNING_ITEM);
                 output.accept(BOTTLED_GNOME_ITEM);
                 output.accept(GRINDER_ITEM);
+                output.accept(CAULDRON_ITEM);
                 output.accept(QUILL);
                 output.accept(withBlend(RUNE_INK, List.of(1, TeaIngredients.AMETHYST)));
                 output.accept(RUNE_DESK_ITEM);

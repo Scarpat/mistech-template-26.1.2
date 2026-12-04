@@ -26,6 +26,7 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_STONE_BE.get(), RuneStoneRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_DESK_BE.get(), RuneDeskRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.GRINDER_BE.get(), GrinderRenderer::new);
         event.registerBlockEntityRenderer(Mistech.STALL_BE.get(), StallRenderer::new);
         event.registerBlockEntityRenderer(Mistech.GLASS_JAR_BE.get(), GlassJarRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_MACHINE_BE.get(), RuneMachineRenderer::new);
@@ -59,7 +60,7 @@ public final class MistechClient {
     @SubscribeEvent
     static void onRegisterBlockTints(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(java.util.List.of(new HolderBlendTint(0), new HolderBlendTint(1), new HolderBlendTint(2)), Mistech.INCENSE_HOLDER.get());
-        event.register(java.util.List.of(new KettleWaterTint()), Mistech.KETTLE.get()); // água do bule com a cor do chá
+        event.register(java.util.List.of(new KettleWaterTint()), Mistech.KETTLE.get(), Mistech.CAULDRON.get()); // água do bule com a cor do chá
         event.register(java.util.List.of(new CupTint()), Mistech.CUP.get()); // líquido da xícara colocada no chão
     }
 }

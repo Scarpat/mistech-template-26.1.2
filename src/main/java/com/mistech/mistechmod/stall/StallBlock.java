@@ -38,21 +38,30 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * dao colisao e repassam os cliques. Quebrar um desmonta tudo (StallBlockEntity devolve as pecas).
  */
 public class StallBlock extends BaseEntityBlock {
-    public static final MapCodec<StallBlock> CODEC = simpleCodec(StallBlock::new);
+    /** MILL = Moenda (moedor atras, ervas viram po); BAR = Bar (caldeirao atras, ervas e xicaras viram cha). */
+    public enum Kind { MILL, BAR }
+
+    private static final MapCodec<StallBlock> MILL_CODEC = simpleCodec(p -> new StallBlock(Kind.MILL, p)), BAR_CODEC = simpleCodec(p -> new StallBlock(Kind.BAR, p));
+    private final Kind kind;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 11);
     public static final int CONTROLLER = 1;
     private static final VoxelShape TABLE = Block.box(0, 0, 0, 16, 9.5, 16), CHEST = Block.box(0, 0, 0, 16, 16, 16),
             GRINDER = Block.box(0, 0, 0, 16, 14, 16), ROOF = Block.box(0, 10, 0, 16, 16, 16);
 
-    public StallBlock(Properties properties) {
+    public StallBlock(Kind kind, Properties properties) {
         super(properties);
+        this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH).setValue(PART, CONTROLLER));
     }
 
     @Override
     protected MapCodec<StallBlock> codec() {
-        return CODEC;
+        return kind == Kind.MILL ? MILL_CODEC : BAR_CODEC;
+    }
+
+    public Kind kind() {
+        return kind;
     }
 
     /** Onde fica o pedaco {@code part} de uma estrutura com o controlador em {@code c}, de frente para {@code f}. */

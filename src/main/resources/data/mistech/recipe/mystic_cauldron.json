@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "LKR",
+    "BBB"
+  ],
+  "key": {
+    "C": "mistech:tuned_crystal",
+    "L": "mistech:bottled_lightning",
+    "K": "minecraft:cauldron",
+    "R": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "mistech:rune_paper",
+      "components": {
+        "mistech:rune": "water"
+      }
+    },
+    "B": "minecraft:brick"
+  },
+  "result": {
+    "id": "mistech:mystic_cauldron",
+    "count": 1
+  }
+}

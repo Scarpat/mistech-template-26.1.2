@@ -170,7 +170,7 @@ public class KettleBlockEntity extends BlockEntity implements WorkStation {
 
     @Override
     public float toolReach() {
-        return 2.4F / 16F; // parede interna 4 px menos meia concha da colher (1 px) e folga
+        return (getBlockState().getBlock() instanceof CauldronBlock ? 3.8F : 2.4F) / 16F; // parede interna 4 px menos meia concha da colher (1 px) e folga
     }
 
     @Override

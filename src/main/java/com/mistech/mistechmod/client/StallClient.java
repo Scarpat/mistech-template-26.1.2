@@ -52,7 +52,7 @@ public final class StallClient {
     private static @Nullable Direction front() {
         var level = Minecraft.getInstance().level;
         var s = level == null || at == null ? null : level.getBlockState(at);
-        return s != null && s.is(Mistech.STALL) ? s.getValue(StallBlock.FACING) : null;
+        return s != null && s.getBlock() instanceof StallBlock ? s.getValue(StallBlock.FACING) : null;
     }
 
     private static Vec3 view(Direction f) {

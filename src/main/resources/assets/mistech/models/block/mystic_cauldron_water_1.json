@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "textures": {"water": "minecraft:block/water_still", "particle": "minecraft:block/water_still"}, "elements": [{"from": [2.8, 4.1, 2.8], "to": [13.2, 6.7, 13.2], "faces": {"up": {"texture": "#water", "uv": [2, 2, 14, 14], "tintindex": 0}}}]}
