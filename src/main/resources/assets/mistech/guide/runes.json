@@ -188,6 +188,10 @@
             {
               "type": "text",
               "text": "guide.mistech.runes.totems.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.totems.3"
             }
           ]
         },
@@ -705,55 +709,158 @@
     },
     {
       "id": "machines",
-      "icon": "mistech:rune_kettle",
+      "icon": "mistech:bottled_gnome",
       "name": "guide.mistech.runes.cat.machines",
       "description": "guide.mistech.runes.cat.machines.desc",
       "links": [
         {
-          "id": "rune_paper",
+          "id": "tuned_crystal",
           "x": 0.0,
           "y": 0.0
+        },
+        {
+          "id": "rune_paper",
+          "x": 0.0,
+          "y": 1.2
         }
       ],
       "entries": [
         {
-          "id": "rune_machines",
-          "icon": "mistech:tuned_crystal",
-          "name": "guide.mistech.runes.entry.rune_machines",
+          "id": "glass_jar",
+          "icon": "mistech:glass_jar",
+          "name": "guide.mistech.runes.entry.glass_jar",
           "deps": [
-            "rune_paper"
-          ],
-          "task": {
-            "type": "read"
-          },
-          "x": 1.6,
-          "y": 0.0,
-          "size": "big",
-          "pages": [
-            {
-              "type": "text",
-              "text": "guide.mistech.runes.rune_machines.1"
-            },
-            {
-              "type": "text",
-              "text": "guide.mistech.runes.rune_machines.2"
-            }
-          ]
-        },
-        {
-          "id": "rune_kettle",
-          "icon": "mistech:rune_kettle",
-          "name": "guide.mistech.runes.entry.rune_kettle",
-          "deps": [
-            "rune_machines"
+            "tuned_crystal"
           ],
           "task": {
             "type": "item",
             "items": [
-              "mistech:rune_kettle"
+              "mistech:glass_jar"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "#minecraft:wooden_slabs",
+                "",
+                "",
+                "minecraft:glass",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:glass_jar",
+              "text": "guide.mistech.runes.glass_jar.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.glass_jar.1"
+            }
+          ]
+        },
+        {
+          "id": "bottled_lightning",
+          "icon": "mistech:bottled_lightning",
+          "name": "guide.mistech.runes.entry.bottled_lightning",
+          "deps": [
+            "glass_jar"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:bottled_lightning"
             ]
           },
           "x": 3.2,
+          "y": -0.6,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.bottled_lightning.1"
+            }
+          ]
+        },
+        {
+          "id": "bottled_gnome",
+          "icon": "mistech:bottled_gnome",
+          "name": "guide.mistech.runes.entry.bottled_gnome",
+          "deps": [
+            "glass_jar"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:bottled_gnome"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.6,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.bottled_gnome.1"
+            }
+          ]
+        },
+        {
+          "id": "grinder",
+          "icon": "mistech:grinder",
+          "name": "guide.mistech.runes.entry.grinder",
+          "deps": [
+            "bottled_lightning",
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:grinder"
+            ]
+          },
+          "x": 4.8,
+          "y": -0.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "mistech:bottled_lightning",
+                "mistech:mortar",
+                "mistech:rune_paper",
+                "minecraft:stone_bricks",
+                "minecraft:stone_bricks",
+                "minecraft:stone_bricks"
+              ],
+              "result": "mistech:grinder",
+              "text": "guide.mistech.runes.grinder.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.grinder.1"
+            }
+          ]
+        },
+        {
+          "id": "mystic_cauldron",
+          "icon": "mistech:mystic_cauldron",
+          "name": "guide.mistech.runes.entry.mystic_cauldron",
+          "deps": [
+            "bottled_lightning",
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:mystic_cauldron"
+            ]
+          },
+          "x": 4.8,
           "y": 0.6,
           "pages": [
             {
@@ -762,21 +869,93 @@
                 "",
                 "mistech:tuned_crystal",
                 "",
+                "mistech:bottled_lightning",
+                "minecraft:cauldron",
+                "mistech:rune_paper",
                 "minecraft:brick",
-                "mistech:kettle",
                 "minecraft:brick",
-                "",
-                "",
-                ""
+                "minecraft:brick"
               ],
-              "result": "mistech:rune_kettle",
-              "text": "guide.mistech.runes.rune_kettle.recipe"
+              "result": "mistech:mystic_cauldron",
+              "text": "guide.mistech.runes.mystic_cauldron.recipe"
             },
             {
               "type": "text",
-              "text": "guide.mistech.runes.rune_kettle.1"
+              "text": "guide.mistech.runes.mystic_cauldron.1"
             }
           ]
+        },
+        {
+          "id": "gnome_mill",
+          "icon": "mistech:grinder",
+          "name": "guide.mistech.runes.entry.gnome_mill",
+          "deps": [
+            "grinder",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": -0.6,
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:grinder",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_mill.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_mill.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_mill.2"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "gnome_bar",
+          "icon": "mistech:mystic_cauldron",
+          "name": "guide.mistech.runes.entry.gnome_bar",
+          "deps": [
+            "mystic_cauldron",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 0.6,
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:mystic_cauldron",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_bar.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_bar.1"
+            }
+          ],
+          "size": "big"
         }
       ]
     }

@@ -280,13 +280,6 @@ public class Mistech {
             p -> new com.mistech.mistechmod.guide.GuideBookItem("runes", 13, p), p -> p.stacksTo(1));
     public static final DeferredItem<com.mistech.mistechmod.rune.FocusStaffItem> FOCUS_STAFF = ITEMS.registerItem("focus_staff",
             com.mistech.mistechmod.rune.FocusStaffItem::new, p -> p.durability(128));
-    // ----- Máquinas rúnicas: trabalham sozinhas com carga de runa (Chaleira = Água)
-    public static final DeferredBlock<com.mistech.mistechmod.machine.RuneMachineBlock> RUNE_KETTLE = BLOCKS.registerBlock("rune_kettle",
-            p -> new com.mistech.mistechmod.machine.RuneMachineBlock(com.mistech.mistechmod.machine.RuneMachineBlock.Kind.KETTLE, p),
-            p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F).sound(SoundType.DECORATED_POT).noOcclusion());
-    public static final DeferredItem<BlockItem> RUNE_KETTLE_ITEM = ITEMS.registerSimpleBlockItem(RUNE_KETTLE);
-    public static final Supplier<BlockEntityType<com.mistech.mistechmod.machine.RuneMachineBlockEntity>> RUNE_MACHINE_BE = BLOCK_ENTITIES.register("rune_machine",
-            () -> new BlockEntityType<>(com.mistech.mistechmod.machine.RuneMachineBlockEntity::new, RUNE_KETTLE.get()));
     public static final DeferredBlock<com.mistech.mistechmod.rune.ResonanceAltarBlock> RESONANCE_ALTAR = BLOCKS.registerBlock("resonance_altar",
             com.mistech.mistechmod.rune.ResonanceAltarBlock::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(2.5F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(s -> 5));
     public static final DeferredItem<BlockItem> RESONANCE_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(RESONANCE_ALTAR);
@@ -355,7 +348,6 @@ public class Mistech {
                 output.accept(RUNE_GRIMOIRE);
                 output.accept(FOCUS_STAFF);
                 output.accept(RESONANCE_ALTAR_ITEM);
-                output.accept(RUNE_KETTLE_ITEM);
                 output.accept(GLASS_JAR_ITEM);
                 output.accept(BOTTLED_LIGHTNING_ITEM);
                 output.accept(BOTTLED_GNOME_ITEM);

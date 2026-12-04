@@ -29,7 +29,6 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.GRINDER_BE.get(), GrinderRenderer::new);
         event.registerBlockEntityRenderer(Mistech.STALL_BE.get(), StallRenderer::new);
         event.registerBlockEntityRenderer(Mistech.GLASS_JAR_BE.get(), GlassJarRenderer::new);
-        event.registerBlockEntityRenderer(Mistech.RUNE_MACHINE_BE.get(), RuneMachineRenderer::new);
     }
 
     @SubscribeEvent

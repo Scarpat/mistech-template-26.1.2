@@ -55,10 +55,42 @@ public final class RitualCircle {
 
     private static final Map<Key, Progress> PROGRESS = new HashMap<>();
 
+    /**
+     * O que os totens da roda fazem, conforme o animal (cada totem conta):
+     * Coruja: 2 notas a menos (minimo 6). Aguia: os itens do altar voam mais rapido para o cajado.
+     * Lobo: a Sintonia pede 1 nota a menos de cada instrumento. Urso: 25% de a fogueira continuar carregada.
+     * Serpente: o Crescimento alcanca 2 blocos a mais.
+     */
+    private record Spirits(int owl, int eagle, int wolf, int bear, int serpent) {
+        int notes() {
+            return Math.max(6, NOTES - 2 * owl);
+        }
+
+        int infuse() {
+            return Math.max(16, INFUSE_TICKS - 8 * eagle);
+        }
+
+        int both() {
+            return Math.max(1, BOTH - wolf);
+        }
+    }
+
+    private static Spirits spirits(ServerLevel level, BlockPos fire) {
+        int[] n = new int[TotemDesign.values().length];
+        for (BlockPos p : BlockPos.betweenClosed(fire.offset(-RADIUS, -2, -RADIUS), fire.offset(RADIUS, 3, RADIUS))) {
+            BlockState b = level.getBlockState(p);
+            if (b.is(Mistech.TOTEM)) {
+                n[b.getValue(TotemBlock.ANIMAL).ordinal()]++;
+            }
+        }
+        return new Spirits(n[TotemDesign.OWL.ordinal()], n[TotemDesign.EAGLE.ordinal()], n[TotemDesign.WOLF.ordinal()],
+                n[TotemDesign.BEAR.ordinal()], n[TotemDesign.SERPENT.ordinal()]);
+    }
+
     public static final String ALTAR_TAG = "mistech_altar";
     private static final int INFUSE_TICKS = 40;
 
-    private record Infusion(List<UUID> items, UUID staff, RuneType rune, long end) {}
+    private record Infusion(List<UUID> items, UUID staff, RuneType rune, long end, int bears) {}
 
     private static final Map<Key, Infusion> INFUSING = new HashMap<>();
 
@@ -161,7 +193,7 @@ public final class RitualCircle {
             FocusStaffItem.bind(s, inf.rune());
             staff.setItem(s);
         }
-        finish(level, fire, "staff");
+        finish(level, fire, "staff", inf.bears());
     }
 
     private RitualCircle() {}
@@ -226,10 +258,14 @@ public final class RitualCircle {
             pr.flute++;
         }
         int total = pr.drum + pr.flute;
+        Spirits sp = spirits(level, fire);
+        if (total == 1) { // primeira nota: diz quantas a roda pede, com a ajuda dos totens
+            player.sendOverlayMessage(Component.translatable("mistech.ritual.notes", sp.notes()));
+        }
         level.sendParticles(ParticleTypes.NOTE, fire.getX() + 0.5, fire.getY() + 1.2 + total * 0.05, fire.getZ() + 0.5,
                 0, total / 24.0, 0, 0, 1);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, fire.getX() + 0.5, fire.getY() + 0.6, fire.getZ() + 0.5, 4 + total, 0.3, 0.4, 0.3, 0.05);
-        if (total < NOTES) {
+        if (total < sp.notes()) {
             return;
         }
         List<ItemEntity> staff = altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList();
@@ -245,14 +281,14 @@ public final class RitualCircle {
             ItemEntity target = staff.get(0);
             for (ItemEntity e : used) {
                 // atrito do ar 0.98 por tick: (1 - 0.98^40) / 0.02 = 27.7, chega perto do cajado em uns 40 ticks
-                e.setDeltaMovement(target.position().subtract(e.position()).scale(1 / 27.7));
+                e.setDeltaMovement(target.position().subtract(e.position()).scale(0.02 / (1 - Math.pow(0.98, sp.infuse()))));
                 level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 0.2, e.getZ(), 6, 0.1, 0.1, 0.1, 0.02);
             }
-            INFUSING.put(key, new Infusion(used.stream().map(ItemEntity::getUUID).toList(), target.getUUID(), rune, now + INFUSE_TICKS));
+            INFUSING.put(key, new Infusion(used.stream().map(ItemEntity::getUUID).toList(), target.getUUID(), rune, now + sp.infuse(), sp.bear()));
             level.playSound(null, fire, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1F, 1.4F);
             return;
         }
-        boolean both = pr.drum >= BOTH && pr.flute >= BOTH;
+        boolean both = pr.drum >= sp.both() && pr.flute >= sp.both();
         String ritual = both ? "attune" : pr.drum >= pr.flute ? "rain" : "growth";
         if (both && !attune(level, fire)) {
             player.sendOverlayMessage(Component.translatable("mistech.ritual.attune.no_crystal"));
@@ -263,9 +299,9 @@ public final class RitualCircle {
             level.getServer().setWeatherParameters(raining ? 12000 : 0, raining ? 0 : 6000, !raining, false);
             level.playSound(null, fire, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 0.6F, 1.2F);
         } else if (ritual.equals("growth")) {
-            grow(level, fire);
+            grow(level, fire, RADIUS + 2 * sp.serpent());
         }
-        finish(level, fire, ritual);
+        finish(level, fire, ritual, sp.bear());
         PROGRESS.remove(key);
     }
 
@@ -280,8 +316,8 @@ public final class RitualCircle {
     }
 
     /** Crescimento: tudo que aceita farinha de osso em volta cresce de uma vez (duas aplicações; grama não). */
-    private static void grow(ServerLevel level, BlockPos fire) {
-        for (BlockPos p : BlockPos.betweenClosed(fire.offset(-RADIUS, -2, -RADIUS), fire.offset(RADIUS, 3, RADIUS))) {
+    private static void grow(ServerLevel level, BlockPos fire, int r) {
+        for (BlockPos p : BlockPos.betweenClosed(fire.offset(-r, -2, -r), fire.offset(r, 3, r))) {
             for (int i = 0; i < 2; i++) {
                 BlockState b = level.getBlockState(p);
                 if (b.getBlock() instanceof BonemealableBlock bm && !b.is(Blocks.GRASS_BLOCK) && bm.isValidBonemealTarget(level, p, b)) {
@@ -293,9 +329,15 @@ public final class RitualCircle {
     }
 
     /** A fogueira gasta a carga e volta a ser comum; brilho, som e o nome do ritual na tela. */
-    private static void finish(ServerLevel level, BlockPos fire, String ritual) {
+    private static void finish(ServerLevel level, BlockPos fire, String ritual, int bears) {
         BlockState s = level.getBlockState(fire);
-        level.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState()
+        boolean kept = level.getRandom().nextFloat() < 0.25F * bears; // o urso segura o fogo roxo
+        if (kept) {
+            for (Player p : level.getEntitiesOfClass(Player.class, new AABB(fire).inflate(16))) {
+                p.sendOverlayMessage(Component.translatable("mistech.ritual.bear"));
+            }
+        }
+        if (!kept) level.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState()
                 .setValue(CampfireBlock.FACING, s.getValue(CampfireBlock.FACING))
                 .setValue(CampfireBlock.LIT, true), 3);
         level.sendParticles(ParticleTypes.END_ROD, fire.getX() + 0.5, fire.getY() + 1, fire.getZ() + 0.5, 50, 0.6, 1.2, 0.6, 0.1);
