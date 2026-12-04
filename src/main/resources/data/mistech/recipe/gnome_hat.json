@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " W ",
+    "WCW"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "C": "mistech:dried_cannabis_leaf"
+  },
+  "result": {
+    "id": "mistech:gnome_hat",
+    "count": 1
+  }
+}

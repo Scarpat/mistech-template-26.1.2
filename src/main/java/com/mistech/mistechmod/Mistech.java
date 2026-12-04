@@ -184,6 +184,17 @@ public class Mistech {
             () -> new BlockEntityType<>(DrumBlockEntity::new, DRUM.get()));
 
     // ----- Rituais: faca, instrumentos, Ametista Fragmentada e Fogueira Carregada
+    // ----- Roupas de gnomo: diminuem o jogador e dão Sorte (efeito em gnome/GnomeClothes; também nos slots do Curios)
+    /** Sem asset de armadura: o modelo próprio é desenhado por client/GnomeClothesLayer. */
+    private static DeferredItem<Item> gnomeClothes(String name, net.minecraft.world.entity.EquipmentSlot slot) {
+        return ITEMS.registerSimpleItem(name, p -> p.stacksTo(1).component(DataComponents.EQUIPPABLE,
+                net.minecraft.world.item.equipment.Equippable.builder(slot)
+                        .setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER).build()));
+    }
+    public static final DeferredItem<Item> GNOME_HAT = gnomeClothes("gnome_hat", net.minecraft.world.entity.EquipmentSlot.HEAD);
+    public static final DeferredItem<Item> GNOME_TUNIC = gnomeClothes("gnome_tunic", net.minecraft.world.entity.EquipmentSlot.CHEST);
+    public static final DeferredItem<Item> GNOME_BOOTS = gnomeClothes("gnome_boots", net.minecraft.world.entity.EquipmentSlot.FEET);
+
     public static final DeferredItem<KnifeItem> KNIFE = ITEMS.registerItem("knife", KnifeItem::new, p -> p.durability(64));
     public static final DeferredItem<FluteItem> FLUTE = ITEMS.registerItem("flute", FluteItem::new, p -> p.stacksTo(1));
     public static final DeferredItem<CrushedAmethystItem> CRUSHED_AMETHYST = ITEMS.registerItem("crushed_amethyst", CrushedAmethystItem::new);
@@ -247,6 +258,19 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.jar.BottledGnomeBlock> BOTTLED_GNOME = BLOCKS.registerBlock("bottled_gnome",
             com.mistech.mistechmod.jar.BottledGnomeBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredItem<BlockItem> BOTTLED_GNOME_ITEM = ITEMS.registerSimpleBlockItem(BOTTLED_GNOME);
+    /** Pote de Vagalumes: pote vazio perto de um Arbusto de Vagalumes, no escuro, se enche sozinho. Luz viva e +Vibe. */
+    public static final DeferredBlock<com.mistech.mistechmod.jar.FireflyJarBlock> FIREFLY_JAR = BLOCKS.registerBlock("firefly_jar",
+            com.mistech.mistechmod.jar.FireflyJarBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 10));
+    public static final DeferredItem<BlockItem> FIREFLY_JAR_ITEM = ITEMS.registerSimpleBlockItem(FIREFLY_JAR);
+    // ----- Vibes da vida: Sinos de Vento (pendurados, tocam com vento/chuva) e Apanhador de Sonhos (parede; sonhos ao dormir)
+    public static final DeferredBlock<com.mistech.mistechmod.vibe.WindChimesBlock> WIND_CHIMES = BLOCKS.registerBlock("wind_chimes",
+            com.mistech.mistechmod.vibe.WindChimesBlock::new, p -> p.strength(0.5F).sound(SoundType.AMETHYST).noOcclusion().noCollision());
+    public static final DeferredItem<BlockItem> WIND_CHIMES_ITEM = ITEMS.registerSimpleBlockItem(WIND_CHIMES);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.vibe.WindChimesBlockEntity>> WIND_CHIMES_BE = BLOCK_ENTITIES.register("wind_chimes",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.vibe.WindChimesBlockEntity::new, WIND_CHIMES.get()));
+    public static final DeferredBlock<com.mistech.mistechmod.vibe.DreamcatcherBlock> DREAMCATCHER = BLOCKS.registerBlock("dreamcatcher",
+            com.mistech.mistechmod.vibe.DreamcatcherBlock::new, p -> p.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollision());
+    public static final DeferredItem<BlockItem> DREAMCATCHER_ITEM = ITEMS.registerSimpleBlockItem(DREAMCATCHER);
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.jar.GlassJarBlockEntity>> GLASS_JAR_BE = BLOCK_ENTITIES.register("glass_jar",
             () -> new BlockEntityType<>(com.mistech.mistechmod.jar.GlassJarBlockEntity::new, GLASS_JAR.get()));
 
@@ -343,6 +367,9 @@ public class Mistech {
                 output.accept(WATER_CUP);
                 output.accept(ROLLING_MAT_ITEM);
                 output.accept(GNOME_SPAWN_EGG);
+                output.accept(GNOME_HAT);
+                output.accept(GNOME_TUNIC);
+                output.accept(GNOME_BOOTS);
                 output.accept(DRUM_ITEM);
                 output.accept(KNIFE);
                 output.accept(FLUTE);
@@ -355,6 +382,9 @@ public class Mistech {
                 output.accept(GLASS_JAR_ITEM);
                 output.accept(BOTTLED_LIGHTNING_ITEM);
                 output.accept(BOTTLED_GNOME_ITEM);
+                output.accept(FIREFLY_JAR_ITEM);
+                output.accept(WIND_CHIMES_ITEM);
+                output.accept(DREAMCATCHER_ITEM);
                 output.accept(GRINDER_ITEM);
                 output.accept(CAULDRON_ITEM);
                 output.accept(QUILL);
@@ -418,6 +448,19 @@ public class Mistech {
                 p -> p.mapColor(mapColor).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
         DeferredItem<BlockItem> seeds = ITEMS.registerItem(name + "_seeds", p -> new BlockItem(crop.get(), p.useItemDescriptionPrefix()));
         return new Herb(name, color, wild, crop, seeds, ITEMS.registerSimpleItem(product), ITEMS.registerSimpleItem("dried_" + product),
-                ITEMS.registerSimpleItem("ground_" + name));
+                ITEMS.registerSimpleItem("ground_" + name, p -> p.component(DataComponents.DYE, herbDye(name))));
+    }
+
+    /** Erva moída também é corante (tinge roupas de gnomo, lã, ovelhas...). */
+    private static net.minecraft.world.item.DyeColor herbDye(String name) {
+        return switch (name) {
+            case "sage" -> net.minecraft.world.item.DyeColor.LIME;
+            case "lavender" -> net.minecraft.world.item.DyeColor.PURPLE;
+            case "chamomile" -> net.minecraft.world.item.DyeColor.YELLOW;
+            case "rosemary" -> net.minecraft.world.item.DyeColor.LIGHT_BLUE;
+            case "cannabis" -> net.minecraft.world.item.DyeColor.GREEN;
+            case "tobacco" -> net.minecraft.world.item.DyeColor.BROWN;
+            default -> net.minecraft.world.item.DyeColor.MAGENTA; // beladona
+        };
     }
 }

@@ -22,12 +22,17 @@ public final class GnomeHints {
     private GnomeHints() {}
 
     public static void tell(ServerLevel level, GnomeEntity gnome, Player player) {
+        player.sendSystemMessage(Component.translatable("mistech.gnome.says").withStyle(ChatFormatting.GREEN)
+                .append(Component.literal(" ")).append(hint(level, gnome.blockPosition()).copy().withStyle(ChatFormatting.ITALIC)));
+    }
+
+    /** Uma dica a partir de {@code from}: erva selvagem, Pedra Rúnica ou um ditado de gnomo. Também usada nos sonhos. */
+    public static Component hint(ServerLevel level, BlockPos from) {
         Component hint = null;
         int roll = level.getRandom().nextInt(3);
         if (roll == 0) {
-            hint = herbHint(level, gnome.blockPosition());
+            hint = herbHint(level, from);
         } else if (roll == 1) { // onde tem uma Pedra Rúnica
-            BlockPos from = gnome.blockPosition();
             hint = com.mistech.mistechmod.rune.RuneLocator.nearest(level, from)
                     .map(to -> (Component) Component.translatable("mistech.gnome.hint.stone",
                             com.mistech.mistechmod.rune.RuneLocator.direction(from, to), com.mistech.mistechmod.rune.RuneLocator.distance(from, to)))
@@ -36,8 +41,7 @@ public final class GnomeHints {
         if (hint == null) {
             hint = Component.translatable("mistech.gnome.lore." + level.getRandom().nextInt(LORE));
         }
-        player.sendSystemMessage(Component.translatable("mistech.gnome.says").withStyle(ChatFormatting.GREEN)
-                .append(Component.literal(" ")).append(hint.copy().withStyle(ChatFormatting.ITALIC)));
+        return hint;
     }
 
     /** A erva selvagem mais perto, olhando a superfície num raio de 40 blocos. */

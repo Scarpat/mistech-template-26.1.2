@@ -140,6 +140,10 @@ public class GnomeEntity extends PathfinderMob {
             entityData.set(DANCING, dancing);
         }
         if (tickCount % 20 == 0) {
+            if (isCarrying() && server.getNearestPlayer(this, 3) instanceof Player kin && GnomeClothes.fullSet(kin)) {
+                dropCarried(); // reconhece um dos seus: devolve o que roubou
+                giggle();
+            }
             boolean seen = server.players().stream()
                     .anyMatch(p -> p.hasEffect(Mistech.VISION) && p.distanceToSqr(this) < 48 * 48);
             unseen = seen ? 0 : unseen + 20;

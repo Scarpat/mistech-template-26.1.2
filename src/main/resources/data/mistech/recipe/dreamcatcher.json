@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KWK",
+    "WAW",
+    "F F"
+  ],
+  "key": {
+    "K": "minecraft:stick",
+    "W": "minecraft:string",
+    "A": "minecraft:amethyst_shard",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "mistech:dreamcatcher",
+    "count": 1
+  }
+}

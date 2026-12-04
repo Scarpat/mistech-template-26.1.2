@@ -457,5 +457,12 @@
   "mistech.stall.no_herbs.roll": "Nothing to roll. Put ground herbs, plus hemp paper or dried tobacco leaves, in the left chest.",
   "guide.mistech.runes.entry.gnome_tobacconist": "Gnome Tobacconist",
   "guide.mistech.runes.gnome_tobacconist.build": "Like the Mill, with the Rolling Mat behind the table.",
-  "guide.mistech.runes.gnome_tobacconist.1": "§2Left§r: ground herbs, hemp paper and dried tobacco leaves.\n§2Right§r: the finished smokes.\n§2Middle§r: the menu. Pick up to 3 herbs and switch between joint and cigar.\n\nEach §5Tuned Crystal§r rolls 32."
+  "guide.mistech.runes.gnome_tobacconist.1": "§2Left§r: ground herbs, hemp paper and dried tobacco leaves.\n§2Right§r: the finished smokes.\n§2Middle§r: the menu. Pick up to 3 herbs and switch between joint and cigar.\n\nEach §5Tuned Crystal§r rolls 32.",
+  "item.mistech.gnome_hat": "Gnome Hat",
+  "item.mistech.gnome_tunic": "Gnome Tunic",
+  "item.mistech.gnome_boots": "Gnome Boots",
+  "block.mistech.firefly_jar": "Firefly Jar",
+  "block.mistech.wind_chimes": "Wind Chimes",
+  "block.mistech.dreamcatcher": "Dreamcatcher",
+  "mistech.dream.says": "You dreamt:"
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "CWC",
+    "CCC"
+  ],
+  "key": {
+    "W": "minecraft:green_wool",
+    "C": "mistech:dried_cannabis_leaf"
+  },
+  "result": {
+    "id": "mistech:gnome_tunic",
+    "count": 1
+  }
+}

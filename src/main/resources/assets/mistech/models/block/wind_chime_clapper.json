@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/amethyst_block",
+    "wood": "minecraft:block/stripped_oak_log",
+    "tube": "minecraft:block/amethyst_block",
+    "string": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "from": [
+        7.75,
+        3,
+        7.75
+      ],
+      "to": [
+        8.25,
+        8,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "texture": "#string"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        2,
+        6.5
+      ],
+      "to": [
+        9.5,
+        3,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            8,
+            8
+          ],
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

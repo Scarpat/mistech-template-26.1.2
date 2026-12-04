@@ -457,5 +457,12 @@
   "mistech.stall.no_herbs.roll": "Nada pra bolar. Ponha ervas moídas, e papel de cânhamo ou folhas de tabaco secas, no bauzinho da esquerda.",
   "guide.mistech.runes.entry.gnome_tobacconist": "Tabacaria do Gnomo",
   "guide.mistech.runes.gnome_tobacconist.build": "Igual à Moenda, com a Esteira de Bolar atrás da bancada.",
-  "guide.mistech.runes.gnome_tobacconist.1": "§2Esquerda§r: ervas moídas, papel de cânhamo e folhas de tabaco secas.\n§2Direita§r: os fumos prontos.\n§2Meio§r: o cardápio. Escolha até 3 ervas e troque entre baseado e charuto.\n\nCada §5Cristal Sintonizado§r enrola 32."
+  "guide.mistech.runes.gnome_tobacconist.1": "§2Esquerda§r: ervas moídas, papel de cânhamo e folhas de tabaco secas.\n§2Direita§r: os fumos prontos.\n§2Meio§r: o cardápio. Escolha até 3 ervas e troque entre baseado e charuto.\n\nCada §5Cristal Sintonizado§r enrola 32.",
+  "item.mistech.gnome_hat": "Gorro de Gnomo",
+  "item.mistech.gnome_tunic": "Túnica de Gnomo",
+  "item.mistech.gnome_boots": "Botas de Gnomo",
+  "block.mistech.firefly_jar": "Pote de Vagalumes",
+  "block.mistech.wind_chimes": "Sinos de Vento",
+  "block.mistech.dreamcatcher": "Apanhador de Sonhos",
+  "mistech.dream.says": "Você sonhou:"
 }

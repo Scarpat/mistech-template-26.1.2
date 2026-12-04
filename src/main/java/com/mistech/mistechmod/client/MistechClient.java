@@ -29,11 +29,26 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.GRINDER_BE.get(), GrinderRenderer::new);
         event.registerBlockEntityRenderer(Mistech.STALL_BE.get(), StallRenderer::new);
         event.registerBlockEntityRenderer(Mistech.GLASS_JAR_BE.get(), GlassJarRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.WIND_CHIMES_BE.get(), WindChimesRenderer::new);
     }
 
     @SubscribeEvent
     static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GnomeModel.LAYER, GnomeModel::createBodyLayer);
+        event.registerLayerDefinition(GnomeClothesModel.HAT, GnomeClothesModel::hat);
+        event.registerLayerDefinition(GnomeClothesModel.TUNIC, GnomeClothesModel::tunic);
+        event.registerLayerDefinition(GnomeClothesModel.BOOTS, GnomeClothesModel::boots);
+    }
+
+    /** Roupas de gnomo desenhadas por cima do jogador (skin larga e fina). */
+    @SubscribeEvent
+    static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        for (var skin : event.getSkins()) {
+            var renderer = event.getPlayerRenderer(skin);
+            if (renderer != null) {
+                renderer.addLayer(new GnomeClothesLayer(renderer, event.getEntityModels()));
+            }
+        }
     }
 
     /** Baseado e charuto: inclinados na mão e levados até a boca ao tragar. */

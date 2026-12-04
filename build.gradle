@@ -27,6 +27,8 @@ sourceSets.main.resources {
 }
 
 repositories {
+    // Curios: compat opcional (o mod funciona sem ele)
+    maven { url = "https://maven.theillusivec4.top/" }
 }
 
 base {
@@ -110,6 +112,10 @@ configurations {
 }
 
 dependencies {
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    if (project.findProperty("with_curios") == "true") {
+        localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

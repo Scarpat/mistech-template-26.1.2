@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "C C"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "C": "mistech:dried_cannabis_leaf"
+  },
+  "result": {
+    "id": "mistech:gnome_boots",
+    "count": 1
+  }
+}

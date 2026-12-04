@@ -30,7 +30,7 @@ public final class Vibe {
     private Vibe() {}
 
     public static int at(Level level, BlockPos pos) {
-        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos) + incense(level, pos);
+        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos) + decor(level, pos);
         return Mth.clamp(vibe, 0, 100);
     }
 
@@ -71,16 +71,19 @@ public final class Vibe {
         return score;
     }
 
-    /** Incenso aceso a até 8 blocos: +15. */
-    static int incense(Level level, BlockPos pos) {
+    /** A até 8 blocos, cada tipo conta uma vez: incenso aceso +15, Pote de Vagalumes +8, Sinos de Vento +8, Apanhador de Sonhos +5. */
+    static int decor(Level level, BlockPos pos) {
         int r = IncenseHolderBlockEntity.RADIUS;
+        boolean incense = false, fireflies = false, chimes = false, dream = false;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -3, -r), pos.offset(r, 3, r))) {
             BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof IncenseHolderBlock && s.getValue(IncenseHolderBlock.LIT)) {
-                return 15;
-            }
+            Block b = s.getBlock();
+            incense |= b instanceof IncenseHolderBlock && s.getValue(IncenseHolderBlock.LIT);
+            fireflies |= b instanceof com.mistech.mistechmod.jar.FireflyJarBlock;
+            chimes |= b instanceof WindChimesBlock;
+            dream |= b instanceof DreamcatcherBlock;
         }
-        return 0;
+        return (incense ? 15 : 0) + (fireflies ? 8 : 0) + (chimes ? 8 : 0) + (dream ? 5 : 0);
     }
 
     /** Flores, mudas e plantações por perto: +2 cada, até +20. */

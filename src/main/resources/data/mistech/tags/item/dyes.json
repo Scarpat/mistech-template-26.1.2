@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dyes",
+    "mistech:ground_sage",
+    "mistech:ground_lavender",
+    "mistech:ground_chamomile",
+    "mistech:ground_rosemary",
+    "mistech:ground_cannabis",
+    "mistech:ground_tobacco",
+    "mistech:ground_belladonna"
+  ]
+}

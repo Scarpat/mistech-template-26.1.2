@@ -32,6 +32,10 @@ public class GlassJarBlockEntity extends BlockEntity implements Container {
 
     /** Tabaco seco no pote e um gnomo de verdade por perto: ele entra, e o pote vira Gnomo Engarrafado (gasta 1; o resto cai). */
     public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, GlassJarBlockEntity jar) {
+        if (jar.isEmpty() && level.getGameTime() % 100 == 0) {
+            catchFireflies(level, pos);
+            return;
+        }
         if (!(level instanceof net.minecraft.server.level.ServerLevel server) || !jar.stored.is(Mistech.TOBACCO.dried())) {
             jar.baitTicks = 0;
             return;
@@ -200,5 +204,19 @@ public class GlassJarBlockEntity extends BlockEntity implements Container {
     public void clearContent() {
         this.stored = ItemStack.EMPTY;
         this.setChanged();
+    }
+
+    /** Pote vazio a até 3 blocos de um Arbusto de Vagalumes, no escuro: de vez em quando vira Pote de Vagalumes. */
+    private static void catchFireflies(net.minecraft.world.level.Level level, BlockPos pos) {
+        if (level.getMaxLocalRawBrightness(pos) > 10 || level.getRandom().nextInt(4) != 0) {
+            return;
+        }
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, -2, -3), pos.offset(3, 2, 3))) {
+            if (level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.FIREFLY_BUSH)) {
+                level.setBlock(pos, Mistech.FIREFLY_JAR.get().defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_ALL);
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIREFLY_BUSH_IDLE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
+                return;
+            }
+        }
     }
 }
