@@ -1,0 +1,32 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "mistech:item/gnome_mill",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 11582102
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 14483400
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 16769450
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 15452415
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 16777150
+   },
+   {
+    "type": "minecraft:constant",
+    "value": 16774360
+   }
+  ]
+ }
+}

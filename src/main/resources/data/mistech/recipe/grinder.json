@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "LMR",
+    "SSS"
+  ],
+  "key": {
+    "C": "mistech:tuned_crystal",
+    "L": "mistech:bottled_lightning",
+    "M": "mistech:mortar",
+    "R": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "mistech:rune_paper",
+      "components": {
+        "mistech:rune": "air"
+      }
+    },
+    "S": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "mistech:grinder",
+    "count": 1
+  }
+}

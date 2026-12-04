@@ -56,6 +56,9 @@ public class GnomeEntity extends PathfinderMob {
             net.minecraft.network.syncher.SynchedEntityData.defineId(GnomeEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private static final int DANCE_TICKS = 100, HEAR_RANGE = 12;
     private int danceTicks;
+    /** Pote com tabaco que esta chamando este gnomo (GlassJarBlockEntity renova enquanto o cheiro dura). */
+    private @Nullable BlockPos jar;
+    private int lureTicks;
     private @Nullable BlockPos musician;
 
     public GnomeEntity(EntityType<? extends GnomeEntity> type, Level level) {
@@ -91,6 +94,7 @@ public class GnomeEntity extends PathfinderMob {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.6));
+        goalSelector.addGoal(2, new JarGoal(this));
         goalSelector.addGoal(2, new DanceGoal(this));
         goalSelector.addGoal(2, new TakeItemGoal(this, true));   // oferenda de tabaco
         goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Player.class, 7F, 1.1, 1.5) {
@@ -128,6 +132,9 @@ public class GnomeEntity extends PathfinderMob {
         if (danceTicks > 0) {
             danceTicks--;
         }
+        if (lureTicks > 0) {
+            lureTicks--;
+        }
         boolean dancing = danceTicks > 0 && musician != null && distanceToSqr(Vec3.atCenterOf(musician)) < 4.5 * 4.5;
         if (dancing != isDancing()) {
             entityData.set(DANCING, dancing);
@@ -144,6 +151,11 @@ public class GnomeEntity extends PathfinderMob {
         }
     }
 
+    public void lure(BlockPos pos) {
+        jar = pos.immutable();
+        lureTicks = 30;
+    }
+
     public void poof(ServerLevel server) {
         server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.4, getZ(), 12, 0.25, 0.3, 0.25, 0.02);
         server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 0.4, getZ(), 6, 0.3, 0.3, 0.3, 0);
@@ -153,7 +165,7 @@ public class GnomeEntity extends PathfinderMob {
         playSound(SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, 0.6F, 1.6F + random.nextFloat() * 0.3F);
     }
 
-    private void dropCarried() {
+    public void dropCarried() {
         if (isCarrying()) {
             spawnAtLocation((ServerLevel) level(), getMainHandItem());
             setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
@@ -334,6 +346,33 @@ public class GnomeEntity extends PathfinderMob {
     }
 
     /** Vai até quem está tocando; perto, para, olha para a música e dança: pulinhos e notinhas no ar. */
+    /** Cheiro de tabaco no pote: vai ate ele, mesmo com gente por perto. */
+    static class JarGoal extends Goal {
+        private final GnomeEntity gnome;
+
+        JarGoal(GnomeEntity gnome) {
+            this.gnome = gnome;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return gnome.lureTicks > 0 && gnome.jar != null;
+        }
+
+        @Override
+        public void tick() {
+            Vec3 t = Vec3.atBottomCenterOf(gnome.jar);
+            gnome.getLookControl().setLookAt(t.x, t.y + 0.4, t.z);
+            gnome.getNavigation().moveTo(t.x, t.y, t.z, 1.0);
+        }
+
+        @Override
+        public void stop() {
+            gnome.getNavigation().stop();
+        }
+    }
+
     static class DanceGoal extends Goal {
         private final GnomeEntity gnome;
 

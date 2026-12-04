@@ -702,6 +702,83 @@
           ]
         }
       ]
+    },
+    {
+      "id": "machines",
+      "icon": "mistech:rune_kettle",
+      "name": "guide.mistech.runes.cat.machines",
+      "description": "guide.mistech.runes.cat.machines.desc",
+      "links": [
+        {
+          "id": "rune_paper",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "rune_machines",
+          "icon": "mistech:tuned_crystal",
+          "name": "guide.mistech.runes.entry.rune_machines",
+          "deps": [
+            "rune_paper"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "size": "big",
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_machines.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_machines.2"
+            }
+          ]
+        },
+        {
+          "id": "rune_kettle",
+          "icon": "mistech:rune_kettle",
+          "name": "guide.mistech.runes.entry.rune_kettle",
+          "deps": [
+            "rune_machines"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rune_kettle"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "minecraft:brick",
+                "mistech:kettle",
+                "minecraft:brick",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:rune_kettle",
+              "text": "guide.mistech.runes.rune_kettle.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.rune_kettle.1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "BKB"
+  ],
+  "key": {
+    "T": "mistech:tuned_crystal",
+    "K": "mistech:kettle",
+    "B": "minecraft:brick"
+  },
+  "result": {
+    "id": "mistech:rune_kettle",
+    "count": 1
+  }
+}

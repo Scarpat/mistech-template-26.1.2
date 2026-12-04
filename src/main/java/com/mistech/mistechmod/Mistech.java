@@ -237,6 +237,29 @@ public class Mistech {
             com.mistech.mistechmod.rune.RunePaperItem::new);
     public static final DeferredItem<com.mistech.mistechmod.rune.RunePaperItem> RUNE_HEMP_PAPER = ITEMS.registerItem("rune_hemp_paper",
             com.mistech.mistechmod.rune.RunePaperItem::new);
+    // ----- Jarros: raio perto de um pote vazio vira Raio Engarrafado; tabaco seco no pote atrai um gnomo
+    public static final DeferredBlock<com.mistech.mistechmod.jar.GlassJarBlock> GLASS_JAR = BLOCKS.registerBlock("glass_jar",
+            com.mistech.mistechmod.jar.GlassJarBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+    public static final DeferredItem<BlockItem> GLASS_JAR_ITEM = ITEMS.registerSimpleBlockItem(GLASS_JAR);
+    public static final DeferredBlock<com.mistech.mistechmod.jar.BottledLightningBlock> BOTTLED_LIGHTNING = BLOCKS.registerBlock("bottled_lightning",
+            com.mistech.mistechmod.jar.BottledLightningBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 14));
+    public static final DeferredItem<BlockItem> BOTTLED_LIGHTNING_ITEM = ITEMS.registerSimpleBlockItem(BOTTLED_LIGHTNING);
+    public static final DeferredBlock<com.mistech.mistechmod.jar.BottledGnomeBlock> BOTTLED_GNOME = BLOCKS.registerBlock("bottled_gnome",
+            com.mistech.mistechmod.jar.BottledGnomeBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+    public static final DeferredItem<BlockItem> BOTTLED_GNOME_ITEM = ITEMS.registerSimpleBlockItem(BOTTLED_GNOME);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.jar.GlassJarBlockEntity>> GLASS_JAR_BE = BLOCK_ENTITIES.register("glass_jar",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.jar.GlassJarBlockEntity::new, GLASS_JAR.get()));
+
+    // ----- Moenda do Gnomo (multibloco): bau, bancada, bau, moedor atras e o Gnomo Engarrafado
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> GRINDER = BLOCKS.registerSimpleBlock("grinder",
+            p -> p.mapColor(MapColor.STONE).strength(2.0F).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> GRINDER_ITEM = ITEMS.registerSimpleBlockItem(GRINDER);
+    public static final DeferredBlock<com.mistech.mistechmod.stall.StallBlock> STALL = BLOCKS.registerBlock("gnome_stall",
+            com.mistech.mistechmod.stall.StallBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion().noLootTable()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.stall.StallBlock.PART) == com.mistech.mistechmod.stall.StallBlock.CONTROLLER ? 12 : 0));
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.stall.StallBlockEntity>> STALL_BE = BLOCK_ENTITIES.register("gnome_stall",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.stall.StallBlockEntity::new, STALL.get()));
+
     // ----- Cajado de Foco: carrega Papeis Runicos e solta a runa mais forte; Terra levanta uma parede que some
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> STAFF_RUNES = COMPONENTS.registerComponentType("staff_runes",
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
@@ -246,6 +269,13 @@ public class Mistech {
             p -> new com.mistech.mistechmod.guide.GuideBookItem("runes", 13, p), p -> p.stacksTo(1));
     public static final DeferredItem<com.mistech.mistechmod.rune.FocusStaffItem> FOCUS_STAFF = ITEMS.registerItem("focus_staff",
             com.mistech.mistechmod.rune.FocusStaffItem::new, p -> p.durability(128));
+    // ----- Máquinas rúnicas: trabalham sozinhas com carga de runa (Chaleira = Água)
+    public static final DeferredBlock<com.mistech.mistechmod.machine.RuneMachineBlock> RUNE_KETTLE = BLOCKS.registerBlock("rune_kettle",
+            p -> new com.mistech.mistechmod.machine.RuneMachineBlock(com.mistech.mistechmod.machine.RuneMachineBlock.Kind.KETTLE, p),
+            p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredItem<BlockItem> RUNE_KETTLE_ITEM = ITEMS.registerSimpleBlockItem(RUNE_KETTLE);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.machine.RuneMachineBlockEntity>> RUNE_MACHINE_BE = BLOCK_ENTITIES.register("rune_machine",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.machine.RuneMachineBlockEntity::new, RUNE_KETTLE.get()));
     public static final DeferredBlock<com.mistech.mistechmod.rune.ResonanceAltarBlock> RESONANCE_ALTAR = BLOCKS.registerBlock("resonance_altar",
             com.mistech.mistechmod.rune.ResonanceAltarBlock::new, p -> p.mapColor(MapColor.DEEPSLATE).strength(2.5F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion().lightLevel(s -> 5));
     public static final DeferredItem<BlockItem> RESONANCE_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(RESONANCE_ALTAR);
@@ -314,6 +344,11 @@ public class Mistech {
                 output.accept(RUNE_GRIMOIRE);
                 output.accept(FOCUS_STAFF);
                 output.accept(RESONANCE_ALTAR_ITEM);
+                output.accept(RUNE_KETTLE_ITEM);
+                output.accept(GLASS_JAR_ITEM);
+                output.accept(BOTTLED_LIGHTNING_ITEM);
+                output.accept(BOTTLED_GNOME_ITEM);
+                output.accept(GRINDER_ITEM);
                 output.accept(QUILL);
                 output.accept(withBlend(RUNE_INK, List.of(1, TeaIngredients.AMETHYST)));
                 output.accept(RUNE_DESK_ITEM);

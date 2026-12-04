@@ -85,6 +85,8 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
     @Override
     public void setupAnim(GnomeRenderState state) {
         super.setupAnim(state);
+        this.staffHand.getChild("cube_r8").visible = !state.worker;
+        this.staffHand.getChild("cube_r9").visible = !state.worker;
         float walk = state.walkAnimationPos * 0.9F;
         float speed = Math.min(1.0F, state.walkAnimationSpeed);
 
@@ -105,6 +107,19 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
 
         // ponta do chapéu balança
         this.hat.zRot = Mth.sin(state.ageInTicks * 0.1F) * 0.04F + Mth.sin(walk) * 0.05F * speed;
+
+        if (!Float.isNaN(state.crank)) {
+            // maos para o alto acompanhando a manivela, e o corpo indo junto
+            float a = Mth.cos(state.crank), b = Mth.sin(state.crank);
+            this.staffHand.y -= 5F;
+            this.otherHand.y -= 5F;
+            this.staffHand.z += -2.5F + b * 1.2F;
+            this.otherHand.z += -2.5F + b * 1.2F;
+            this.staffHand.x += 1F + a * 1.2F;
+            this.otherHand.x += -1F + a * 1.2F;
+            this.face.x += a * 0.5F;
+            this.hat.x += a * 0.5F;
+        }
 
         if (state.dancing) {
             // dança: sobe e desce no ritmo, gira devagar, braços para o alto balançando e pezinhos batendo

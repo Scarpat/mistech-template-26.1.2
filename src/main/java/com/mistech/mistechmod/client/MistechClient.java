@@ -26,6 +26,9 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_STONE_BE.get(), RuneStoneRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_DESK_BE.get(), RuneDeskRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.STALL_BE.get(), StallRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.GLASS_JAR_BE.get(), GlassJarRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.RUNE_MACHINE_BE.get(), RuneMachineRenderer::new);
     }
 
     @SubscribeEvent
