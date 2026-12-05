@@ -510,5 +510,13 @@
   "mistech.moon.first_quarter": "Quarto crescente",
   "mistech.moon.waxing_gibbous": "Crescente gibosa",
   "mistech.astrolabe.reading": "§6☾ %s§r. Esta noite: %s. Amanhã: %s.",
-  "mistech.astrolabe.lost": "As estrelas daqui não fazem sentido."
+  "mistech.astrolabe.lost": "As estrelas daqui não fazem sentido.",
+  "mistech.ritual.great.notes": "§5O Grande Círculo desperta.§r Toque %s notas.",
+  "mistech.ritual.great.both": "O céu quer os dois: pelo menos %s de tambor e %s de flauta.",
+  "mistech.ritual.great.blood_moon.done": "§4O céu ouviu. Esta noite a lua nasce vermelha.",
+  "mistech.ritual.great.blue_moon.done": "§9O céu ouviu. Esta noite a lua nasce azul.",
+  "mistech.ritual.great.meteor_shower.done": "§bO céu ouviu. Esta noite chovem estrelas.",
+  "mistech.ritual.great.aurora.done": "§aO céu ouviu. Esta noite as luzes dançam no norte.",
+  "mistech.ritual.great.circle": "Grande Círculo: %s/%s totens, %s/%s incensos acesos.",
+  "mistech.ritual.great.offer": "Oferendas: §cfalta§r %s · §6sobra§r %s"
 }

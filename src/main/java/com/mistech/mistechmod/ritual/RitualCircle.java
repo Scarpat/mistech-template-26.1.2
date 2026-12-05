@@ -259,16 +259,38 @@ public final class RitualCircle {
         }
         int total = pr.drum + pr.flute;
         Spirits sp = spirits(level, fire);
+        List<ItemEntity> staff = altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList();
+        List<ItemEntity> offering = new ArrayList<>();
+        com.mistech.mistechmod.sky.SkyEvent summon = staff.isEmpty() ? GreatCircle.offered(level, fire, offering) : null;
+        int need = summon != null ? GreatCircle.notes(sp.owl()) : sp.notes();
+        // tem oferenda nos totens mas o Grande Círculo não fecha: diz o que falta e não deixa virar um ritual comum
+        Component problem = summon == null && staff.isEmpty() ? GreatCircle.problem(level, fire) : null;
+        if (problem != null) {
+            player.sendOverlayMessage(problem);
+            if (total >= need) {
+                PROGRESS.remove(key);
+            }
+            return;
+        }
         if (total == 1) { // primeira nota: diz quantas a roda pede, com a ajuda dos totens
-            player.sendOverlayMessage(Component.translatable("mistech.ritual.notes", sp.notes()));
+            player.sendOverlayMessage(Component.translatable(summon != null ? "mistech.ritual.great.notes" : "mistech.ritual.notes", need));
         }
         level.sendParticles(ParticleTypes.NOTE, fire.getX() + 0.5, fire.getY() + 1.2 + total * 0.05, fire.getZ() + 0.5,
                 0, total / 24.0, 0, 0, 1);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, fire.getX() + 0.5, fire.getY() + 0.6, fire.getZ() + 0.5, 4 + total, 0.3, 0.4, 0.3, 0.05);
-        if (total < sp.notes()) {
+        if (total < need) {
             return;
         }
-        List<ItemEntity> staff = altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList();
+        if (summon != null) { // Grande Círculo: convoca o evento do céu
+            if (pr.drum < GreatCircle.BOTH || pr.flute < GreatCircle.BOTH) {
+                player.sendOverlayMessage(Component.translatable("mistech.ritual.great.both", GreatCircle.BOTH, GreatCircle.BOTH));
+                return; // continua tocando até os dois instrumentos chegarem lá
+            }
+            PROGRESS.remove(key);
+            GreatCircle.perform(level, fire, summon, offering);
+            finish(level, fire, "great." + summon.getSerializedName(), sp.bear());
+            return;
+        }
         if (!staff.isEmpty()) { // ritual do cajado: os itens dos altares voam para ele
             PROGRESS.remove(key);
             List<ItemEntity> used = new ArrayList<>();
