@@ -24,6 +24,7 @@ public final class MistechClient {
         event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
         event.registerEntityRenderer(Mistech.METEOR.get(), c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 3.0F, true));
         event.registerBlockEntityRenderer(Mistech.DRUM_BE.get(), DrumRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.SINGING_BOWL_BE.get(), SingingBowlRenderer::new);
         event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_STONE_BE.get(), RuneStoneRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_DESK_BE.get(), RuneDeskRenderer::new);

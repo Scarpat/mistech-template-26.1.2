@@ -518,5 +518,14 @@
   "mistech.ritual.great.meteor_shower.done": "§bThe sky heard. Tonight it rains stars.",
   "mistech.ritual.great.aurora.done": "§aThe sky heard. Tonight the lights dance in the north.",
   "mistech.ritual.great.circle": "Great Circle: %s/%s totems, %s/%s lit incense.",
-  "mistech.ritual.great.offer": "Offerings: §cmissing§r %s · §6extra§r %s"
+  "mistech.ritual.great.offer": "Offerings: §cmissing§r %s · §6extra§r %s",
+  "item.mistech.rain_stick": "Rain Stick",
+  "item.mistech.rattle": "Rattle",
+  "item.mistech.didgeridoo": "Didgeridoo",
+  "block.mistech.singing_bowl": "Singing Bowl",
+  "mistech.bowl.hint": "Circle the mouse around the rim to make it sing  •  Shift to leave",
+  "mistech.ritual.thunder.done": "Thunder Ritual: rain stick and drum call the storm.",
+  "mistech.ritual.calm.done": "Calm Ritual: the bowl's hum settles the land for a day.",
+  "mistech.ritual.ward.done": "Ward Ritual: no monster crosses the circle until dawn.",
+  "mistech.ritual.earth.done": "Call of the Earth: the ground answers, and a fairy ring rises."
 }

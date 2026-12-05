@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "B",
+    "B"
+  ],
+  "key": {
+    "H": "minecraft:honeycomb",
+    "B": "minecraft:bamboo"
+  },
+  "result": {
+    "id": "mistech:didgeridoo",
+    "count": 1
+  }
+}

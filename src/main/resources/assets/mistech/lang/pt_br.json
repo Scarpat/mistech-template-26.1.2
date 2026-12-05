@@ -518,5 +518,14 @@
   "mistech.ritual.great.meteor_shower.done": "§bO céu ouviu. Esta noite chovem estrelas.",
   "mistech.ritual.great.aurora.done": "§aO céu ouviu. Esta noite as luzes dançam no norte.",
   "mistech.ritual.great.circle": "Grande Círculo: %s/%s totens, %s/%s incensos acesos.",
-  "mistech.ritual.great.offer": "Oferendas: §cfalta§r %s · §6sobra§r %s"
+  "mistech.ritual.great.offer": "Oferendas: §cfalta§r %s · §6sobra§r %s",
+  "item.mistech.rain_stick": "Pau de Chuva",
+  "item.mistech.rattle": "Chocalho",
+  "item.mistech.didgeridoo": "Didgeridoo",
+  "block.mistech.singing_bowl": "Tigela Tibetana",
+  "mistech.bowl.hint": "Gire o mouse pela borda para a tigela cantar  •  Shift para sair",
+  "mistech.ritual.thunder.done": "Ritual do Trovão: pau de chuva e tambor chamam a tempestade.",
+  "mistech.ritual.calm.done": "Ritual da Calma: o canto da tigela acalma a terra por um dia.",
+  "mistech.ritual.ward.done": "Ritual de Proteção: nenhum monstro cruza a roda até o amanhecer.",
+  "mistech.ritual.earth.done": "Chamado da Terra: o chão responde e nasce um círculo de fadas."
 }

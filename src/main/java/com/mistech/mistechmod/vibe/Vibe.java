@@ -30,7 +30,9 @@ public final class Vibe {
     private Vibe() {}
 
     public static int at(Level level, BlockPos pos) {
-        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos) + decor(level, pos);
+        int vibe = 40 + biome(level.getBiome(pos)) + sky(level, pos) + plants(level, pos) + decor(level, pos)
+                + (com.mistech.mistechmod.ritual.Wards.active(level, pos, com.mistech.mistechmod.ritual.Wards.Kind.CALM)
+                        ? com.mistech.mistechmod.ritual.Wards.CALM_VIBE : 0); // Ritual da Calma
         return Mth.clamp(vibe, 0, 100);
     }
 

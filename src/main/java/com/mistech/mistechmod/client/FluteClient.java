@@ -23,7 +23,8 @@ public final class FluteClient {
     static void onTick(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
-        if (p == null || mc.screen != null || !p.isUsingItem() || !p.getUseItem().is(Mistech.FLUTE)) {
+        if (p == null || mc.screen != null || !p.isUsingItem()
+                || !(p.getUseItem().is(Mistech.FLUTE) || p.getUseItem().getItem() instanceof com.mistech.mistechmod.ritual.InstrumentItem)) {
             return;
         }
         while (mc.options.keyAttack.consumeClick()) {

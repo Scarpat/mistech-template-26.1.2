@@ -46,7 +46,11 @@ public final class FairyRing {
         }
         float angle = random.nextFloat() * Mth.TWO_PI;
         int dist = 6 + random.nextInt(7);
-        int cx = player.getBlockX() + Mth.floor(Mth.cos(angle) * dist), cz = player.getBlockZ() + Mth.floor(Mth.sin(angle) * dist);
+        ring(level, player.getBlockX() + Mth.floor(Mth.cos(angle) * dist), player.getBlockZ() + Mth.floor(Mth.sin(angle) * dist));
+    }
+
+    /** Faz nascer um anel de cogumelos em volta de (cx, cz), onde o chão é terra e está livre (Chamado da Terra também usa). */
+    public static void ring(ServerLevel level, int cx, int cz) {
         for (int i = 0; i < RING; i++) {
             double a = i * Mth.TWO_PI / RING;
             int x = cx + (int) Math.round(Math.cos(a) * RADIUS), z = cz + (int) Math.round(Math.sin(a) * RADIUS);

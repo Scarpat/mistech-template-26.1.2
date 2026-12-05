@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    " S ",
+    " K "
+  ],
+  "key": {
+    "P": "minecraft:pumpkin",
+    "S": "minecraft:wheat_seeds",
+    "K": "minecraft:stick"
+  },
+  "result": {
+    "id": "mistech:rattle",
+    "count": 1
+  }
+}

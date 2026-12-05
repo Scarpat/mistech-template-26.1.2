@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SB",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "S": "minecraft:wheat_seeds",
+    "B": "minecraft:bamboo"
+  },
+  "result": {
+    "id": "mistech:rain_stick",
+    "count": 1
+  }
+}

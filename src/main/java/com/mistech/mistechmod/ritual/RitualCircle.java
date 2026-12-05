@@ -43,13 +43,18 @@ public final class RitualCircle {
     public static final int TOTEMS = 4, INCENSES = 2;
     private static final int NOTES = 16, BOTH = 4, TIMEOUT = 200;
 
-    public enum Instrument { DRUM, FLUTE }
+    /** Tambor e flauta; Pau de Chuva, Tigela Tibetana, Chocalho e Didgeridoo (InstrumentItem / SingingBowlBlock). */
+    public enum Instrument { DRUM, FLUTE, RAIN_STICK, BOWL, RATTLE, DIDGERIDOO }
 
     /** Quanto já foi tocado em cada roda (só na memória: se o servidor reinicia, o ritual recomeça). */
     private record Key(ServerLevel level, BlockPos pos) {}
 
     private static final class Progress {
-        int drum, flute;
+        final int[] n = new int[Instrument.values().length];
+
+        int get(Instrument i) {
+            return n[i.ordinal()];
+        }
         long last;
     }
 
@@ -248,16 +253,11 @@ public final class RitualCircle {
         Progress pr = PROGRESS.computeIfAbsent(key, k -> new Progress());
         long now = level.getGameTime();
         if (now - pr.last > TIMEOUT) {
-            pr.drum = 0;
-            pr.flute = 0;
+            java.util.Arrays.fill(pr.n, 0);
         }
         pr.last = now;
-        if (kind == Instrument.DRUM) {
-            pr.drum++;
-        } else {
-            pr.flute++;
-        }
-        int total = pr.drum + pr.flute;
+        pr.n[kind.ordinal()]++;
+        int total = java.util.Arrays.stream(pr.n).sum();
         Spirits sp = spirits(level, fire);
         List<ItemEntity> staff = altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList();
         List<ItemEntity> offering = new ArrayList<>();
@@ -282,7 +282,7 @@ public final class RitualCircle {
             return;
         }
         if (summon != null) { // Grande Círculo: convoca o evento do céu
-            if (pr.drum < GreatCircle.BOTH || pr.flute < GreatCircle.BOTH) {
+            if (pr.get(Instrument.DRUM) < GreatCircle.BOTH || pr.get(Instrument.FLUTE) < GreatCircle.BOTH) {
                 player.sendOverlayMessage(Component.translatable("mistech.ritual.great.both", GreatCircle.BOTH, GreatCircle.BOTH));
                 return; // continua tocando até os dois instrumentos chegarem lá
             }
@@ -310,9 +310,21 @@ public final class RitualCircle {
             level.playSound(null, fire, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1F, 1.4F);
             return;
         }
-        boolean both = pr.drum >= sp.both() && pr.flute >= sp.both();
-        String ritual = both ? "attune" : pr.drum >= pr.flute ? "rain" : "growth";
-        if (both && !attune(level, fire)) {
+        int drum = pr.get(Instrument.DRUM), flute = pr.get(Instrument.FLUTE);
+        boolean both = drum >= sp.both() && flute >= sp.both();
+        String ritual;
+        if (pr.get(Instrument.RAIN_STICK) >= 4 && drum >= 4) {
+            ritual = "thunder"; // pau de chuva + tambor
+        } else if (pr.get(Instrument.BOWL) * 2 >= total) {
+            ritual = "calm";
+        } else if (pr.get(Instrument.RATTLE) * 2 >= total) {
+            ritual = "ward";
+        } else if (pr.get(Instrument.DIDGERIDOO) * 2 >= total) {
+            ritual = "earth";
+        } else {
+            ritual = both ? "attune" : drum >= flute ? "rain" : "growth";
+        }
+        if (ritual.equals("attune") && !attune(level, fire)) {
             player.sendOverlayMessage(Component.translatable("mistech.ritual.attune.no_crystal"));
             return; // a roda continua tocando; jogue a ametista e toque de novo
         }
@@ -322,6 +334,28 @@ public final class RitualCircle {
             level.playSound(null, fire, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 0.6F, 1.2F);
         } else if (ritual.equals("growth")) {
             grow(level, fire, RADIUS + 2 * sp.serpent());
+        } else if (ritual.equals("thunder")) {
+            level.getServer().setWeatherParameters(0, 6000, true, true);
+            level.playSound(null, fire, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 1.2F, 0.8F);
+            // um raio de verdade cai no Pote de Vidro mais perto, se houver: vira Raio Engarrafado
+            BlockPos.findClosestMatch(fire, RADIUS + 2, 3, p -> level.getBlockState(p).is(Mistech.GLASS_JAR)).ifPresent(jar -> {
+                net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level,
+                        net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                if (bolt != null) {
+                    bolt.snapTo(jar.getX() + 0.5, jar.getY() + 1, jar.getZ() + 0.5);
+                    level.addFreshEntity(bolt);
+                }
+            });
+        } else if (ritual.equals("calm")) {
+            level.getServer().setWeatherParameters(24000, 0, false, false);
+            Wards.add(level, fire, Wards.Kind.CALM, 24000);
+        } else if (ritual.equals("ward")) {
+            long t = level.getOverworldClockTime() % 24000L;
+            Wards.add(level, fire, Wards.Kind.WARD, 24000 - t); // até o próximo amanhecer
+        } else if (ritual.equals("earth")) {
+            float a = level.getRandom().nextFloat() * net.minecraft.util.Mth.TWO_PI;
+            com.mistech.mistechmod.vibe.FairyRing.ring(level, fire.getX() + Math.round(net.minecraft.util.Mth.cos(a) * 5),
+                    fire.getZ() + Math.round(net.minecraft.util.Mth.sin(a) * 5));
         }
         finish(level, fire, ritual, sp.bear());
         PROGRESS.remove(key);

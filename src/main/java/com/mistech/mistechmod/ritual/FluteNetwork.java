@@ -33,6 +33,8 @@ public final class FluteNetwork {
                 context.enqueueWork(() -> {
                     if (player.isUsingItem() && player.getUseItem().is(Mistech.FLUTE)) {
                         FluteItem.play(player.level(), player);
+                    } else if (player.isUsingItem() && player.getUseItem().getItem() instanceof InstrumentItem instrument) {
+                        instrument.play(player.level(), player); // pau de chuva, chocalho, didgeridoo
                     }
                 });
             }

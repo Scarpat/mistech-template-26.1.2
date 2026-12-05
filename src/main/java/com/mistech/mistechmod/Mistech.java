@@ -197,6 +197,21 @@ public class Mistech {
 
     public static final DeferredItem<KnifeItem> KNIFE = ITEMS.registerItem("knife", KnifeItem::new, p -> p.durability(64));
     public static final DeferredItem<FluteItem> FLUTE = ITEMS.registerItem("flute", FluteItem::new, p -> p.stacksTo(1));
+    // Instrumentos de mão: tocam como a flauta, cada um puxa um ritual (RitualCircle.decide)
+    public static final DeferredItem<com.mistech.mistechmod.ritual.InstrumentItem> RAIN_STICK = ITEMS.registerItem("rain_stick",
+            p -> new com.mistech.mistechmod.ritual.InstrumentItem(p, com.mistech.mistechmod.ritual.RitualCircle.Instrument.RAIN_STICK,
+                    net.minecraft.world.item.ItemUseAnimation.BOW, net.minecraft.sounds.SoundEvents.BRUSH_GRAVEL, 0.6F, 1.2F), p -> p.stacksTo(1));
+    public static final DeferredItem<com.mistech.mistechmod.ritual.InstrumentItem> RATTLE = ITEMS.registerItem("rattle",
+            p -> new com.mistech.mistechmod.ritual.InstrumentItem(p, com.mistech.mistechmod.ritual.RitualCircle.Instrument.RATTLE,
+                    net.minecraft.world.item.ItemUseAnimation.BRUSH, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.value(), 0.8F, 1.6F), p -> p.stacksTo(1));
+    public static final DeferredItem<com.mistech.mistechmod.ritual.InstrumentItem> DIDGERIDOO = ITEMS.registerItem("didgeridoo",
+            p -> new com.mistech.mistechmod.ritual.InstrumentItem(p, com.mistech.mistechmod.ritual.RitualCircle.Instrument.DIDGERIDOO,
+                    net.minecraft.world.item.ItemUseAnimation.TOOT_HORN, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.5F, 1.0F), p -> p.stacksTo(1));
+    public static final DeferredBlock<com.mistech.mistechmod.tuning.SingingBowlBlock> SINGING_BOWL = BLOCKS.registerBlock("singing_bowl",
+            com.mistech.mistechmod.tuning.SingingBowlBlock::new, p -> p.mapColor(MapColor.GOLD).strength(1.0F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredItem<BlockItem> SINGING_BOWL_ITEM = ITEMS.registerSimpleBlockItem(SINGING_BOWL);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.tuning.SingingBowlBlockEntity>> SINGING_BOWL_BE = BLOCK_ENTITIES.register("singing_bowl",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.tuning.SingingBowlBlockEntity::new, SINGING_BOWL.get()));
     public static final DeferredItem<CrushedAmethystItem> CRUSHED_AMETHYST = ITEMS.registerItem("crushed_amethyst", CrushedAmethystItem::new);
     public static final DeferredBlock<ChargedCampfireBlock> CHARGED_CAMPFIRE = BLOCKS.registerBlock("charged_campfire", ChargedCampfireBlock::new,
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()
@@ -382,6 +397,10 @@ public class Mistech {
                 output.accept(DRUM_ITEM);
                 output.accept(KNIFE);
                 output.accept(FLUTE);
+                output.accept(RAIN_STICK);
+                output.accept(RATTLE);
+                output.accept(DIDGERIDOO);
+                output.accept(SINGING_BOWL_ITEM);
                 output.accept(CRUSHED_AMETHYST);
                 output.accept(TUNED_CRYSTAL);
                 output.accept(HERBAL_GUIDE);
