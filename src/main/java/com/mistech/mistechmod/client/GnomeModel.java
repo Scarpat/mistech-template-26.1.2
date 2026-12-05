@@ -35,6 +35,32 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
         this.otherHand = root.getChild("Hand2");
     }
 
+    public static final ModelLayerLocation BAND_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Mistech.MODID, "band_gnome"), "main");
+
+    /**
+     * Banda de Um Gnomo Só: o gnomo com bumbo nas costas (prato em cima e pau de chuva cruzado atrás), didgeridoo
+     * e tigela pendurados dos lados, flauta numa mão e chocalho na outra. Textura: entity/band_gnome.png (v >= 40).
+     */
+    public static LayerDefinition createBandLayer() {
+        MeshDefinition mesh = createMesh();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition face = root.getChild("Face");
+        face.addOrReplaceChild("band_drum", CubeListBuilder.create().texOffs(0, 40).addBox(-3.0F, -6.0F, 4.0F, 6.0F, 6.0F, 3.0F)
+                .texOffs(20, 40).addBox(-2.0F, -8.0F, 3.5F, 4.0F, 1.0F, 4.0F)
+                .texOffs(40, 40).addBox(-0.5F, -7.0F, 5.0F, 1.0F, 1.0F, 1.0F), PartPose.ZERO);
+        face.addOrReplaceChild("band_rain_stick", CubeListBuilder.create().texOffs(0, 50).addBox(-0.5F, -6.0F, 0.0F, 1.0F, 12.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, -3.0F, 7.0F, 0.0F, 0.0F, 0.785F));
+        face.addOrReplaceChild("band_didgeridoo", CubeListBuilder.create().texOffs(6, 50).addBox(-0.5F, -7.0F, -0.5F, 1.0F, 10.0F, 1.0F),
+                PartPose.offsetAndRotation(-2.5F, -1.0F, 3.0F, 0.25F, 0.0F, 0.0F));
+        face.addOrReplaceChild("band_bowl", CubeListBuilder.create().texOffs(12, 50).addBox(0.0F, -1.0F, -1.5F, 2.0F, 2.0F, 3.0F),
+                PartPose.offset(2.0F, -0.5F, 2.0F));
+        root.getChild("Hand").addOrReplaceChild("band_flute", CubeListBuilder.create().texOffs(24, 50).addBox(-0.5F, -7.0F, -0.5F, 1.0F, 7.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, -1.0F, -0.5F, -0.5F, 0.0F, 0.35F));
+        root.getChild("Hand2").addOrReplaceChild("band_rattle", CubeListBuilder.create().texOffs(30, 50).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+                .texOffs(36, 50).addBox(-1.5F, -6.0F, -1.5F, 3.0F, 3.0F, 3.0F), PartPose.offset(0.0F, -1.0F, -0.5F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
     public static LayerDefinition createBodyLayer() {
         return LayerDefinition.create(createMesh(), 64, 64);
     }

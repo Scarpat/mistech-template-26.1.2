@@ -310,20 +310,7 @@ public final class RitualCircle {
             level.playSound(null, fire, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1F, 1.4F);
             return;
         }
-        int drum = pr.get(Instrument.DRUM), flute = pr.get(Instrument.FLUTE);
-        boolean both = drum >= sp.both() && flute >= sp.both();
-        String ritual;
-        if (pr.get(Instrument.RAIN_STICK) >= 4 && drum >= 4) {
-            ritual = "thunder"; // pau de chuva + tambor
-        } else if (pr.get(Instrument.BOWL) * 2 >= total) {
-            ritual = "calm";
-        } else if (pr.get(Instrument.RATTLE) * 2 >= total) {
-            ritual = "ward";
-        } else if (pr.get(Instrument.DIDGERIDOO) * 2 >= total) {
-            ritual = "earth";
-        } else {
-            ritual = both ? "attune" : drum >= flute ? "rain" : "growth";
-        }
+        String ritual = ritualFor(pr.n, sp.both());
         if (ritual.equals("attune") && !attune(level, fire)) {
             player.sendOverlayMessage(Component.translatable("mistech.ritual.attune.no_crystal"));
             return; // a roda continua tocando; jogue a ametista e toque de novo
@@ -359,6 +346,32 @@ public final class RitualCircle {
         }
         finish(level, fire, ritual, sp.bear());
         PROGRESS.remove(key);
+    }
+
+    /** Qual ritual comum estas notas fazem (n por Instrument.ordinal; both = quanto a Sintonia pede de cada). */
+    public static String ritualFor(int[] n, int both) {
+        int total = java.util.Arrays.stream(n).sum();
+        int drum = n[Instrument.DRUM.ordinal()], flute = n[Instrument.FLUTE.ordinal()];
+        if (n[Instrument.RAIN_STICK.ordinal()] >= 4 && drum >= 4) {
+            return "thunder"; // pau de chuva + tambor
+        } else if (n[Instrument.BOWL.ordinal()] * 2 >= total) {
+            return "calm";
+        } else if (n[Instrument.RATTLE.ordinal()] * 2 >= total) {
+            return "ward";
+        } else if (n[Instrument.DIDGERIDOO.ordinal()] * 2 >= total) {
+            return "earth";
+        }
+        return drum >= both && flute >= both ? "attune" : drum >= flute ? "rain" : "growth";
+    }
+
+    /** O que a roda pede agora, para o menu da Banda de Um Gnomo Só: {notas, modo (0 comum, 1 Grande Círculo, 2 cajado), Sintonia}. */
+    public static int[] plan(ServerLevel level, BlockPos fire) {
+        Spirits sp = spirits(level, fire);
+        if (!altarItems(level, onFire(fire)).stream().filter(e -> e.getItem().is(Mistech.FOCUS_STAFF)).toList().isEmpty()) {
+            return new int[] {sp.notes(), 2, sp.both()};
+        }
+        boolean great = GreatCircle.offered(level, fire, new ArrayList<>()) != null;
+        return new int[] {great ? GreatCircle.notes(sp.owl()) : sp.notes(), great ? 1 : 0, sp.both()};
     }
 
     /** Sintonia: fragmentos de ametista jogados na fogueira viram Cristal Sintonizado. */

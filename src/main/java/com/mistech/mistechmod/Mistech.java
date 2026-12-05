@@ -175,6 +175,11 @@ public class Mistech {
             GnomeEntity::new, MobCategory.CREATURE, b -> b.sized(0.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8));
     public static final DeferredItem<SpawnEggItem> GNOME_SPAWN_EGG = ITEMS.registerItem("gnome_spawn_egg", SpawnEggItem::new,
             p -> p.spawnEgg(GNOME.get()));
+    /** Banda de Um Gnomo Só: gnomo familiar que toca os rituais no lugar do dono (gnome.BandGnomeEntity). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mistech.mistechmod.gnome.BandGnomeEntity>> BAND_GNOME = ENTITY_TYPES.registerEntityType("band_gnome",
+            com.mistech.mistechmod.gnome.BandGnomeEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8));
+    public static final DeferredItem<com.mistech.mistechmod.gnome.BandGnomeEntity.BandItem> ONE_GNOME_BAND = ITEMS.registerItem("one_gnome_band",
+            com.mistech.mistechmod.gnome.BandGnomeEntity.BandItem::new, p -> p.stacksTo(1));
 
     // ----- Ressonância, entrada: o Tambor (a Roda de Sintonia e o ritual vêm depois)
     public static final DeferredBlock<DrumBlock> DRUM = BLOCKS.registerBlock("drum", DrumBlock::new,
@@ -401,6 +406,7 @@ public class Mistech {
                 output.accept(RATTLE);
                 output.accept(DIDGERIDOO);
                 output.accept(SINGING_BOWL_ITEM);
+                output.accept(ONE_GNOME_BAND);
                 output.accept(CRUSHED_AMETHYST);
                 output.accept(TUNED_CRYSTAL);
                 output.accept(HERBAL_GUIDE);
@@ -465,6 +471,7 @@ public class Mistech {
         FEATURES.register(modEventBus);
         ATTACHMENT_TYPES.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
+        modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(BAND_GNOME.get(), GnomeEntity.createAttributes().build()));
         // a Fogueira Carregada usa a entidade de bloco da fogueira do vanilla (assar comida, sinal de fumaça)
         modEventBus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e) ->
                 e.modify(BlockEntityType.CAMPFIRE, CHARGED_CAMPFIRE.get()));

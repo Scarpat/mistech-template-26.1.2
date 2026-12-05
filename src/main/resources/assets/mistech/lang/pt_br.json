@@ -527,5 +527,20 @@
   "mistech.ritual.thunder.done": "Ritual do Trovão: pau de chuva e tambor chamam a tempestade.",
   "mistech.ritual.calm.done": "Ritual da Calma: o canto da tigela acalma a terra por um dia.",
   "mistech.ritual.ward.done": "Ritual de Proteção: nenhum monstro cruza a roda até o amanhecer.",
-  "mistech.ritual.earth.done": "Chamado da Terra: o chão responde e nasce um círculo de fadas."
+  "mistech.ritual.earth.done": "Chamado da Terra: o chão responde e nasce um círculo de fadas.",
+  "item.mistech.one_gnome_band": "Banda de Um Gnomo Só",
+  "entity.mistech.band_gnome": "Banda de Um Gnomo Só",
+  "mistech.band.no_ritual": "O gnomo afina os instrumentos... mas não tem roda de ritual pronta por perto.",
+  "mistech.band.notes": "Notas: %s / %s",
+  "mistech.band.play": "Tocar!",
+  "mistech.band.r.none": "O instrumento que mais toca decide o ritual.",
+  "mistech.band.r.great": "Grande Círculo: pelo menos %s notas de tambor e de flauta.",
+  "mistech.band.r.staff": "Ritual do Cajado: a runa entra no cajado.",
+  "mistech.band.r.rain": "Ritual: Chuva",
+  "mistech.band.r.growth": "Ritual: Crescimento",
+  "mistech.band.r.attune": "Ritual: Sintonia",
+  "mistech.band.r.thunder": "Ritual: Trovão",
+  "mistech.band.r.calm": "Ritual: Calma",
+  "mistech.band.r.ward": "Ritual: Proteção",
+  "mistech.band.r.earth": "Ritual: Chamado da Terra"
 }

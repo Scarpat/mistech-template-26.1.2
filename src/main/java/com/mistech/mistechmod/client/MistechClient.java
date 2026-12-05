@@ -22,6 +22,7 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
         event.registerBlockEntityRenderer(Mistech.ROLLING_MAT_BE.get(), RollingMatRenderer::new);
         event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
+        event.registerEntityRenderer(Mistech.BAND_GNOME.get(), c -> new GnomeRenderer(c, GnomeModel.BAND_LAYER, GnomeRenderer.BAND_TEXTURE));
         event.registerEntityRenderer(Mistech.METEOR.get(), c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 3.0F, true));
         event.registerBlockEntityRenderer(Mistech.DRUM_BE.get(), DrumRenderer::new);
         event.registerBlockEntityRenderer(Mistech.SINGING_BOWL_BE.get(), SingingBowlRenderer::new);
@@ -37,6 +38,7 @@ public final class MistechClient {
     @SubscribeEvent
     static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GnomeModel.LAYER, GnomeModel::createBodyLayer);
+        event.registerLayerDefinition(GnomeModel.BAND_LAYER, GnomeModel::createBandLayer);
         event.registerLayerDefinition(GnomeClothesModel.HAT, GnomeClothesModel::hat);
         event.registerLayerDefinition(GnomeClothesModel.TUNIC, GnomeClothesModel::tunic);
         event.registerLayerDefinition(GnomeClothesModel.BOOTS, GnomeClothesModel::boots);

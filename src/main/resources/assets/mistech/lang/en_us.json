@@ -527,5 +527,20 @@
   "mistech.ritual.thunder.done": "Thunder Ritual: rain stick and drum call the storm.",
   "mistech.ritual.calm.done": "Calm Ritual: the bowl's hum settles the land for a day.",
   "mistech.ritual.ward.done": "Ward Ritual: no monster crosses the circle until dawn.",
-  "mistech.ritual.earth.done": "Call of the Earth: the ground answers, and a fairy ring rises."
+  "mistech.ritual.earth.done": "Call of the Earth: the ground answers, and a fairy ring rises.",
+  "item.mistech.one_gnome_band": "One-Gnome Band",
+  "entity.mistech.band_gnome": "One-Gnome Band",
+  "mistech.band.no_ritual": "The gnome tunes up... but there's no ready ritual circle nearby.",
+  "mistech.band.notes": "Notes: %s / %s",
+  "mistech.band.play": "Play!",
+  "mistech.band.r.none": "The instrument that plays most decides the ritual.",
+  "mistech.band.r.great": "Great Circle: at least %s drum and flute notes.",
+  "mistech.band.r.staff": "Focus Staff ritual: the rune enters the staff.",
+  "mistech.band.r.rain": "Ritual: Rain",
+  "mistech.band.r.growth": "Ritual: Growth",
+  "mistech.band.r.attune": "Ritual: Attunement",
+  "mistech.band.r.thunder": "Ritual: Thunder",
+  "mistech.band.r.calm": "Ritual: Calm",
+  "mistech.band.r.ward": "Ritual: Ward",
+  "mistech.band.r.earth": "Ritual: Call of the Earth"
 }

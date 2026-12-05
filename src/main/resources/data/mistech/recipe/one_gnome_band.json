@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RFK",
+    "DGI",
+    "ABA"
+  ],
+  "key": {
+    "R": "mistech:rain_stick",
+    "F": "mistech:flute",
+    "K": "mistech:rattle",
+    "D": "mistech:drum",
+    "G": "mistech:bottled_gnome",
+    "I": "mistech:didgeridoo",
+    "A": "minecraft:amethyst_shard",
+    "B": "mistech:singing_bowl"
+  },
+  "result": {
+    "id": "mistech:one_gnome_band",
+    "count": 1
+  }
+}

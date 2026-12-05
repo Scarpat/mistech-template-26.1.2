@@ -147,12 +147,17 @@ public class GnomeEntity extends PathfinderMob {
             boolean seen = server.players().stream()
                     .anyMatch(p -> GnomeSpawner.sees(p) && p.distanceToSqr(this) < 48 * 48);
             unseen = seen ? 0 : unseen + 20;
-            if (unseen >= FADE_TICKS) {
+            if (fades() && unseen >= FADE_TICKS) {
                 poof(server);
                 dropCarried();
                 discard();
             }
         }
+    }
+
+    /** Some sem ninguém com Visão por perto (a Banda de Um Gnomo Só não). */
+    protected boolean fades() {
+        return true;
     }
 
     public void lure(BlockPos pos) {
