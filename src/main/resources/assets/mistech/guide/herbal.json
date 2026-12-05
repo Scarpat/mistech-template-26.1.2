@@ -726,6 +726,258 @@
           "size": "big"
         }
       ]
+    },
+    {
+      "id": "vibes",
+      "icon": "mistech:gnome_hat",
+      "name": "guide.mistech.herbal.cat.vibes",
+      "description": "guide.mistech.herbal.cat.vibes.desc",
+      "links": [
+        {
+          "id": "gnomes",
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "gnome_clothes",
+          "icon": "mistech:gnome_hat",
+          "name": "guide.mistech.herbal.entry.gnome_clothes",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:gnome_hat",
+              "mistech:gnome_tunic",
+              "mistech:gnome_boots"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:red_wool",
+                "",
+                "minecraft:red_wool",
+                "mistech:dried_cannabis_leaf",
+                "minecraft:red_wool",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:gnome_hat",
+              "text": "guide.mistech.herbal.gnome_clothes.hat"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:dried_cannabis_leaf",
+                "",
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf",
+                "minecraft:green_wool",
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf",
+                "mistech:dried_cannabis_leaf"
+              ],
+              "result": "mistech:gnome_tunic",
+              "text": "guide.mistech.herbal.gnome_clothes.tunic"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:leather",
+                "",
+                "minecraft:leather",
+                "mistech:dried_cannabis_leaf",
+                "",
+                "mistech:dried_cannabis_leaf",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:gnome_boots",
+              "text": "guide.mistech.herbal.gnome_clothes.boots"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnome_clothes.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnome_clothes.2"
+            }
+          ]
+        },
+        {
+          "id": "herb_dye",
+          "icon": "mistech:ground_lavender",
+          "name": "guide.mistech.herbal.entry.herb_dye",
+          "deps": [
+            "gnome_clothes"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.herb_dye.1"
+            }
+          ]
+        },
+        {
+          "id": "firefly_jar",
+          "icon": "mistech:firefly_jar",
+          "name": "guide.mistech.herbal.entry.firefly_jar",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:firefly_jar"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.firefly_jar.1"
+            }
+          ]
+        },
+        {
+          "id": "wind_chimes",
+          "icon": "mistech:wind_chimes",
+          "name": "guide.mistech.herbal.entry.wind_chimes",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:wind_chimes"
+            ]
+          },
+          "x": 1.6,
+          "y": 2.4,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:oak_slab",
+                "minecraft:oak_slab",
+                "minecraft:oak_slab",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "",
+                "minecraft:amethyst_shard"
+              ],
+              "result": "mistech:wind_chimes",
+              "text": "guide.mistech.herbal.wind_chimes.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.wind_chimes.1"
+            }
+          ]
+        },
+        {
+          "id": "dreamcatcher",
+          "icon": "mistech:dreamcatcher",
+          "name": "guide.mistech.herbal.entry.dreamcatcher",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:dreamcatcher"
+            ]
+          },
+          "x": 1.6,
+          "y": 3.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:stick",
+                "minecraft:string",
+                "minecraft:stick",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "minecraft:string",
+                "minecraft:feather",
+                "",
+                "minecraft:feather"
+              ],
+              "result": "mistech:dreamcatcher",
+              "text": "guide.mistech.herbal.dreamcatcher.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.dreamcatcher.1"
+            }
+          ]
+        },
+        {
+          "id": "good_vibes",
+          "icon": "mistech:pendulum",
+          "name": "guide.mistech.herbal.entry.good_vibes",
+          "deps": [
+            "firefly_jar",
+            "wind_chimes",
+            "dreamcatcher"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 2.4,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.good_vibes.1"
+            }
+          ]
+        },
+        {
+          "id": "fairy_ring",
+          "icon": "minecraft:red_mushroom",
+          "name": "guide.mistech.herbal.entry.fairy_ring",
+          "deps": [
+            "good_vibes"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 2.4,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.fairy_ring.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.fairy_ring.2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -109,6 +109,11 @@ public class DreamcatcherBlock extends HorizontalDirectionalBlock {
         player.sendSystemMessage(Component.translatable("mistech.dream.says").withStyle(ChatFormatting.LIGHT_PURPLE)
                 .append(Component.literal(" "))
                 .append(com.mistech.mistechmod.gnome.GnomeHints.hint(level, at).copy().withStyle(ChatFormatting.ITALIC)));
-        player.addEffect(new MobEffectInstance(GIFTS.get(level.getRandom().nextInt(GIFTS.size()))));
+        // dormiu sob a Aurora (a noite que acabou de passar): sonha em dobro, dois presentes
+        boolean aurora = com.mistech.mistechmod.sky.SkyEvents.forNight(level, com.mistech.mistechmod.sky.SkyEvents.day(level) - 1)
+                == com.mistech.mistechmod.sky.SkyEvent.AURORA && com.mistech.mistechmod.sky.SkyEvents.cold(level, at);
+        for (int i = 0; i < (aurora ? 2 : 1); i++) {
+            player.addEffect(new MobEffectInstance(GIFTS.get(level.getRandom().nextInt(GIFTS.size()))));
+        }
     }
 }

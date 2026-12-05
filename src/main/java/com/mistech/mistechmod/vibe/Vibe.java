@@ -68,6 +68,10 @@ public final class Vibe {
         } else if (level.isRaining()) {
             score -= 10;
         }
+        com.mistech.mistechmod.sky.SkyEvent event = com.mistech.mistechmod.sky.SkyEvents.current(level);
+        if (event != com.mistech.mistechmod.sky.SkyEvent.AURORA || com.mistech.mistechmod.sky.SkyEvents.cold(level, pos)) {
+            score += event.vibe; // Lua de Sangue pesa, Lua Azul e Aurora alegram
+        }
         return score;
     }
 

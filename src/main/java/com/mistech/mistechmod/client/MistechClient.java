@@ -22,6 +22,7 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.KETTLE_BE.get(), KettleRenderer::new);
         event.registerBlockEntityRenderer(Mistech.ROLLING_MAT_BE.get(), RollingMatRenderer::new);
         event.registerEntityRenderer(Mistech.GNOME.get(), GnomeRenderer::new);
+        event.registerEntityRenderer(Mistech.METEOR.get(), c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 3.0F, true));
         event.registerBlockEntityRenderer(Mistech.DRUM_BE.get(), DrumRenderer::new);
         event.registerBlockEntityRenderer(Mistech.CARVING_BE.get(), CarvingRenderer::new);
         event.registerBlockEntityRenderer(Mistech.RUNE_STONE_BE.get(), RuneStoneRenderer::new);

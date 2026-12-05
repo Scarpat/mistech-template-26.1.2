@@ -271,6 +271,15 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.vibe.DreamcatcherBlock> DREAMCATCHER = BLOCKS.registerBlock("dreamcatcher",
             com.mistech.mistechmod.vibe.DreamcatcherBlock::new, p -> p.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollision());
     public static final DeferredItem<BlockItem> DREAMCATCHER_ITEM = ITEMS.registerSimpleBlockItem(DREAMCATCHER);
+    // ----- Céu: eventos da noite (sky.SkyEvents), meteoritos com Pó de Estrela e o Astrolábio que prevê
+    public static final DeferredItem<Item> STAR_DUST = ITEMS.registerSimpleItem("star_dust");
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> METEORITE = BLOCKS.registerSimpleBlock("meteorite",
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 9.0F).sound(SoundType.ANCIENT_DEBRIS).requiresCorrectToolForDrops().lightLevel(s -> 6));
+    public static final DeferredItem<BlockItem> METEORITE_ITEM = ITEMS.registerSimpleBlockItem(METEORITE);
+    public static final DeferredItem<com.mistech.mistechmod.sky.AstrolabeItem> ASTROLABE = ITEMS.registerItem("astrolabe",
+            com.mistech.mistechmod.sky.AstrolabeItem::new, p -> p.stacksTo(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mistech.mistechmod.sky.MeteorEntity>> METEOR = ENTITY_TYPES.registerEntityType("meteor",
+            com.mistech.mistechmod.sky.MeteorEntity::new, MobCategory.MISC, b -> b.sized(0.8F, 0.8F).clientTrackingRange(12).updateInterval(1).noLootTable());
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.jar.GlassJarBlockEntity>> GLASS_JAR_BE = BLOCK_ENTITIES.register("glass_jar",
             () -> new BlockEntityType<>(com.mistech.mistechmod.jar.GlassJarBlockEntity::new, GLASS_JAR.get()));
 
@@ -385,6 +394,9 @@ public class Mistech {
                 output.accept(FIREFLY_JAR_ITEM);
                 output.accept(WIND_CHIMES_ITEM);
                 output.accept(DREAMCATCHER_ITEM);
+                output.accept(ASTROLABE);
+                output.accept(METEORITE_ITEM);
+                output.accept(STAR_DUST);
                 output.accept(GRINDER_ITEM);
                 output.accept(CAULDRON_ITEM);
                 output.accept(QUILL);

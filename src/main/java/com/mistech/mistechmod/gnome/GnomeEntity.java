@@ -145,7 +145,7 @@ public class GnomeEntity extends PathfinderMob {
                 giggle();
             }
             boolean seen = server.players().stream()
-                    .anyMatch(p -> p.hasEffect(Mistech.VISION) && p.distanceToSqr(this) < 48 * 48);
+                    .anyMatch(p -> GnomeSpawner.sees(p) && p.distanceToSqr(this) < 48 * 48);
             unseen = seen ? 0 : unseen + 20;
             if (unseen >= FADE_TICKS) {
                 poof(server);

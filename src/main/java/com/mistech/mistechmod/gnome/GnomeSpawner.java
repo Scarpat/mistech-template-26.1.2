@@ -26,10 +26,17 @@ public final class GnomeSpawner {
 
     private GnomeSpawner() {}
 
+    /** Quem vê gnomos: quem está com Visão, ou todo mundo na Lua Azul. Na Lua de Sangue eles se escondem. */
+    public static boolean sees(Player player) {
+        var sky = com.mistech.mistechmod.sky.SkyEvents.current(player.level());
+        return sky != com.mistech.mistechmod.sky.SkyEvent.BLOOD_MOON
+                && (player.hasEffect(Mistech.VISION) || sky == com.mistech.mistechmod.sky.SkyEvent.BLUE_MOON);
+    }
+
     @SubscribeEvent
     static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (!(player.level() instanceof ServerLevel level) || player.tickCount % 100 != 0 || !player.hasEffect(Mistech.VISION)) {
+        if (!(player.level() instanceof ServerLevel level) || player.tickCount % 100 != 0 || !GnomeSpawner.sees(player)) {
             return;
         }
         int vibe = Vibe.at(level, player.blockPosition());

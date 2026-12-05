@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mistech:rune_stone"
+    "mistech:rune_stone",
+    "mistech:meteorite"
   ]
 }

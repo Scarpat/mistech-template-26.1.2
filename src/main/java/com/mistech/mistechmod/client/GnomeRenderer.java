@@ -20,7 +20,7 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
     @Override
     public boolean shouldRender(GnomeEntity entity, Frustum culler, double camX, double camY, double camZ) {
         var player = Minecraft.getInstance().player;
-        return player != null && player.hasEffect(Mistech.VISION) && super.shouldRender(entity, culler, camX, camY, camZ);
+        return player != null && com.mistech.mistechmod.gnome.GnomeSpawner.sees(player) && super.shouldRender(entity, culler, camX, camY, camZ);
     }
 
     @Override

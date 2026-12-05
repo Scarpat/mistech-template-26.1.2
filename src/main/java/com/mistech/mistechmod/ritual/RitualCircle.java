@@ -310,7 +310,8 @@ public final class RitualCircle {
         List<ItemEntity> shards = level.getEntitiesOfClass(ItemEntity.class, new AABB(fire).inflate(0.6, 1, 0.6),
                 e -> e.getItem().is(Items.AMETHYST_SHARD));
         for (ItemEntity e : shards) {
-            e.setItem(new ItemStack(Mistech.TUNED_CRYSTAL.get(), e.getItem().getCount()));
+            int twice = com.mistech.mistechmod.sky.SkyEvents.current(level) == com.mistech.mistechmod.sky.SkyEvent.BLUE_MOON ? 2 : 1;
+            e.setItem(new ItemStack(Mistech.TUNED_CRYSTAL.get(), e.getItem().getCount() * twice)); // Lua Azul: o dobro
         }
         return !shards.isEmpty();
     }

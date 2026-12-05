@@ -3,7 +3,8 @@
   "package": "com.mistech.mistechmod.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "ParticleEngineMixin"
+    "ParticleEngineMixin",
+    "SkyRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
