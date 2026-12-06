@@ -545,5 +545,17 @@
   "mistech.band.r.earth": "Ritual: Call of the Earth",
   "mistech.ritual.star.done": "§bCall the Star: a falling star answers and lands in the circle.",
   "mistech.ritual.pact.done": "§4Blood Pact: half your life for the strength of the red moon.",
-  "mistech.ritual.wish.done": "§9Blue Moon Wish: the moon grants what was asked, for three days."
+  "mistech.ritual.wish.done": "§9Blue Moon Wish: the moon grants what was asked, for three days.",
+  "block.mistech.crystal_ball": "Crystal Ball",
+  "mistech.ball.night.0": "Tonight",
+  "mistech.ball.night.1": "Tomorrow night",
+  "mistech.ball.night.2": "The night after",
+  "mistech.ball.ring": "The fairies",
+  "mistech.ball.event.none": "A quiet sky",
+  "mistech.ball.event.blood_moon": "A Blood Moon rises",
+  "mistech.ball.event.blue_moon": "A Blue Moon rises",
+  "mistech.ball.event.meteor_shower": "Stars will fall",
+  "mistech.ball.event.aurora": "The northern lights dance (in the cold)",
+  "mistech.ball.ring.none": "The mist hides no fairy ring nearby",
+  "mistech.ball.ring.far": "A fairy ring, %s blocks that way"
 }

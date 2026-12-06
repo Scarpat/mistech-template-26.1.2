@@ -545,5 +545,17 @@
   "mistech.band.r.earth": "Ritual: Chamado da Terra",
   "mistech.ritual.star.done": "§bChamar a Estrela: uma estrela cadente responde e cai na roda.",
   "mistech.ritual.pact.done": "§4Pacto de Sangue: metade da sua vida pela força da lua vermelha.",
-  "mistech.ritual.wish.done": "§9Desejo da Lua Azul: a lua concede o pedido, por três dias."
+  "mistech.ritual.wish.done": "§9Desejo da Lua Azul: a lua concede o pedido, por três dias.",
+  "block.mistech.crystal_ball": "Bola de Cristal",
+  "mistech.ball.night.0": "Esta noite",
+  "mistech.ball.night.1": "Amanhã à noite",
+  "mistech.ball.night.2": "Na noite seguinte",
+  "mistech.ball.ring": "As fadas",
+  "mistech.ball.event.none": "Um céu tranquilo",
+  "mistech.ball.event.blood_moon": "Nasce uma Lua de Sangue",
+  "mistech.ball.event.blue_moon": "Nasce uma Lua Azul",
+  "mistech.ball.event.meteor_shower": "Estrelas vão cair",
+  "mistech.ball.event.aurora": "As luzes do norte dançam (no frio)",
+  "mistech.ball.ring.none": "A névoa não esconde nenhum círculo de fadas por perto",
+  "mistech.ball.ring.far": "Um círculo de fadas, a %s blocos para lá"
 }

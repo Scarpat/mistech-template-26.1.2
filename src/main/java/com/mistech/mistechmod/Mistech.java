@@ -296,6 +296,10 @@ public class Mistech {
     public static final DeferredBlock<net.minecraft.world.level.block.Block> METEORITE = BLOCKS.registerSimpleBlock("meteorite",
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 9.0F).sound(SoundType.ANCIENT_DEBRIS).requiresCorrectToolForDrops().lightLevel(s -> 6));
     public static final DeferredItem<BlockItem> METEORITE_ITEM = ITEMS.registerSimpleBlockItem(METEORITE);
+    public static final DeferredBlock<com.mistech.mistechmod.sky.CrystalBallBlock> CRYSTAL_BALL = BLOCKS.registerBlock("crystal_ball",
+            com.mistech.mistechmod.sky.CrystalBallBlock::new, p -> p.mapColor(MapColor.COLOR_PURPLE).strength(0.6F).sound(SoundType.AMETHYST)
+                    .noOcclusion().lightLevel(s -> 7));
+    public static final DeferredItem<BlockItem> CRYSTAL_BALL_ITEM = ITEMS.registerSimpleBlockItem(CRYSTAL_BALL);
     public static final DeferredItem<com.mistech.mistechmod.sky.AstrolabeItem> ASTROLABE = ITEMS.registerItem("astrolabe",
             com.mistech.mistechmod.sky.AstrolabeItem::new, p -> p.stacksTo(1));
     public static final DeferredHolder<EntityType<?>, EntityType<com.mistech.mistechmod.sky.MeteorEntity>> METEOR = ENTITY_TYPES.registerEntityType("meteor",
@@ -420,6 +424,7 @@ public class Mistech {
                 output.accept(WIND_CHIMES_ITEM);
                 output.accept(DREAMCATCHER_ITEM);
                 output.accept(ASTROLABE);
+                output.accept(CRYSTAL_BALL_ITEM);
                 output.accept(METEORITE_ITEM);
                 output.accept(STAR_DUST);
                 output.accept(GRINDER_ITEM);

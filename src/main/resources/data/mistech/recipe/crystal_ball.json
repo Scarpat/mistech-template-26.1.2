@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GTG",
+    "WAW"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "T": "mistech:tuned_crystal",
+    "W": "minecraft:dark_oak_slab",
+    "A": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "mistech:crystal_ball",
+    "count": 1
+  }
+}
