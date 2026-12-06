@@ -991,6 +991,329 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sky",
+      "icon": "mistech:astrolabe",
+      "name": "guide.mistech.runes.cat.sky",
+      "description": "guide.mistech.runes.cat.sky.desc",
+      "links": [
+        {
+          "id": "rituals",
+          "x": 0.0,
+          "y": 0.6
+        },
+        {
+          "id": "tuned_crystal",
+          "x": 3.2,
+          "y": -2.4
+        },
+        {
+          "id": "bottled_gnome",
+          "x": 1.6,
+          "y": 2.4
+        }
+      ],
+      "entries": [
+        {
+          "id": "sky_events",
+          "icon": "mistech:star_dust",
+          "name": "guide.mistech.runes.entry.sky_events",
+          "deps": [
+            "rituals"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_events.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_events.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_events.3"
+            }
+          ]
+        },
+        {
+          "id": "astrolabe",
+          "icon": "mistech:astrolabe",
+          "name": "guide.mistech.runes.entry.astrolabe",
+          "deps": [
+            "sky_events"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:astrolabe"
+            ]
+          },
+          "x": 3.2,
+          "y": -1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:gold_ingot",
+                "",
+                "minecraft:gold_ingot",
+                "minecraft:compass",
+                "minecraft:gold_ingot",
+                "",
+                "minecraft:amethyst_shard",
+                ""
+              ],
+              "result": "mistech:astrolabe",
+              "text": "guide.mistech.runes.astrolabe.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.astrolabe.1"
+            }
+          ]
+        },
+        {
+          "id": "crystal_ball",
+          "icon": "mistech:crystal_ball",
+          "name": "guide.mistech.runes.entry.crystal_ball",
+          "deps": [
+            "astrolabe",
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:crystal_ball"
+            ]
+          },
+          "x": 4.8,
+          "y": -1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:glass",
+                "",
+                "minecraft:glass",
+                "mistech:tuned_crystal",
+                "minecraft:glass",
+                "minecraft:dark_oak_slab",
+                "minecraft:gold_ingot",
+                "minecraft:dark_oak_slab"
+              ],
+              "result": "mistech:crystal_ball",
+              "text": "guide.mistech.runes.crystal_ball.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.crystal_ball.1"
+            }
+          ]
+        },
+        {
+          "id": "new_instruments",
+          "icon": "mistech:rain_stick",
+          "name": "guide.mistech.runes.entry.new_instruments",
+          "deps": [
+            "rituals"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:rain_stick",
+              "mistech:rattle",
+              "mistech:didgeridoo",
+              "mistech:singing_bowl"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:wheat_seeds",
+                "minecraft:bamboo",
+                "",
+                "minecraft:bamboo",
+                "",
+                "minecraft:bamboo",
+                "",
+                ""
+              ],
+              "result": "mistech:rain_stick",
+              "text": "guide.mistech.runes.new_instruments.rain_stick"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:pumpkin",
+                "",
+                "",
+                "minecraft:wheat_seeds",
+                "",
+                "",
+                "minecraft:stick",
+                ""
+              ],
+              "result": "mistech:rattle",
+              "text": "guide.mistech.runes.new_instruments.rattle"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:honeycomb",
+                "",
+                "",
+                "minecraft:bamboo",
+                "",
+                "",
+                "minecraft:bamboo",
+                ""
+              ],
+              "result": "mistech:didgeridoo",
+              "text": "guide.mistech.runes.new_instruments.didgeridoo"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:gold_ingot",
+                "minecraft:amethyst_shard",
+                "minecraft:gold_ingot",
+                "",
+                "minecraft:gold_ingot",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:singing_bowl",
+              "text": "guide.mistech.runes.new_instruments.bowl"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.new_instruments.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.new_instruments.2"
+            }
+          ]
+        },
+        {
+          "id": "great_circle",
+          "icon": "mistech:totem",
+          "name": "guide.mistech.runes.entry.great_circle",
+          "deps": [
+            "sky_events"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.great_circle.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.great_circle.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.great_circle.3"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.great_circle.4"
+            }
+          ]
+        },
+        {
+          "id": "sky_rituals",
+          "icon": "minecraft:nether_star",
+          "name": "guide.mistech.runes.entry.sky_rituals",
+          "deps": [
+            "great_circle"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_rituals.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_rituals.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.sky_rituals.3"
+            }
+          ]
+        },
+        {
+          "id": "one_gnome_band",
+          "icon": "mistech:one_gnome_band",
+          "name": "guide.mistech.runes.entry.one_gnome_band",
+          "deps": [
+            "new_instruments",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:one_gnome_band"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.8,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "mistech:rain_stick",
+                "mistech:flute",
+                "mistech:rattle",
+                "mistech:drum",
+                "mistech:bottled_gnome",
+                "mistech:didgeridoo",
+                "minecraft:amethyst_shard",
+                "mistech:singing_bowl",
+                "minecraft:amethyst_shard"
+              ],
+              "result": "mistech:one_gnome_band",
+              "text": "guide.mistech.runes.one_gnome_band.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.one_gnome_band.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.one_gnome_band.2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
