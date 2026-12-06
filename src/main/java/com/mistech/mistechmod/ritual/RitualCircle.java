@@ -311,6 +311,12 @@ public final class RitualCircle {
             return;
         }
         String ritual = ritualFor(pr.n, sp.both());
+        String sky = skyRitual(level, fire, player);
+        if (sky != null) {
+            finish(level, fire, sky, sp.bear());
+            PROGRESS.remove(key);
+            return;
+        }
         if (ritual.equals("attune") && !attune(level, fire)) {
             player.sendOverlayMessage(Component.translatable("mistech.ritual.attune.no_crystal"));
             return; // a roda continua tocando; jogue a ametista e toque de novo
@@ -372,6 +378,66 @@ public final class RitualCircle {
         }
         boolean great = GreatCircle.offered(level, fire, new ArrayList<>()) != null;
         return new int[] {great ? GreatCircle.notes(sp.owl()) : sp.notes(), great ? 1 : 0, sp.both()};
+    }
+
+    /** Desejos da Lua Azul: o que é jogado na fogueira escolhe o efeito, por 3 dias, para quem está na roda. */
+    private static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> wish(ItemStack s) {
+        if (s.is(Items.GLOW_BERRIES)) return net.minecraft.world.effect.MobEffects.NIGHT_VISION;
+        if (s.is(Items.FEATHER)) return net.minecraft.world.effect.MobEffects.SLOW_FALLING;
+        if (s.is(Items.SUGAR)) return net.minecraft.world.effect.MobEffects.SPEED;
+        if (s.is(Items.RABBIT_FOOT)) return net.minecraft.world.effect.MobEffects.JUMP_BOOST;
+        if (s.is(Items.GOLD_INGOT)) return net.minecraft.world.effect.MobEffects.LUCK;
+        if (s.is(Items.PRISMARINE_CRYSTALS)) return net.minecraft.world.effect.MobEffects.WATER_BREATHING;
+        if (s.is(Items.GOLDEN_APPLE)) return net.minecraft.world.effect.MobEffects.HEALTH_BOOST;
+        if (s.is(Items.EMERALD)) return net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE;
+        return null;
+    }
+
+    /**
+     * Rituais do céu: só na noite do evento, com a oferenda jogada na fogueira (como a ametista da Sintonia).
+     * Chuva de Meteoros + Pó de Estrela: Chamar a Estrela, um meteorito cai dentro da roda sem quebrar nada.
+     * Lua de Sangue + Bagas de Beladona: Pacto, quem toca perde metade da vida e ganha Força II, Resistência,
+     * Velocidade e Pressa por um dia. Lua Azul + um desejo (wish): o efeito por 3 dias para todos na roda.
+     */
+    private static String skyRitual(ServerLevel level, BlockPos fire, Player player) {
+        com.mistech.mistechmod.sky.SkyEvent ev = com.mistech.mistechmod.sky.SkyEvents.current(level);
+        if (ev == com.mistech.mistechmod.sky.SkyEvent.NONE || ev == com.mistech.mistechmod.sky.SkyEvent.AURORA) {
+            return null;
+        }
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(fire).inflate(0.6, 1, 0.6), e -> !e.entityTags().contains(ALTAR_TAG))) {
+            ItemStack s = e.getItem();
+            var wish = wish(s);
+            String r = ev == com.mistech.mistechmod.sky.SkyEvent.METEOR_SHOWER && s.is(Mistech.STAR_DUST) ? "star"
+                    : ev == com.mistech.mistechmod.sky.SkyEvent.BLOOD_MOON && s.is(Mistech.BELLADONNA.product()) ? "pact"
+                    : ev == com.mistech.mistechmod.sky.SkyEvent.BLUE_MOON && wish != null ? "wish" : null;
+            if (r == null) {
+                continue;
+            }
+            s.shrink(1);
+            if (s.isEmpty()) {
+                e.discard();
+            }
+            int day = 24000;
+            if (r.equals("star")) {
+                float a = level.getRandom().nextFloat() * net.minecraft.util.Mth.TWO_PI;
+                BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        fire.offset(Math.round(net.minecraft.util.Mth.cos(a) * 3), 0, Math.round(net.minecraft.util.Mth.sin(a) * 3)));
+                com.mistech.mistechmod.sky.MeteorEntity.aim(level, net.minecraft.world.phys.Vec3.atBottomCenterOf(ground), true);
+            } else if (r.equals("pact")) {
+                player.hurtServer(level, level.damageSources().magic(), player.getHealth() / 2);
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, day, 1));
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, day, 0));
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, day, 0));
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE, day, 0));
+                level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, player.getX(), player.getY() + 1, player.getZ(), 12, 0.4, 0.5, 0.4, 0.1);
+            } else {
+                for (Player p : level.getEntitiesOfClass(Player.class, new AABB(fire).inflate(RADIUS + 2))) {
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(wish, 3 * day, wish == net.minecraft.world.effect.MobEffects.HEALTH_BOOST ? 1 : 0));
+                }
+            }
+            return r;
+        }
+        return null;
     }
 
     /** Sintonia: fragmentos de ametista jogados na fogueira viram Cristal Sintonizado. */

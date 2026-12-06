@@ -542,5 +542,8 @@
   "mistech.band.r.thunder": "Ritual: Trovão",
   "mistech.band.r.calm": "Ritual: Calma",
   "mistech.band.r.ward": "Ritual: Proteção",
-  "mistech.band.r.earth": "Ritual: Chamado da Terra"
+  "mistech.band.r.earth": "Ritual: Chamado da Terra",
+  "mistech.ritual.star.done": "§bChamar a Estrela: uma estrela cadente responde e cai na roda.",
+  "mistech.ritual.pact.done": "§4Pacto de Sangue: metade da sua vida pela força da lua vermelha.",
+  "mistech.ritual.wish.done": "§9Desejo da Lua Azul: a lua concede o pedido, por três dias."
 }

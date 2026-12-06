@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public class MeteorEntity extends ThrowableItemProjectile {
     private static final double SPEED = 2.2;
+    private static final String GENTLE = "mistech_gentle";
 
     public MeteorEntity(EntityType<? extends MeteorEntity> type, Level level) {
         super(type, level);
@@ -48,11 +49,20 @@ public class MeteorEntity extends ThrowableItemProjectile {
         if (!level.hasChunkAt(ground)) {
             return;
         }
-        Vec3 target = Vec3.atBottomCenterOf(ground);
+        aim(level, Vec3.atBottomCenterOf(ground), false);
+    }
+
+    /** Um meteorito caindo neste ponto. gentle: o estrondo não quebra blocos (Chamar a Estrela, dentro da roda). */
+    public static void aim(ServerLevel level, Vec3 target, boolean gentle) {
+        var random = level.getRandom();
+        float from = random.nextFloat() * Mth.TWO_PI;
         Vec3 start = target.add(Mth.cos(from) * 50, 110, Mth.sin(from) * 50);
         MeteorEntity m = new MeteorEntity(Mistech.METEOR.get(), level);
         m.setPos(start);
         m.setDeltaMovement(target.subtract(start).normalize().scale(SPEED));
+        if (gentle) {
+            m.addTag(GENTLE);
+        }
         level.addFreshEntity(m);
     }
 
@@ -82,7 +92,7 @@ public class MeteorEntity extends ThrowableItemProjectile {
             return;
         }
         Vec3 at = hit.getLocation();
-        level.explode(this, at.x, at.y, at.z, 2.0F, Level.ExplosionInteraction.MOB);
+        level.explode(this, at.x, at.y, at.z, 2.0F, entityTags().contains(GENTLE) ? Level.ExplosionInteraction.NONE : Level.ExplosionInteraction.MOB);
         BlockPos p = BlockPos.containing(at);
         for (int i = 0; i < 6 && level.getBlockState(p.below()).canBeReplaced(); i++) {
             p = p.below(); // desce até o fundo da cratera

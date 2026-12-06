@@ -542,5 +542,8 @@
   "mistech.band.r.thunder": "Ritual: Thunder",
   "mistech.band.r.calm": "Ritual: Calm",
   "mistech.band.r.ward": "Ritual: Ward",
-  "mistech.band.r.earth": "Ritual: Call of the Earth"
+  "mistech.band.r.earth": "Ritual: Call of the Earth",
+  "mistech.ritual.star.done": "§bCall the Star: a falling star answers and lands in the circle.",
+  "mistech.ritual.pact.done": "§4Blood Pact: half your life for the strength of the red moon.",
+  "mistech.ritual.wish.done": "§9Blue Moon Wish: the moon grants what was asked, for three days."
 }
