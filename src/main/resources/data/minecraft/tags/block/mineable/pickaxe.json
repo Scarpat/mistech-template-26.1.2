@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "mistech:rune_stone",
-    "mistech:meteorite"
+    "mistech:meteorite",
+    "mistech:mother_stone"
   ]
 }

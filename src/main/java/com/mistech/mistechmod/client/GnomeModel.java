@@ -61,6 +61,24 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
         return LayerDefinition.create(mesh, 64, 64);
     }
 
+    public static final ModelLayerLocation GARDENER_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Mistech.MODID, "gardener_gnome"), "main");
+
+    /**
+     * Gnomo Jardineiro: cesto de vime nas costas com um maço de ervas saindo (sálvia, lavanda, camomila) e uma pazinha
+     * de jardim na mão do cajado. Textura: entity/gardener_gnome.png (v >= 40).
+     */
+    public static LayerDefinition createGardenerLayer() {
+        MeshDefinition mesh = createMesh();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition face = root.getChild("Face");
+        face.addOrReplaceChild("garden_basket", CubeListBuilder.create().texOffs(0, 40).addBox(-2.5F, -5.0F, 4.0F, 5.0F, 4.0F, 3.0F), PartPose.ZERO);
+        face.addOrReplaceChild("garden_herbs", CubeListBuilder.create().texOffs(16, 40).addBox(-2.0F, -7.0F, 4.5F, 4.0F, 2.0F, 2.0F),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.15F, 0.0F, 0.0F));
+        root.getChild("Hand").addOrReplaceChild("garden_trowel", CubeListBuilder.create().texOffs(0, 50).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+                .texOffs(6, 50).addBox(-1.0F, -6.0F, -0.5F, 2.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -1.0F, -0.5F, -0.6F, 0.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
     public static LayerDefinition createBodyLayer() {
         return LayerDefinition.create(createMesh(), 64, 64);
     }

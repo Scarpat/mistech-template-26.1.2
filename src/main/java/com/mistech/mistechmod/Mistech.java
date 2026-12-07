@@ -278,6 +278,14 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.jar.BottledGnomeBlock> BOTTLED_GNOME = BLOCKS.registerBlock("bottled_gnome",
             com.mistech.mistechmod.jar.BottledGnomeBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredItem<BlockItem> BOTTLED_GNOME_ITEM = ITEMS.registerSimpleBlockItem(BOTTLED_GNOME);
+
+    // ----- Espiral de Ervas: a Pedra-Mãe acelera e faz rebrotar as ervas em volta; com Gnomo Engarrafado, o Gnomo Jardineiro colhe
+    public static final DeferredBlock<com.mistech.mistechmod.herb.MotherStoneBlock> MOTHER_STONE = BLOCKS.registerBlock("mother_stone",
+            com.mistech.mistechmod.herb.MotherStoneBlock::new, p -> p.mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE)
+                    .noOcclusion().requiresCorrectToolForDrops().lightLevel(s -> s.getValue(com.mistech.mistechmod.herb.MotherStoneBlock.ACTIVE) ? 4 : 0));
+    public static final DeferredItem<BlockItem> MOTHER_STONE_ITEM = ITEMS.registerSimpleBlockItem(MOTHER_STONE);
+    public static final DeferredHolder<EntityType<?>, EntityType<com.mistech.mistechmod.gnome.GardenerGnomeEntity>> GARDENER_GNOME = ENTITY_TYPES.registerEntityType("gardener_gnome",
+            com.mistech.mistechmod.gnome.GardenerGnomeEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8));
     /** Pote de Vagalumes: pote vazio perto de um Arbusto de Vagalumes, no escuro, se enche sozinho. Luz viva e +Vibe. */
     public static final DeferredBlock<com.mistech.mistechmod.jar.FireflyJarBlock> FIREFLY_JAR = BLOCKS.registerBlock("firefly_jar",
             com.mistech.mistechmod.jar.FireflyJarBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 10));
@@ -420,6 +428,7 @@ public class Mistech {
                 output.accept(GLASS_JAR_ITEM);
                 output.accept(BOTTLED_LIGHTNING_ITEM);
                 output.accept(BOTTLED_GNOME_ITEM);
+                output.accept(MOTHER_STONE_ITEM);
                 output.accept(FIREFLY_JAR_ITEM);
                 output.accept(WIND_CHIMES_ITEM);
                 output.accept(DREAMCATCHER_ITEM);
@@ -477,6 +486,7 @@ public class Mistech {
         ATTACHMENT_TYPES.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(BAND_GNOME.get(), GnomeEntity.createAttributes().build()));
+        modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GARDENER_GNOME.get(), GnomeEntity.createAttributes().build()));
         // a Fogueira Carregada usa a entidade de bloco da fogueira do vanilla (assar comida, sinal de fumaça)
         modEventBus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e) ->
                 e.modify(BlockEntityType.CAMPFIRE, CHARGED_CAMPFIRE.get()));

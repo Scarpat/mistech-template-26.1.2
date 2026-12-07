@@ -14,6 +14,8 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Mistech.MODID, "textures/entity/gnome.png");
     /** Banda de Um Gnomo Só: o mesmo gnomo com os instrumentos no corpo (GnomeModel.createBandLayer) e a textura deles. */
     public static final Identifier BAND_TEXTURE = Identifier.fromNamespaceAndPath(Mistech.MODID, "textures/entity/band_gnome.png");
+    /** Gnomo Jardineiro: cesto de ervas nas costas e pazinha na mão (GnomeModel.createGardenerLayer). */
+    public static final Identifier GARDENER_TEXTURE = Identifier.fromNamespaceAndPath(Mistech.MODID, "textures/entity/gardener_gnome.png");
     private final Identifier texture;
 
     public GnomeRenderer(EntityRendererProvider.Context context) {
@@ -28,7 +30,7 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
     @Override
     public boolean shouldRender(GnomeEntity entity, Frustum culler, double camX, double camY, double camZ) {
         var player = Minecraft.getInstance().player;
-        return player != null && (entity instanceof com.mistech.mistechmod.gnome.BandGnomeEntity || com.mistech.mistechmod.gnome.GnomeSpawner.sees(player)) && super.shouldRender(entity, culler, camX, camY, camZ);
+        return player != null && (entity instanceof com.mistech.mistechmod.gnome.BandGnomeEntity || entity instanceof com.mistech.mistechmod.gnome.GardenerGnomeEntity || com.mistech.mistechmod.gnome.GnomeSpawner.sees(player)) && super.shouldRender(entity, culler, camX, camY, camZ);
     }
 
     @Override
@@ -41,7 +43,7 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
         super.extractRenderState(entity, state, partialTicks);
         state.attackAnim = entity.getAttackAnim(partialTicks);
         state.dancing = entity.isDancing();
-        state.worker = entity instanceof com.mistech.mistechmod.gnome.BandGnomeEntity; // sem cajado: as mãos são dos instrumentos
+        state.worker = entity instanceof com.mistech.mistechmod.gnome.BandGnomeEntity || entity instanceof com.mistech.mistechmod.gnome.GardenerGnomeEntity; // sem cajado: as mãos são dos instrumentos
     }
 
     @Override

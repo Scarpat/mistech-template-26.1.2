@@ -1314,6 +1314,145 @@
           ]
         }
       ]
+    },
+    {
+      "id": "garden",
+      "icon": "mistech:mother_stone",
+      "name": "guide.mistech.runes.cat.garden",
+      "description": "guide.mistech.runes.cat.garden.desc",
+      "links": [
+        {
+          "id": "tuned_crystal",
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "id": "bottled_gnome",
+          "x": 1.6,
+          "y": 1.8
+        },
+        {
+          "id": "new_instruments",
+          "x": 0.0,
+          "y": 3.0
+        }
+      ],
+      "entries": [
+        {
+          "id": "herb_spiral",
+          "icon": "mistech:mother_stone",
+          "name": "guide.mistech.runes.entry.herb_spiral",
+          "deps": [
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:mother_stone"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:lavender_flower",
+                "",
+                "mistech:sage_leaf",
+                "mistech:tuned_crystal",
+                "mistech:rosemary_sprig",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone"
+              ],
+              "result": "mistech:mother_stone",
+              "text": "guide.mistech.runes.herb_spiral.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.herb_spiral.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.herb_spiral.2"
+            }
+          ]
+        },
+        {
+          "id": "spiral_harvest",
+          "icon": "mistech:sage_leaf",
+          "name": "guide.mistech.runes.entry.spiral_harvest",
+          "deps": [
+            "herb_spiral"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.spiral_harvest.1"
+            }
+          ]
+        },
+        {
+          "id": "gardener_gnome",
+          "icon": "mistech:bottled_gnome",
+          "name": "guide.mistech.runes.entry.gardener_gnome",
+          "deps": [
+            "herb_spiral",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 1.8,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gardener_gnome.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gardener_gnome.2"
+            }
+          ]
+        },
+        {
+          "id": "geode_awakening",
+          "icon": "minecraft:budding_amethyst",
+          "name": "guide.mistech.runes.entry.geode_awakening",
+          "deps": [
+            "new_instruments",
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 3.0,
+          "pages": [
+            {
+              "type": "spotlight",
+              "item": "minecraft:budding_amethyst",
+              "text": "guide.mistech.runes.geode_awakening.spot"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.geode_awakening.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.geode_awakening.2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

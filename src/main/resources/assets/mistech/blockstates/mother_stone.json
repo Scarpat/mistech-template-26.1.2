@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mistech:block/mother_stone"
+    },
+    "lit=true": {
+      "model": "mistech:block/mother_stone_active"
+    }
+  }
+}

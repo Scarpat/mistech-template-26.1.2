@@ -321,6 +321,10 @@ public final class RitualCircle {
             player.sendOverlayMessage(Component.translatable("mistech.ritual.attune.no_crystal"));
             return; // a roda continua tocando; jogue a ametista e toque de novo
         }
+        if (ritual.equals("geode") && !geode(level, fire)) {
+            player.sendOverlayMessage(Component.translatable("mistech.ritual.geode.missing"));
+            return; // a roda continua tocando; ponha os blocos e o cristal e toque de novo
+        }
         if (ritual.equals("rain")) {
             boolean raining = level.isRaining();
             level.getServer().setWeatherParameters(raining ? 12000 : 0, raining ? 0 : 6000, !raining, false);
@@ -360,6 +364,8 @@ public final class RitualCircle {
         int drum = n[Instrument.DRUM.ordinal()], flute = n[Instrument.FLUTE.ordinal()];
         if (n[Instrument.RAIN_STICK.ordinal()] >= 4 && drum >= 4) {
             return "thunder"; // pau de chuva + tambor
+        } else if (n[Instrument.BOWL.ordinal()] >= 4 && n[Instrument.DIDGERIDOO.ordinal()] >= 4) {
+            return "geode"; // tigela + didgeridoo: Despertar da Geoda
         } else if (n[Instrument.BOWL.ordinal()] * 2 >= total) {
             return "calm";
         } else if (n[Instrument.RATTLE.ordinal()] * 2 >= total) {
@@ -449,6 +455,51 @@ public final class RitualCircle {
             e.setItem(new ItemStack(Mistech.TUNED_CRYSTAL.get(), e.getItem().getCount() * twice)); // Lua Azul: o dobro
         }
         return !shards.isEmpty();
+    }
+
+    /**
+     * Despertar da Geoda: cada Cristal Sintonizado jogado na fogueira desperta um Bloco de Ametista da roda,
+     * do mais perto para o mais longe, que vira Ametista Brotante. Só gasta o cristal que usou.
+     */
+    private static boolean geode(ServerLevel level, BlockPos fire) {
+        List<ItemEntity> crystals = level.getEntitiesOfClass(ItemEntity.class, new AABB(fire).inflate(0.6, 1, 0.6),
+                e -> e.getItem().is(Mistech.TUNED_CRYSTAL) && !e.entityTags().contains(ALTAR_TAG));
+        int have = crystals.stream().mapToInt(e -> e.getItem().getCount()).sum();
+        if (have == 0) {
+            return false;
+        }
+        List<BlockPos> blocks = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(fire.offset(-RADIUS, -2, -RADIUS), fire.offset(RADIUS, 3, RADIUS))) {
+            if (level.getBlockState(p).is(Blocks.AMETHYST_BLOCK)) {
+                blocks.add(p.immutable());
+            }
+        }
+        if (blocks.isEmpty()) {
+            return false;
+        }
+        blocks.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(fire)));
+        int n = Math.min(have, blocks.size());
+        for (int i = 0; i < n; i++) {
+            BlockPos p = blocks.get(i);
+            level.setBlock(p, Blocks.BUDDING_AMETHYST.defaultBlockState(), 3);
+            level.sendParticles(ParticleTypes.WITCH, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 25, 0.45, 0.45, 0.45, 0.05);
+            level.sendParticles(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5, 8, 0.2, 0.3, 0.2, 0.03);
+            level.playSound(null, p, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F);
+            level.playSound(null, p, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.2F);
+        }
+        int left = n;
+        for (ItemEntity e : crystals) {
+            int take = Math.min(left, e.getItem().getCount());
+            e.getItem().shrink(take);
+            if (e.getItem().isEmpty()) {
+                e.discard();
+            }
+            left -= take;
+            if (left == 0) {
+                break;
+            }
+        }
+        return true;
     }
 
     /** Crescimento: tudo que aceita farinha de osso em volta cresce de uma vez (duas aplicações; grama não). */

@@ -1,0 +1,6 @@
+{
+  "parent": "mistech:block/mother_stone",
+  "textures": {
+    "top": "mistech:block/mother_stone_top_active"
+  }
+}
