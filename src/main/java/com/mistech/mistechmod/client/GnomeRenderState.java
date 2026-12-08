@@ -11,4 +11,6 @@ public class GnomeRenderState extends LivingEntityRenderState {
     public boolean worker;
     /** Girando a manivela: o angulo dela, em radianos (NaN = nao esta girando). */
     public float crank = Float.NaN;
+    /** Jardineiro mexendo na terra: agachado, cavando com a pazinha. */
+    public boolean tending;
 }

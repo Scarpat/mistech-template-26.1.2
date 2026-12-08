@@ -165,6 +165,25 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
             this.hat.x += a * 0.5F;
         }
 
+        if (state.tending) {
+            // mexendo na terra: corpo abaixa e inclina para a frente, a pazinha cava num vaivém e a outra mão apoia
+            float t = state.ageInTicks;
+            float dig = Mth.sin(t * 0.55F);
+            this.face.y += 1.2F;
+            this.hat.y += 1.2F;
+            this.staffHand.y += 0.8F;
+            this.otherHand.y += 1.0F;
+            this.face.xRot += 0.35F;
+            this.hat.xRot += 0.35F;
+            this.staffHand.xRot = -1.1F + dig * 0.55F;
+            this.staffHand.z -= 1.5F;
+            this.otherHand.xRot = -0.6F;
+            this.otherHand.zRot = 0F;
+            this.hat.zRot = dig * 0.06F;
+            this.leftFoot.xRot = 0F;
+            this.rightFoot.xRot = 0F;
+        }
+
         if (state.dancing) {
             // dança: sobe e desce no ritmo, gira devagar, braços para o alto balançando e pezinhos batendo
             float t = state.ageInTicks;
