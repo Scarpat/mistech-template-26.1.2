@@ -74,6 +74,9 @@ public class HerbSpiralBlockEntity extends BlockEntity {
             return null;
         }
         Block b = bi.getBlock();
+        if (b instanceof net.minecraft.world.level.block.BambooStalkBlock) { // o item do bambu põe o caule; no chão ele nasce como broto
+            return Blocks.BAMBOO_SAPLING.defaultBlockState();
+        }
         boolean plant = b instanceof VegetationBlock || b instanceof SugarCaneBlock || b instanceof CactusBlock || b instanceof BambooSaplingBlock;
         return plant ? b.defaultBlockState() : null;
     }
@@ -105,6 +108,11 @@ public class HerbSpiralBlockEntity extends BlockEntity {
 
     public @Nullable BlockState plant(int slot) {
         return plant[slot];
+    }
+
+    /** O que desenhar: a planta, mas o broto de bambu maduro vira um talinho de bambu. */
+    public @Nullable BlockState shown(int slot) {
+        return plant[slot] != null && plant[slot].is(Blocks.BAMBOO_SAPLING) && ripe(slot) ? Blocks.BAMBOO.defaultBlockState() : plant[slot];
     }
 
     void setOriginal(BlockState state) {

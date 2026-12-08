@@ -62,7 +62,7 @@ public class HerbSpiralRenderer implements BlockEntityRenderer<HerbSpiralBlockEn
         for (int s = 0; s < HerbSpiralBlockEntity.SLOTS; s++) {
             state.herbs[s].clear();
             state.fruits[s].clear();
-            net.minecraft.world.level.block.state.BlockState plant = be.plant(s);
+            net.minecraft.world.level.block.state.BlockState plant = be.shown(s);
             if (plant != null && part < HerbSpiralBlock.CENTER) {
                 blocks.update(state.herbs[s], plant, CONTEXT);
                 state.at[s] = HerbSpiralBlock.slotPos(part, s);
