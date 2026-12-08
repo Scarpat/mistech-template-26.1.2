@@ -135,30 +135,42 @@ public class HerbSpiralBlockEntity extends BlockEntity {
     public List<ItemStack> harvest(ServerLevel level) {
         List<ItemStack> out = new ArrayList<>();
         for (int s = 0; s < SLOTS; s++) {
-            if (herb[s] < 0 || age[s] < MAX_AGE) {
-                continue;
+            List<ItemStack> got = harvestSlot(level, s, Integer.MAX_VALUE);
+            if (got != null) {
+                out.addAll(got);
             }
-            List<ItemStack> got = drops(level, s);
-            HerbCropBlock crop = Mistech.HERBS.get(herb[s]).crop().get();
-            for (ItemStack d : got) { // rebrota da raiz: a semente que iria para o chão fica nela
-                if (d.is(crop.seedItem())) {
-                    d.shrink(1);
-                    break;
-                }
-            }
-            got.removeIf(ItemStack::isEmpty);
-            out.addAll(got);
-            age[s] = 0;
-            sparkle(level, s, 4);
-        }
-        if (!out.isEmpty()) {
-            double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1, z = worldPosition.getZ() + 0.5;
-            level.sendParticles(ParticleTypes.COMPOSTER, x, y, z, 4, 0.3, 0.1, 0.3, 0);
-            level.playSound(null, worldPosition, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.8F, 1.1F);
-            level.playSound(null, worldPosition, SoundEvents.CAVE_VINES_PICK_BERRIES, SoundSource.BLOCKS, 0.6F, 1.2F);
-            markUpdated();
         }
         return out;
+    }
+
+    /**
+     * Colhe a erva do lugar {@code slot} se estiver madura e a colheita couber em {@code space} itens; senão null e
+     * nada muda (o cesto do jardineiro nunca passa do limite).
+     */
+    public @org.jspecify.annotations.Nullable List<ItemStack> harvestSlot(ServerLevel level, int slot, int space) {
+        if (herb[slot] < 0 || age[slot] < MAX_AGE) {
+            return null;
+        }
+        List<ItemStack> got = drops(level, slot);
+        HerbCropBlock crop = Mistech.HERBS.get(herb[slot]).crop().get();
+        for (ItemStack d : got) { // rebrota da raiz: a semente que iria para o chão fica nela
+            if (d.is(crop.seedItem())) {
+                d.shrink(1);
+                break;
+            }
+        }
+        got.removeIf(ItemStack::isEmpty);
+        if (got.stream().mapToInt(ItemStack::getCount).sum() > space) {
+            return null;
+        }
+        age[slot] = 0;
+        sparkle(level, slot, 4);
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1, z = worldPosition.getZ() + 0.5;
+        level.sendParticles(ParticleTypes.COMPOSTER, x, y, z, 4, 0.3, 0.1, 0.3, 0);
+        level.playSound(null, worldPosition, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.8F, 1.1F);
+        level.playSound(null, worldPosition, SoundEvents.CAVE_VINES_PICK_BERRIES, SoundSource.BLOCKS, 0.6F, 1.2F);
+        markUpdated();
+        return got;
     }
 
     /** A espiral desmontou: devolve a pedra, uma semente por erva e a colheita das maduras. */

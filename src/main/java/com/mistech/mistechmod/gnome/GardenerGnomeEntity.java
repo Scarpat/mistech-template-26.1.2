@@ -59,6 +59,8 @@ public class GardenerGnomeEntity extends GnomeEntity {
     private static final EntityDataAccessor<Boolean> TENDING = SynchedEntityData.defineId(GardenerGnomeEntity.class, EntityDataSerializers.BOOLEAN);
     private @Nullable BlockPos home;
     private final List<ItemStack> basket = new ArrayList<>();
+    /** A próxima colheita não coube no cesto: conta como cheio até esvaziar no baú. */
+    private boolean packed;
 
     public GardenerGnomeEntity(EntityType<? extends GardenerGnomeEntity> type, Level level) {
         super(type, level);
@@ -111,6 +113,10 @@ public class GardenerGnomeEntity extends GnomeEntity {
 
     private int carried() {
         return basket.stream().mapToInt(ItemStack::getCount).sum();
+    }
+
+    private boolean full() {
+        return packed || carried() >= BASKET;
     }
 
     private void stash(List<ItemStack> items) {
@@ -179,6 +185,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
         }
         basket.clear();
         basket.addAll(left);
+        packed = false;
         swing(InteractionHand.MAIN_HAND);
         level.playSound(null, at, SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.NEUTRAL, 0.7F, 1.3F);
         giggle();
@@ -227,7 +234,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
                 backToJar(server, player);
                 return InteractionResult.SUCCESS;
             }
-            player.sendOverlayMessage(carried() >= BASKET && chest(server) == null ? Component.translatable("mistech.gardener.no_chest", carried(), BASKET)
+            player.sendOverlayMessage(full() && chest(server) == null ? Component.translatable("mistech.gardener.no_chest", carried(), BASKET)
                     : Component.translatable("mistech.gardener.basket", carried(), BASKET));
             giggle();
         }
@@ -256,6 +263,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
             output.store("Home", BlockPos.CODEC, home);
         }
         output.store("Basket", ItemStack.CODEC.listOf(), List.copyOf(basket));
+        output.putBoolean("Packed", packed);
     }
 
     @Override
@@ -264,6 +272,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
         home = input.read("Home", BlockPos.CODEC).orElse(null);
         basket.clear();
         input.read("Basket", ItemStack.CODEC.listOf()).ifPresent(basket::addAll);
+        packed = input.getBooleanOr("Packed", false);
     }
 
     /**
@@ -287,6 +296,11 @@ public class GardenerGnomeEntity extends GnomeEntity {
         @Override
         public boolean canUse() {
             return gnome.home != null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true; // senão o goal só roda em ticks pares ou ímpares (conforme o id) e contas com tickCount % 10 nunca batem
         }
 
         @Override
@@ -314,13 +328,20 @@ public class GardenerGnomeEntity extends GnomeEntity {
             }
             Vec3 c = Vec3.atCenterOf(target);
             if (!working) {
-                double reach = job == Job.DEPOSIT ? 2.0 : 1.3;
-                if (gnome.distanceToSqr(c) > reach * reach) {
+                // em cima do canteiro: a altura da terra dele; baú/barril: chega do lado
+                BlockState bs = level.getBlockState(target);
+                double y = bs.is(Mistech.HERB_SPIRAL) && bs.getValue(HerbSpiralBlock.PART) < HerbSpiralBlock.CENTER
+                        ? target.getY() + HerbSpiralBlock.HEIGHTS[bs.getValue(HerbSpiralBlock.PART)] / 16.0 : target.getY();
+                double dx = gnome.getX() - c.x, dz = gnome.getZ() - c.z;
+                double reach = job == Job.DEPOSIT ? 1.6 : 0.6;
+                if (dx * dx + dz * dz > reach * reach || (job != Job.DEPOSIT && Math.abs(gnome.getY() - y) > 0.3)) {
+                    double speed = job == Job.TEND ? 0.6 : 0.85;
                     if (++stuck > 200) { // não achou caminho: tenta outra coisa
                         target = null;
                         rest = 20;
-                    } else if (gnome.tickCount % 10 == 0) {
-                        gnome.getNavigation().moveTo(c.x, target.getY() + 1, c.z, job == Job.TEND ? 0.55 : 0.85);
+                    } else if (stuck % 10 == 1 && !gnome.getNavigation().moveTo(c.x, y, c.z, speed) || gnome.getNavigation().isDone()) {
+                        // os canteiros são vizinhos e baixos: sem caminho, vai reto (sobe os degraus de 2 px sozinho)
+                        gnome.getMoveControl().setWantedPosition(c.x, y, c.z, speed);
                     }
                     return;
                 }
@@ -345,10 +366,15 @@ public class GardenerGnomeEntity extends GnomeEntity {
                 gnome.deposit(level, target);
                 lid(level, target, false);
             } else if (job == Job.HARVEST && level.getBlockEntity(target) instanceof HerbSpiralBlockEntity bed) {
-                List<ItemStack> got = bed.harvest(level);
-                if (!got.isEmpty()) {
-                    level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, got.get(0).getItem()), c.x, gnome.getY() + 0.3, c.z, 8, 0.2, 0.15, 0.2, 0.05);
-                    gnome.stash(got);
+                for (int s = 0; s < HerbSpiralBlockEntity.SLOTS; s++) { // uma erva por vez, só o que cabe no cesto
+                    List<ItemStack> got = bed.harvestSlot(level, s, BASKET - gnome.carried());
+                    if (got != null) {
+                        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, got.get(0).getItem()), c.x, gnome.getY() + 0.3, c.z, 8, 0.2, 0.15, 0.2, 0.05);
+                        gnome.stash(got);
+                    }
+                }
+                if (bed.hasRipe()) { // sobrou erva madura que não coube: hora de ir ao baú
+                    gnome.packed = true;
                 }
             }
             gnome.setTending(false);
@@ -373,7 +399,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
             if (!isSpiral(level, home)) {
                 return; // espiral desfeita: espera
             }
-            if (gnome.carried() >= BASKET) {
+            if (gnome.full()) {
                 BlockPos chest = gnome.chest(level);
                 if (chest != null) {
                     target = chest;
