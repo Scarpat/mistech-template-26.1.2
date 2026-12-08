@@ -33,7 +33,11 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
         this.hat = root.getChild("Hat");
         this.staffHand = root.getChild("Hand");
         this.otherHand = root.getChild("Hand2");
+        this.herbs = face.hasChild("garden_herbs") ? face.getChild("garden_herbs") : null;
     }
+
+    /** Raminhos saindo do cesto do jardineiro (só nele); aparecem quando o cesto tem colheita. */
+    private final @org.jspecify.annotations.Nullable ModelPart herbs;
 
     public static final ModelLayerLocation BAND_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Mistech.MODID, "band_gnome"), "main");
 
@@ -72,8 +76,14 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
         PartDefinition root = mesh.getRoot();
         PartDefinition face = root.getChild("Face");
         face.addOrReplaceChild("garden_basket", CubeListBuilder.create().texOffs(0, 40).addBox(-2.5F, -5.0F, 4.0F, 5.0F, 4.0F, 3.0F), PartPose.ZERO);
-        face.addOrReplaceChild("garden_herbs", CubeListBuilder.create().texOffs(16, 40).addBox(-2.0F, -7.0F, 4.5F, 4.0F, 2.0F, 2.0F),
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.15F, 0.0F, 0.0F));
+        // 3 raminhos finos dentro do cesto (topo em y = -5), saindo só 1 px pela boca: longe do chapéu
+        PartDefinition herbs = face.addOrReplaceChild("garden_herbs", CubeListBuilder.create(), PartPose.ZERO);
+        herbs.addOrReplaceChild("sprig_sage", CubeListBuilder.create().texOffs(16, 40).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.3F, -4.0F, 5.0F, 0.0F, 0.0F, -0.2F));
+        herbs.addOrReplaceChild("sprig_lavender", CubeListBuilder.create().texOffs(20, 40).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(0.2F, -4.0F, 5.6F, 0.15F, 0.0F, 0.05F));
+        herbs.addOrReplaceChild("sprig_chamomile", CubeListBuilder.create().texOffs(24, 40).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(1.4F, -4.0F, 5.0F, 0.0F, 0.0F, 0.25F));
         root.getChild("Hand").addOrReplaceChild("garden_trowel", CubeListBuilder.create().texOffs(0, 50).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F)
                 .texOffs(6, 50).addBox(-1.0F, -6.0F, -0.5F, 2.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(0.0F, -1.0F, -0.5F, -0.6F, 0.0F, 0.0F));
         return LayerDefinition.create(mesh, 64, 64);
@@ -163,6 +173,10 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
             this.otherHand.x += -1F + a * 1.2F;
             this.face.x += a * 0.5F;
             this.hat.x += a * 0.5F;
+        }
+
+        if (this.herbs != null) {
+            this.herbs.visible = state.basketHerbs;
         }
 
         if (state.tending) {

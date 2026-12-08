@@ -57,6 +57,7 @@ import net.minecraft.world.phys.Vec3;
 public class GardenerGnomeEntity extends GnomeEntity {
     private static final int BASKET = 32, LEASH = 5;
     private static final EntityDataAccessor<Boolean> TENDING = SynchedEntityData.defineId(GardenerGnomeEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> HARVEST = SynchedEntityData.defineId(GardenerGnomeEntity.class, EntityDataSerializers.BOOLEAN);
     private @Nullable BlockPos home;
     private final List<ItemStack> basket = new ArrayList<>();
     /** A próxima colheita não coube no cesto: conta como cheio até esvaziar no baú. */
@@ -87,6 +88,12 @@ public class GardenerGnomeEntity extends GnomeEntity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(TENDING, false);
+        builder.define(HARVEST, false);
+    }
+
+    /** Tem colheita no cesto (o modelo mostra os raminhos saindo dele). */
+    public boolean hasHarvest() {
+        return entityData.get(HARVEST);
     }
 
     /** Mexendo na terra de um canteiro (o GnomeModel agacha e cava). */
@@ -199,6 +206,9 @@ public class GardenerGnomeEntity extends GnomeEntity {
     @Override
     public void tick() {
         super.tick();
+        if (!level().isClientSide() && hasHarvest() == basket.isEmpty()) {
+            entityData.set(HARVEST, !basket.isEmpty());
+        }
         if (!(level() instanceof ServerLevel server) || home == null || tickCount % 40 != 0) {
             return;
         }
@@ -286,7 +296,9 @@ public class GardenerGnomeEntity extends GnomeEntity {
         private @Nullable BlockPos target;
         private Job job = Job.TEND;
         private boolean working;
-        private int work, stuck, rest;
+        private int work, stuck, rest, fails;
+        private double best = Double.MAX_VALUE;
+        private @Nullable Vec3 look;
 
         GardenGoal(GardenerGnomeEntity gnome) {
             this.gnome = gnome;
@@ -324,7 +336,10 @@ public class GardenerGnomeEntity extends GnomeEntity {
                     return;
                 }
                 stuck = 0;
+                fails = 0;
+                best = Double.MAX_VALUE;
                 working = false;
+                look = null;
             }
             Vec3 c = Vec3.atCenterOf(target);
             if (!working) {
@@ -335,14 +350,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
                 double dx = gnome.getX() - c.x, dz = gnome.getZ() - c.z;
                 double reach = job == Job.DEPOSIT ? 1.6 : 0.6;
                 if (dx * dx + dz * dz > reach * reach || (job != Job.DEPOSIT && Math.abs(gnome.getY() - y) > 0.3)) {
-                    double speed = job == Job.TEND ? 0.6 : 0.85;
-                    if (++stuck > 200) { // não achou caminho: tenta outra coisa
-                        target = null;
-                        rest = 20;
-                    } else if (stuck % 10 == 1 && !gnome.getNavigation().moveTo(c.x, y, c.z, speed) || gnome.getNavigation().isDone()) {
-                        // os canteiros são vizinhos e baixos: sem caminho, vai reto (sobe os degraus de 2 px sozinho)
-                        gnome.getMoveControl().setWantedPosition(c.x, y, c.z, speed);
-                    }
+                    walk(level, c.x, y, c.z, job == Job.TEND ? 0.6 : 0.85);
                     return;
                 }
                 gnome.getNavigation().stop();
@@ -351,11 +359,27 @@ public class GardenerGnomeEntity extends GnomeEntity {
                     lid(level, target, true);
                     work = 20;
                 } else {
+                    // olha para a terra de uma das ervas do canteiro, nunca para o muro
+                    BlockState here = level.getBlockState(target);
+                    if (here.is(Mistech.HERB_SPIRAL) && here.getValue(HerbSpiralBlock.PART) < HerbSpiralBlock.CENTER) {
+                        float[] p = HerbSpiralBlock.slotPos(here.getValue(HerbSpiralBlock.PART), gnome.getRandom().nextInt(HerbSpiralBlockEntity.SLOTS));
+                        look = new Vec3(target.getX() + p[0], target.getY() + p[1], target.getZ() + p[2]);
+                    }
                     gnome.setTending(true);
                     work = job == Job.HARVEST ? 25 : 40 + gnome.getRandom().nextInt(41); // mexe na terra por 2 a 4 s
                 }
             }
-            gnome.getLookControl().setLookAt(c.x, target.getY() + (job == Job.DEPOSIT ? 0.8 : 0.1), c.z);
+            if (job == Job.DEPOSIT || look == null) {
+                gnome.getLookControl().setLookAt(c.x, target.getY() + 0.8, c.z);
+            } else {
+                gnome.getLookControl().setLookAt(look.x, look.y, look.z);
+                double lx = look.x - gnome.getX(), lz = look.z - gnome.getZ();
+                if (lx * lx + lz * lz > 0.01) { // o corpo vira junto, para cavar de frente para a erva
+                    float yaw = (float) (net.minecraft.util.Mth.atan2(lz, lx) * net.minecraft.util.Mth.RAD_TO_DEG) - 90F;
+                    gnome.setYRot(yaw);
+                    gnome.yBodyRot = yaw;
+                }
+            }
             if (job != Job.DEPOSIT && work % 6 == 0) {
                 dig(level);
             }
@@ -380,6 +404,97 @@ public class GardenerGnomeEntity extends GnomeEntity {
             gnome.setTending(false);
             target = null;
             rest = job == Job.TEND ? 20 + gnome.getRandom().nextInt(40) : 10;
+        }
+
+        /**
+         * Anda pelo jardim de canteiro em canteiro, seguindo o anel (assim nunca atravessa o pilar do centro), com o
+         * MoveControl direto: a navegação do vanilla não acha caminho em cima dos canteiros baixos e fica marcando
+         * passo no lugar (era o gnomo girando no próprio eixo). Degrau alto, ele pula sozinho (MoveControl).
+         * Sem chegar mais perto em 40 ticks, dá um pulinho até o próximo ponto; na 3ª vez, desiste do alvo.
+         */
+        private void walk(ServerLevel level, double x, double y, double z, double speed) {
+            BlockPos home = gnome.home;
+            int at = ringIndex(gnome.getX(), gnome.getZ()), to = ringIndex(x, z);
+            double wx = x, wy = y, wz = z;
+            if (to < 0) { // baú: vai primeiro até o canteiro mais perto dele
+                to = nearestRing(x, z);
+            }
+            if (at == -2) { // fora do jardim: entra pelo canteiro mais perto
+                at = nearestRing(gnome.getX(), gnome.getZ());
+                int[] p = HerbSpiralBlock.place(at, 8, 8);
+                BlockPos cell = HerbSpiral.cell(home, at);
+                if (ringIndex(x, z) != -1 || at != to) {
+                    wx = cell.getX() + p[0] / 16.0;
+                    wz = cell.getZ() + p[1] / 16.0;
+                    wy = cell.getY() + HerbSpiralBlock.HEIGHTS[at] / 16.0;
+                }
+            } else if (at >= 0 && at != to) { // um canteiro por vez, pelo caminho mais curto do anel
+                int n = HerbSpiral.RING.length, step = Math.floorMod(to - at, n) <= n / 2 ? 1 : -1;
+                int next = Math.floorMod(at + step, n);
+                BlockPos cell = HerbSpiral.cell(home, next);
+                wx = cell.getX() + 0.5;
+                wz = cell.getZ() + 0.5;
+                wy = cell.getY() + HerbSpiralBlock.HEIGHTS[next] / 16.0;
+            } // em cima do centro (at == -1): vai reto e desce do pilar
+            gnome.getNavigation().stop();
+            gnome.getMoveControl().setWantedPosition(wx, wy, wz, speed);
+            double hx = wx - gnome.getX(), hz = wz - gnome.getZ();
+            if (wy - gnome.getY() > 0.5 && hx * hx + hz * hz < 1.2 && gnome.onGround()) { // degrau alto (do 1º ao último canteiro): pulinho
+                hop(level, wx, wy, wz);
+            }
+            double d = gnome.distanceToSqr(wx, wy, wz);
+            if (d < best - 0.09) {
+                best = d;
+                stuck = 0;
+            } else if (++stuck > 40) {
+                stuck = 0;
+                best = Double.MAX_VALUE;
+                if (++fails >= 3) { // não tem jeito: troca de alvo
+                    target = null;
+                    rest = 20;
+                    return;
+                }
+                hop(level, wx, wy, wz);
+            }
+        }
+
+        /** Pulinho de gnomo em arco até o ponto. */
+        private void hop(ServerLevel level, double x, double y, double z) {
+            Vec3 d = new Vec3(x - gnome.getX(), 0, z - gnome.getZ());
+            double len = Math.max(0.1, d.length());
+            double up = 0.42 + Math.max(0, y - gnome.getY()) * 0.15;
+            gnome.setDeltaMovement(d.x / len * Math.min(0.35, len * 0.3), up, d.z / len * Math.min(0.35, len * 0.3));
+            gnome.needsSync = true;
+            level.sendParticles(ParticleTypes.POOF, gnome.getX(), gnome.getY() + 0.1, gnome.getZ(), 3, 0.15, 0.05, 0.15, 0.01);
+            gnome.giggle();
+        }
+
+        /** Em que canteiro do anel está o ponto (0..7); -1 = centro; -2 = fora do jardim. */
+        private int ringIndex(double x, double z) {
+            int dx = (int) Math.floor(x) - gnome.home.getX(), dz = (int) Math.floor(z) - gnome.home.getZ();
+            if (Math.abs(dx) > 1 || Math.abs(dz) > 1) {
+                return -2;
+            }
+            for (int i = 0; i < HerbSpiral.RING.length; i++) {
+                if (HerbSpiral.RING[i][0] == dx && HerbSpiral.RING[i][1] == dz) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        private int nearestRing(double x, double z) {
+            int best = 0;
+            double bd = Double.MAX_VALUE;
+            for (int i = 0; i < HerbSpiral.RING.length; i++) {
+                BlockPos c = HerbSpiral.cell(gnome.home, i);
+                double d = Math.pow(c.getX() + 0.5 - x, 2) + Math.pow(c.getZ() + 0.5 - z, 2);
+                if (d < bd) {
+                    bd = d;
+                    best = i;
+                }
+            }
+            return best;
         }
 
         /** Uma pazada: terra voando do canteiro, braço descendo e, às vezes, o barulhinho. */

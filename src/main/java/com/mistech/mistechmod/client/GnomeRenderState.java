@@ -13,4 +13,6 @@ public class GnomeRenderState extends LivingEntityRenderState {
     public float crank = Float.NaN;
     /** Jardineiro mexendo na terra: agachado, cavando com a pazinha. */
     public boolean tending;
+    /** Jardineiro com colheita no cesto: os raminhos aparecem saindo dele. */
+    public boolean basketHerbs;
 }

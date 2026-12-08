@@ -44,6 +44,7 @@ public class GnomeRenderer extends MobRenderer<GnomeEntity, GnomeRenderState, Gn
         state.attackAnim = entity.getAttackAnim(partialTicks);
         state.dancing = entity.isDancing();
         state.tending = entity instanceof com.mistech.mistechmod.gnome.GardenerGnomeEntity g && g.isTending();
+        state.basketHerbs = entity instanceof com.mistech.mistechmod.gnome.GardenerGnomeEntity g2 && g2.hasHarvest();
         state.worker = entity instanceof com.mistech.mistechmod.gnome.BandGnomeEntity || entity instanceof com.mistech.mistechmod.gnome.GardenerGnomeEntity; // sem cajado: as mãos são dos instrumentos
     }
 
