@@ -380,7 +380,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
                     gnome.yBodyRot = yaw;
                 }
             }
-            if (job != Job.DEPOSIT && work % 6 == 0) {
+            if (job != Job.DEPOSIT && work % 12 == 0) { // mesmo ritmo da pazinha no GnomeModel
                 dig(level);
             }
             if (--work > 0) {

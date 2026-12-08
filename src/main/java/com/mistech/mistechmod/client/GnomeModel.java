@@ -34,10 +34,13 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
         this.staffHand = root.getChild("Hand");
         this.otherHand = root.getChild("Hand2");
         this.herbs = face.hasChild("garden_herbs") ? face.getChild("garden_herbs") : null;
+        this.trowel = staffHand.hasChild("garden_trowel") ? staffHand.getChild("garden_trowel") : null;
     }
 
     /** Raminhos saindo do cesto do jardineiro (só nele); aparecem quando o cesto tem colheita. */
     private final @org.jspecify.annotations.Nullable ModelPart herbs;
+    /** A pazinha do jardineiro; cavando, vira com a lâmina para baixo. */
+    private final @org.jspecify.annotations.Nullable ModelPart trowel;
 
     public static final ModelLayerLocation BAND_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Mistech.MODID, "band_gnome"), "main");
 
@@ -183,12 +186,19 @@ public class GnomeModel extends EntityModel<GnomeRenderState> {
             // mexendo na terra: corpo abaixa e inclina para a frente, a pazinha cava num vaivém e a outra mão apoia
             // o corpo todo inclina junto (girando o root em volta do chão, y = 24), assim o chapéu não sai da cabeça
             float t = state.ageInTicks;
-            float dig = Mth.sin(t * 0.55F);
+            // uma pazada a cada 12 ticks, no ritmo das partículas de terra do servidor (GardenGoal.dig)
+            float dig = Mth.sin(t * Mth.TWO_PI / 12F);
             float lean = 0.4F;
             this.root().xRot = lean;
             this.root().y += 24F * (1F - Mth.cos(lean));
             this.root().z -= 24F * Mth.sin(lean);
-            this.staffHand.xRot = -0.9F + dig * 0.6F;
+            // estocada: a mão desce e vai à frente enterrando a lâmina, depois puxa de volta
+            float stab = Math.max(0F, dig);
+            this.staffHand.xRot = -0.35F - stab * 0.45F;
+            this.staffHand.y += stab * 1.2F;
+            if (this.trowel != null) {
+                this.trowel.xRot = 2.6F + stab * 0.25F; // lâmina para baixo e para a frente
+            }
             this.otherHand.xRot = -0.5F;
             this.otherHand.zRot = 0F;
             this.hat.zRot = 0F;
