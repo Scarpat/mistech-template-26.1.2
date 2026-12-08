@@ -82,7 +82,11 @@ public final class GuideProgress {
 
     private static boolean depsDone(GuideBook book, GuideBook.Entry entry) {
         for (String dep : entry.deps()) {
-            if (book.entry(dep) != null && !done.contains(dep)) {
+            if (done.contains(dep)) {
+                continue;
+            }
+            // dependência deste livro ou do outro (os dois dividem o mesmo progresso); id que não existe é ignorado
+            if (book.entry(dep) != null || GuideBook.find(dep) != null) {
                 return false;
             }
         }

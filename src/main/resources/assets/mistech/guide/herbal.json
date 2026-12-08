@@ -103,13 +103,7 @@
       "icon": "mistech:drying_rack",
       "name": "guide.mistech.herbal.cat.drying",
       "description": "guide.mistech.herbal.cat.drying.desc",
-      "links": [
-        {
-          "id": "wild",
-          "x": 0.0,
-          "y": 0.0
-        }
-      ],
+      "links": [],
       "entries": [
         {
           "id": "drying_rack",
@@ -260,13 +254,7 @@
       "icon": "mistech:kettle",
       "name": "guide.mistech.herbal.cat.brews",
       "description": "guide.mistech.herbal.cat.brews.desc",
-      "links": [
-        {
-          "id": "ground",
-          "x": 0.0,
-          "y": 0.6
-        }
-      ],
+      "links": [],
       "entries": [
         {
           "id": "incense",
@@ -483,13 +471,7 @@
       "icon": "mistech:joint",
       "name": "guide.mistech.herbal.cat.smoke",
       "description": "guide.mistech.herbal.cat.smoke.desc",
-      "links": [
-        {
-          "id": "ground",
-          "x": 0.0,
-          "y": 0.0
-        }
-      ],
+      "links": [],
       "entries": [
         {
           "id": "rolling_mat",
@@ -616,13 +598,7 @@
       "icon": "mistech:pendulum",
       "name": "guide.mistech.herbal.cat.vision",
       "description": "guide.mistech.herbal.cat.vision.desc",
-      "links": [
-        {
-          "id": "effects",
-          "x": 0.0,
-          "y": 0.0
-        }
-      ],
+      "links": [],
       "entries": [
         {
           "id": "vision",
@@ -644,29 +620,6 @@
           ]
         },
         {
-          "id": "gnomes",
-          "icon": "mistech:gnome_spawn_egg",
-          "name": "guide.mistech.herbal.entry.gnomes",
-          "deps": [
-            "vision"
-          ],
-          "task": {
-            "type": "read"
-          },
-          "x": 3.2,
-          "y": 0.0,
-          "pages": [
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.gnomes.1"
-            },
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.gnomes.2"
-            }
-          ]
-        },
-        {
           "id": "pendulum",
           "icon": "mistech:pendulum",
           "name": "guide.mistech.herbal.entry.pendulum",
@@ -680,7 +633,7 @@
             ]
           },
           "x": 3.2,
-          "y": 1.0,
+          "y": 0.0,
           "pages": [
             {
               "type": "crafting",
@@ -716,7 +669,7 @@
             "type": "read"
           },
           "x": 4.8,
-          "y": 0.5,
+          "y": 0.0,
           "pages": [
             {
               "type": "text",
@@ -732,14 +685,201 @@
       "icon": "mistech:gnome_hat",
       "name": "guide.mistech.herbal.cat.vibes",
       "description": "guide.mistech.herbal.cat.vibes.desc",
-      "links": [
+      "links": [],
+      "entries": [
+        {
+          "id": "firefly_jar",
+          "icon": "mistech:firefly_jar",
+          "name": "guide.mistech.herbal.entry.firefly_jar",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:firefly_jar"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.firefly_jar.1"
+            }
+          ]
+        },
+        {
+          "id": "wind_chimes",
+          "icon": "mistech:wind_chimes",
+          "name": "guide.mistech.herbal.entry.wind_chimes",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:wind_chimes"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:oak_slab",
+                "minecraft:oak_slab",
+                "minecraft:oak_slab",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "",
+                "minecraft:amethyst_shard"
+              ],
+              "result": "mistech:wind_chimes",
+              "text": "guide.mistech.herbal.wind_chimes.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.wind_chimes.1"
+            }
+          ]
+        },
+        {
+          "id": "dreamcatcher",
+          "icon": "mistech:dreamcatcher",
+          "name": "guide.mistech.herbal.entry.dreamcatcher",
+          "deps": [
+            "gnomes"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:dreamcatcher"
+            ]
+          },
+          "x": 1.6,
+          "y": 2.4,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:stick",
+                "minecraft:string",
+                "minecraft:stick",
+                "minecraft:string",
+                "minecraft:amethyst_shard",
+                "minecraft:string",
+                "minecraft:feather",
+                "",
+                "minecraft:feather"
+              ],
+              "result": "mistech:dreamcatcher",
+              "text": "guide.mistech.herbal.dreamcatcher.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.dreamcatcher.1"
+            }
+          ]
+        },
+        {
+          "id": "good_vibes",
+          "icon": "mistech:pendulum",
+          "name": "guide.mistech.herbal.entry.good_vibes",
+          "deps": [
+            "firefly_jar",
+            "wind_chimes",
+            "dreamcatcher"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 3.2,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.good_vibes.1"
+            }
+          ]
+        },
+        {
+          "id": "fairy_ring",
+          "icon": "minecraft:red_mushroom",
+          "name": "guide.mistech.herbal.entry.fairy_ring",
+          "deps": [
+            "good_vibes"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 4.8,
+          "y": 1.2,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.fairy_ring.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.fairy_ring.2"
+            }
+          ]
+        },
+        {
+          "id": "herb_dye",
+          "icon": "mistech:ground_lavender",
+          "name": "guide.mistech.herbal.entry.herb_dye",
+          "deps": [
+            "gnome_clothes"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 3.6,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.herb_dye.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gnomes",
+      "icon": "mistech:gnome_spawn_egg",
+      "name": "guide.mistech.herbal.cat.gnomes",
+      "description": "guide.mistech.herbal.cat.gnomes.desc",
+      "links": [],
+      "entries": [
         {
           "id": "gnomes",
-          "x": 0.0,
-          "y": 0.0
-        }
-      ],
-      "entries": [
+          "icon": "mistech:gnome_spawn_egg",
+          "name": "guide.mistech.herbal.entry.gnomes",
+          "deps": [
+            "vision"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnomes.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.herbal.gnomes.2"
+            }
+          ]
+        },
         {
           "id": "gnome_clothes",
           "icon": "mistech:gnome_hat",
@@ -755,8 +895,8 @@
               "mistech:gnome_boots"
             ]
           },
-          "x": 1.6,
-          "y": 0.0,
+          "x": 3.2,
+          "y": -1.2,
           "pages": [
             {
               "type": "crafting",
@@ -817,11 +957,306 @@
           ]
         },
         {
-          "id": "herb_dye",
-          "icon": "mistech:ground_lavender",
-          "name": "guide.mistech.herbal.entry.herb_dye",
+          "id": "glass_jar",
+          "icon": "mistech:glass_jar",
+          "name": "guide.mistech.runes.entry.glass_jar",
           "deps": [
-            "gnome_clothes"
+            "gnomes",
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:glass_jar"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "#minecraft:wooden_slabs",
+                "",
+                "",
+                "minecraft:glass",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:glass_jar",
+              "text": "guide.mistech.runes.glass_jar.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.glass_jar.1"
+            }
+          ]
+        },
+        {
+          "id": "bottled_gnome",
+          "icon": "mistech:bottled_gnome",
+          "name": "guide.mistech.runes.entry.bottled_gnome",
+          "deps": [
+            "glass_jar"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:bottled_gnome"
+            ]
+          },
+          "x": 4.8,
+          "y": 0.6,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.bottled_gnome.1"
+            }
+          ]
+        },
+        {
+          "id": "grinder",
+          "icon": "mistech:grinder",
+          "name": "guide.mistech.runes.entry.grinder",
+          "deps": [
+            "bottled_lightning",
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:grinder"
+            ]
+          },
+          "x": 4.8,
+          "y": -0.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "mistech:bottled_lightning",
+                "mistech:mortar",
+                "mistech:rune_paper",
+                "minecraft:stone_bricks",
+                "minecraft:stone_bricks",
+                "minecraft:stone_bricks"
+              ],
+              "result": "mistech:grinder",
+              "text": "guide.mistech.runes.grinder.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.grinder.1"
+            }
+          ]
+        },
+        {
+          "id": "mystic_cauldron",
+          "icon": "mistech:mystic_cauldron",
+          "name": "guide.mistech.runes.entry.mystic_cauldron",
+          "deps": [
+            "bottled_lightning",
+            "rune_paper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:mystic_cauldron"
+            ]
+          },
+          "x": 4.8,
+          "y": 1.8,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:tuned_crystal",
+                "",
+                "mistech:bottled_lightning",
+                "minecraft:cauldron",
+                "mistech:rune_paper",
+                "minecraft:brick",
+                "minecraft:brick",
+                "minecraft:brick"
+              ],
+              "result": "mistech:mystic_cauldron",
+              "text": "guide.mistech.runes.mystic_cauldron.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.mystic_cauldron.1"
+            }
+          ]
+        },
+        {
+          "id": "gnome_mill",
+          "icon": "mistech:grinder",
+          "name": "guide.mistech.runes.entry.gnome_mill",
+          "deps": [
+            "grinder",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": -0.6,
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:grinder",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_mill.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_mill.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_mill.2"
+            }
+          ],
+          "size": "big"
+        },
+        {
+          "id": "gnome_tobacconist",
+          "icon": "mistech:rolling_mat",
+          "name": "guide.mistech.runes.entry.gnome_tobacconist",
+          "deps": [
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 0.6,
+          "size": "big",
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:rolling_mat",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_tobacconist.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_tobacconist.1"
+            }
+          ]
+        },
+        {
+          "id": "gnome_bar",
+          "icon": "mistech:mystic_cauldron",
+          "name": "guide.mistech.runes.entry.gnome_bar",
+          "deps": [
+            "mystic_cauldron",
+            "bottled_gnome"
+          ],
+          "task": {
+            "type": "read"
+          },
+          "x": 6.4,
+          "y": 1.8,
+          "pages": [
+            {
+              "type": "multiblock",
+              "pattern": [
+                "0M0",
+                "HTH"
+              ],
+              "key": {
+                "M": "mistech:mystic_cauldron",
+                "H": "minecraft:chest",
+                "T": "minecraft:crafting_table"
+              },
+              "text": "guide.mistech.runes.gnome_bar.build"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.gnome_bar.1"
+            }
+          ],
+          "size": "big"
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "icon": "mistech:mother_stone",
+      "name": "guide.mistech.herbal.cat.garden",
+      "description": "guide.mistech.herbal.cat.garden.desc",
+      "links": [],
+      "entries": [
+        {
+          "id": "herb_spiral",
+          "icon": "mistech:mother_stone",
+          "name": "guide.mistech.runes.entry.herb_spiral",
+          "deps": [
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:mother_stone"
+            ]
+          },
+          "x": 1.6,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "mistech:lavender_flower",
+                "",
+                "mistech:sage_leaf",
+                "mistech:tuned_crystal",
+                "mistech:rosemary_sprig",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone"
+              ],
+              "result": "mistech:mother_stone",
+              "text": "guide.mistech.runes.herb_spiral.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.herb_spiral.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.herb_spiral.2"
+            }
+          ]
+        },
+        {
+          "id": "spiral_harvest",
+          "icon": "mistech:sage_leaf",
+          "name": "guide.mistech.runes.entry.spiral_harvest",
+          "deps": [
+            "herb_spiral"
           ],
           "task": {
             "type": "read"
@@ -831,149 +1266,31 @@
           "pages": [
             {
               "type": "text",
-              "text": "guide.mistech.herbal.herb_dye.1"
+              "text": "guide.mistech.runes.spiral_harvest.1"
             }
           ]
         },
         {
-          "id": "firefly_jar",
-          "icon": "mistech:firefly_jar",
-          "name": "guide.mistech.herbal.entry.firefly_jar",
+          "id": "gardener_gnome",
+          "icon": "mistech:bottled_gnome",
+          "name": "guide.mistech.runes.entry.gardener_gnome",
           "deps": [
-            "gnomes"
-          ],
-          "task": {
-            "type": "item",
-            "items": [
-              "mistech:firefly_jar"
-            ]
-          },
-          "x": 1.6,
-          "y": 1.2,
-          "pages": [
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.firefly_jar.1"
-            }
-          ]
-        },
-        {
-          "id": "wind_chimes",
-          "icon": "mistech:wind_chimes",
-          "name": "guide.mistech.herbal.entry.wind_chimes",
-          "deps": [
-            "gnomes"
-          ],
-          "task": {
-            "type": "item",
-            "items": [
-              "mistech:wind_chimes"
-            ]
-          },
-          "x": 1.6,
-          "y": 2.4,
-          "pages": [
-            {
-              "type": "crafting",
-              "grid": [
-                "minecraft:oak_slab",
-                "minecraft:oak_slab",
-                "minecraft:oak_slab",
-                "minecraft:string",
-                "minecraft:amethyst_shard",
-                "minecraft:string",
-                "minecraft:amethyst_shard",
-                "",
-                "minecraft:amethyst_shard"
-              ],
-              "result": "mistech:wind_chimes",
-              "text": "guide.mistech.herbal.wind_chimes.recipe"
-            },
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.wind_chimes.1"
-            }
-          ]
-        },
-        {
-          "id": "dreamcatcher",
-          "icon": "mistech:dreamcatcher",
-          "name": "guide.mistech.herbal.entry.dreamcatcher",
-          "deps": [
-            "gnomes"
-          ],
-          "task": {
-            "type": "item",
-            "items": [
-              "mistech:dreamcatcher"
-            ]
-          },
-          "x": 1.6,
-          "y": 3.6,
-          "pages": [
-            {
-              "type": "crafting",
-              "grid": [
-                "minecraft:stick",
-                "minecraft:string",
-                "minecraft:stick",
-                "minecraft:string",
-                "minecraft:amethyst_shard",
-                "minecraft:string",
-                "minecraft:feather",
-                "",
-                "minecraft:feather"
-              ],
-              "result": "mistech:dreamcatcher",
-              "text": "guide.mistech.herbal.dreamcatcher.recipe"
-            },
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.dreamcatcher.1"
-            }
-          ]
-        },
-        {
-          "id": "good_vibes",
-          "icon": "mistech:pendulum",
-          "name": "guide.mistech.herbal.entry.good_vibes",
-          "deps": [
-            "firefly_jar",
-            "wind_chimes",
-            "dreamcatcher"
+            "herb_spiral",
+            "bottled_gnome"
           ],
           "task": {
             "type": "read"
           },
           "x": 3.2,
-          "y": 2.4,
+          "y": 1.2,
           "pages": [
             {
               "type": "text",
-              "text": "guide.mistech.herbal.good_vibes.1"
-            }
-          ]
-        },
-        {
-          "id": "fairy_ring",
-          "icon": "minecraft:red_mushroom",
-          "name": "guide.mistech.herbal.entry.fairy_ring",
-          "deps": [
-            "good_vibes"
-          ],
-          "task": {
-            "type": "read"
-          },
-          "x": 4.8,
-          "y": 2.4,
-          "pages": [
-            {
-              "type": "text",
-              "text": "guide.mistech.herbal.fairy_ring.1"
+              "text": "guide.mistech.runes.gardener_gnome.1"
             },
             {
               "type": "text",
-              "text": "guide.mistech.herbal.fairy_ring.2"
+              "text": "guide.mistech.runes.gardener_gnome.2"
             }
           ]
         }

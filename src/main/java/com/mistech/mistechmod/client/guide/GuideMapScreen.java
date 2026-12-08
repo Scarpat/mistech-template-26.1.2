@@ -1201,10 +1201,16 @@ public class GuideMapScreen extends Screen {
             }
         }
         List<GuideBook.Entry> missing = new ArrayList<>();
+        List<GuideBook.Entry> otherBook = new ArrayList<>();
         for (String dep : e.deps()) {
             GuideBook.Entry d = book.entry(dep);
             if (d != null && !GuideProgress.isDone(dep)) {
                 missing.add(d);
+            } else if (d == null && !GuideProgress.isDone(dep)) {
+                GuideBook.Entry far = GuideBook.find(dep);
+                if (far != null) {
+                    otherBook.add(far);
+                }
             }
         }
         if (!missing.isEmpty() && st != GuideProgress.State.DONE) {
@@ -1220,6 +1226,21 @@ public class GuideMapScreen extends Screen {
                             .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY));
                 }
                 lines.add(line);
+            }
+        }
+        if (!otherBook.isEmpty() && st != GuideProgress.State.DONE) {
+            if (missing.isEmpty()) {
+                lines.add(Component.translatable("guide.mistech.map.requires").withStyle(ChatFormatting.GRAY));
+            }
+            for (GuideBook.Entry d : otherBook) {
+                String other = GuideBook.bookOf(d.id());
+                GuideBook ob = GuideBook.get(other);
+                boolean depVisible = GuideProgress.state(ob, d) != GuideProgress.State.LOCKED;
+                MutableComponent name = depVisible ? Component.translatable(d.name()) : Component.translatable("guide.mistech.map.hidden");
+                lines.add(Component.literal(" ✘ ").withStyle(ChatFormatting.RED).append(name.withStyle(ChatFormatting.WHITE))
+                        .append(Component.literal(" (").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.translatable(ob.title).withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY)));
             }
         }
         return lines;

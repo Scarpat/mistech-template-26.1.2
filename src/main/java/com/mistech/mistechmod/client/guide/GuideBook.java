@@ -182,7 +182,8 @@ public final class GuideBook {
         for (Entry entry : byId.values()) {
             for (String dep : entry.deps()) {
                 if (!byId.containsKey(dep)) {
-                    Mistech.LOGGER.warn("Grimório: a entrada {} depende de {}, que não existe", entry.id(), dep);
+                    // pode estar no outro livro (ex.: o Jardim Vivo do Diário pede o Cristal Sintonizado do Grimório)
+                    Mistech.LOGGER.debug("Grimório: a entrada {} depende de {}, de outro livro", entry.id(), dep);
                 }
                 dependents.computeIfAbsent(dep, k -> new ArrayList<>()).add(entry.id());
             }
@@ -225,6 +226,27 @@ public final class GuideBook {
     /** A entrada com esse id, ou null. */
     public Entry entry(String id) {
         return byId.get(id);
+    }
+
+    /** A entrada com esse id em qualquer livro do mod (dependências entre livros), ou null. */
+    public static Entry find(String id) {
+        for (String b : BOOKS) {
+            Entry e = get(b).entry(id);
+            if (e != null) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    /** Id do livro que tem essa entrada, ou null. */
+    public static String bookOf(String id) {
+        for (String b : BOOKS) {
+            if (get(b).entry(id) != null) {
+                return b;
+            }
+        }
+        return null;
     }
 
     public Iterable<Entry> allEntries() {
