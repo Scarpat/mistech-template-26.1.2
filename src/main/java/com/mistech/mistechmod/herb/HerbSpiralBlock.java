@@ -126,9 +126,8 @@ public class HerbSpiralBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof HerbSpiralBlockEntity bed)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
-        int herb = HerbSpiralBlockEntity.herbOfSeed(stack);
-        if (herb >= 0) {
-            if (!level.isClientSide() && bed.plant(herb)) {
+        if (HerbSpiralBlockEntity.plantOf(stack) != null) {
+            if (!level.isClientSide() && bed.plant(stack)) {
                 stack.consume(1, player);
             }
             return InteractionResult.SUCCESS;
@@ -142,7 +141,7 @@ public class HerbSpiralBlock extends BaseEntityBlock {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    /** Canteiro: colhe tudo o que estiver maduro (e rebrota). Centro: diz que a espiral está viva. */
+    /** Canteiro: colhe tudo o que estiver maduro (e rebrota); com shift, arranca tudo. Centro: diz que a espiral está viva. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.getValue(PART) == CENTER) {
@@ -151,7 +150,18 @@ public class HerbSpiralBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (!(level.getBlockEntity(pos) instanceof HerbSpiralBlockEntity bed) || !bed.hasRipe()) {
+        if (!(level.getBlockEntity(pos) instanceof HerbSpiralBlockEntity bed)) {
+            return InteractionResult.PASS;
+        }
+        if (player.isShiftKeyDown()) { // arranca tudo para plantar outra coisa
+            if (level instanceof ServerLevel server) {
+                for (ItemStack s : bed.uproot(server)) {
+                    Block.popResource(level, pos.above(), s);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (!bed.hasRipe()) {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server) {
