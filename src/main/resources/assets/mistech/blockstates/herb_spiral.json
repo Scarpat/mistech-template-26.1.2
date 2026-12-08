@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "part=0,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_0_cobblestone"
+    },
+    "part=1,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_1_cobblestone"
+    },
+    "part=2,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_2_cobblestone"
+    },
+    "part=3,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_3_cobblestone"
+    },
+    "part=4,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_4_cobblestone"
+    },
+    "part=5,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_5_cobblestone"
+    },
+    "part=6,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_6_cobblestone"
+    },
+    "part=7,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_7_cobblestone"
+    },
+    "part=8,stone=cobblestone": {
+      "model": "mistech:block/herb_spiral_8_cobblestone"
+    },
+    "part=0,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_0_mossy_cobblestone"
+    },
+    "part=1,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_1_mossy_cobblestone"
+    },
+    "part=2,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_2_mossy_cobblestone"
+    },
+    "part=3,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_3_mossy_cobblestone"
+    },
+    "part=4,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_4_mossy_cobblestone"
+    },
+    "part=5,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_5_mossy_cobblestone"
+    },
+    "part=6,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_6_mossy_cobblestone"
+    },
+    "part=7,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_7_mossy_cobblestone"
+    },
+    "part=8,stone=mossy_cobblestone": {
+      "model": "mistech:block/herb_spiral_8_mossy_cobblestone"
+    },
+    "part=0,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_0_stone_bricks"
+    },
+    "part=1,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_1_stone_bricks"
+    },
+    "part=2,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_2_stone_bricks"
+    },
+    "part=3,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_3_stone_bricks"
+    },
+    "part=4,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_4_stone_bricks"
+    },
+    "part=5,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_5_stone_bricks"
+    },
+    "part=6,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_6_stone_bricks"
+    },
+    "part=7,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_7_stone_bricks"
+    },
+    "part=8,stone=stone_bricks": {
+      "model": "mistech:block/herb_spiral_8_stone_bricks"
+    },
+    "part=0,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_0_mossy_stone_bricks"
+    },
+    "part=1,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_1_mossy_stone_bricks"
+    },
+    "part=2,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_2_mossy_stone_bricks"
+    },
+    "part=3,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_3_mossy_stone_bricks"
+    },
+    "part=4,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_4_mossy_stone_bricks"
+    },
+    "part=5,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_5_mossy_stone_bricks"
+    },
+    "part=6,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_6_mossy_stone_bricks"
+    },
+    "part=7,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_7_mossy_stone_bricks"
+    },
+    "part=8,stone=mossy_stone_bricks": {
+      "model": "mistech:block/herb_spiral_8_mossy_stone_bricks"
+    },
+    "part=0,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_0_cracked_stone_bricks"
+    },
+    "part=1,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_1_cracked_stone_bricks"
+    },
+    "part=2,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_2_cracked_stone_bricks"
+    },
+    "part=3,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_3_cracked_stone_bricks"
+    },
+    "part=4,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_4_cracked_stone_bricks"
+    },
+    "part=5,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_5_cracked_stone_bricks"
+    },
+    "part=6,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_6_cracked_stone_bricks"
+    },
+    "part=7,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_7_cracked_stone_bricks"
+    },
+    "part=8,stone=cracked_stone_bricks": {
+      "model": "mistech:block/herb_spiral_8_cracked_stone_bricks"
+    }
+  }
+}

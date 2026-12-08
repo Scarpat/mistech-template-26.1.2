@@ -8,7 +8,8 @@ import org.jspecify.annotations.Nullable;
 
 import com.mistech.mistechmod.Mistech;
 import com.mistech.mistechmod.herb.HerbSpiral;
-import com.mistech.mistechmod.herb.MotherStoneBlock;
+import com.mistech.mistechmod.herb.HerbSpiralBlock;
+import com.mistech.mistechmod.herb.HerbSpiralBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,8 +38,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Gnomo Jardineiro: sai do Gnomo Engarrafado usado na Pedra-Mãe e mora na Espiral de Ervas. Sempre visível.
- * Anda até cada erva madura, colhe (ela rebrota) e guarda no cesto das costas; com o cesto cheio, ou sem mais nada
+ * Gnomo Jardineiro: sai do Gnomo Engarrafado usado no centro da Espiral de Ervas e mora nela. Sempre visível.
+ * Anda até cada canteiro com erva madura, colhe (ela rebrota) e guarda no cesto das costas; com o cesto cheio, ou sem mais nada
  * para colher, leva tudo para um baú ou barril encostado na espiral (sem baú, deixa ao lado da pedra).
  * Shift + mão vazia: volta para o pote (Gnomo Engarrafado), devolvendo o cesto.
  */
@@ -51,9 +52,9 @@ public class GardenerGnomeEntity extends GnomeEntity {
         super(type, level);
     }
 
-    /** Solta um jardineiro ao lado da Pedra-Mãe. */
+    /** Solta um jardineiro em cima do centro da espiral. */
     public static void release(ServerLevel level, BlockPos stone) {
-        GardenerGnomeEntity g = Mistech.GARDENER_GNOME.get().spawn(level, stone.above(), EntitySpawnReason.TRIGGERED);
+        GardenerGnomeEntity g = Mistech.GARDENER_GNOME.get().spawn(level, HerbSpiral.cell(stone, 0).above(), EntitySpawnReason.TRIGGERED); // no canteiro mais baixo: o pilar do centro é alto
         if (g != null) {
             g.home = stone.immutable();
             g.setPersistenceRequired();
@@ -135,13 +136,18 @@ public class GardenerGnomeEntity extends GnomeEntity {
         if (!(level() instanceof ServerLevel server) || home == null || tickCount % 40 != 0) {
             return;
         }
-        if (!server.getBlockState(home).is(Mistech.MOTHER_STONE)) { // a pedra sumiu: volta para o pote
+        if (!isSpiral(server, home)) { // a espiral foi desfeita: volta para o pote
             backToJar(server, null);
         } else if (distanceToSqr(Vec3.atCenterOf(home)) > LEASH * LEASH) {
             getNavigation().stop();
-            snapTo(home.getX() + 0.5, home.getY() + 1, home.getZ() + 0.5, getYRot(), getXRot());
+            snapTo(home.getX() + 1.5, home.getY() + 1, home.getZ() + 1.5, getYRot(), getXRot());
             poof(server);
         }
+    }
+
+    private static boolean isSpiral(ServerLevel level, BlockPos home) {
+        var s = level.getBlockState(home);
+        return s.is(Mistech.HERB_SPIRAL) && s.getValue(HerbSpiralBlock.PART) == HerbSpiralBlock.CENTER;
     }
 
     private void backToJar(ServerLevel server, @Nullable Player player) {
@@ -256,7 +262,7 @@ public class GardenerGnomeEntity extends GnomeEntity {
                 BlockPos[] at = {target};
                 gnome.unload(level, gnome.chest(level, at), target);
             } else {
-                List<ItemStack> got = HerbSpiral.harvest(level, target);
+                List<ItemStack> got = level.getBlockEntity(target) instanceof HerbSpiralBlockEntity bed ? bed.harvest(level) : List.of();
                 if (!got.isEmpty()) {
                     gnome.swing(InteractionHand.MAIN_HAND);
                     gnome.stash(got);
@@ -269,13 +275,12 @@ public class GardenerGnomeEntity extends GnomeEntity {
 
         private void pick(ServerLevel level) {
             BlockPos home = gnome.home;
-            if (!level.getBlockState(home).is(Mistech.MOTHER_STONE) || !level.getBlockState(home).getValue(MotherStoneBlock.ACTIVE)) {
+            if (!isSpiral(level, home)) {
                 return; // espiral desfeita: espera
             }
-            List<BlockPos> ripe = gnome.carried() >= BASKET ? List.of() : HerbSpiral.ripe(level, home);
+            List<BlockPos> ripe = gnome.carried() >= BASKET ? List.of() : HerbSpiral.ripe(level, home, gnome.blockPosition());
             if (!ripe.isEmpty()) {
-                BlockPos me = gnome.blockPosition();
-                target = ripe.stream().min(java.util.Comparator.comparingDouble(p -> p.distSqr(me))).orElse(null);
+                target = ripe.get(0);
                 unloading = false;
             } else if (gnome.carried() > 0) {
                 BlockPos[] at = {home};

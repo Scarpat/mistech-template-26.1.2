@@ -279,11 +279,18 @@ public class Mistech {
             com.mistech.mistechmod.jar.BottledGnomeBlock::new, p -> p.strength(0.3F).sound(SoundType.GLASS).noOcclusion());
     public static final DeferredItem<BlockItem> BOTTLED_GNOME_ITEM = ITEMS.registerSimpleBlockItem(BOTTLED_GNOME);
 
-    // ----- Espiral de Ervas: a Pedra-Mãe acelera e faz rebrotar as ervas em volta; com Gnomo Engarrafado, o Gnomo Jardineiro colhe
+    // ----- Espiral de Ervas: Pedra-Mãe + 8 pedras em volta viram canteiros em escadinha; com Gnomo Engarrafado, o Gnomo Jardineiro colhe
     public static final DeferredBlock<com.mistech.mistechmod.herb.MotherStoneBlock> MOTHER_STONE = BLOCKS.registerBlock("mother_stone",
             com.mistech.mistechmod.herb.MotherStoneBlock::new, p -> p.mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE)
                     .noOcclusion().requiresCorrectToolForDrops().lightLevel(s -> s.getValue(com.mistech.mistechmod.herb.MotherStoneBlock.ACTIVE) ? 4 : 0));
     public static final DeferredItem<BlockItem> MOTHER_STONE_ITEM = ITEMS.registerSimpleBlockItem(MOTHER_STONE);
+    /** A espiral montada (3x3, sem item): canteiros em escadinha em volta do pilar da Pedra-Mãe. */
+    public static final DeferredBlock<com.mistech.mistechmod.herb.HerbSpiralBlock> HERB_SPIRAL = BLOCKS.registerBlock("herb_spiral",
+            com.mistech.mistechmod.herb.HerbSpiralBlock::new, p -> p.mapColor(MapColor.STONE).strength(1.5F, 6.0F).sound(SoundType.STONE).noOcclusion()
+                    .noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.herb.HerbSpiralBlock.PART) == com.mistech.mistechmod.herb.HerbSpiralBlock.CENTER ? 4 : 0));
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.herb.HerbSpiralBlockEntity>> HERB_SPIRAL_BE = BLOCK_ENTITIES.register("herb_spiral",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.herb.HerbSpiralBlockEntity::new, HERB_SPIRAL.get()));
     public static final DeferredHolder<EntityType<?>, EntityType<com.mistech.mistechmod.gnome.GardenerGnomeEntity>> GARDENER_GNOME = ENTITY_TYPES.registerEntityType("gardener_gnome",
             com.mistech.mistechmod.gnome.GardenerGnomeEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8));
     /** Pote de Vagalumes: pote vazio perto de um Arbusto de Vagalumes, no escuro, se enche sozinho. Luz viva e +Vibe. */

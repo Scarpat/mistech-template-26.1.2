@@ -34,6 +34,7 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.STALL_BE.get(), StallRenderer::new);
         event.registerBlockEntityRenderer(Mistech.GLASS_JAR_BE.get(), GlassJarRenderer::new);
         event.registerBlockEntityRenderer(Mistech.WIND_CHIMES_BE.get(), WindChimesRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.HERB_SPIRAL_BE.get(), HerbSpiralRenderer::new);
     }
 
     @SubscribeEvent

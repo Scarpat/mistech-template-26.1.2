@@ -46,21 +46,6 @@ public class HerbCropBlock extends CropBlock {
         return getBaseSeedId().asItem();
     }
 
-    /** Na Espiral de Ervas: botão direito na erva madura colhe e ela rebrota (HerbSpiral.harvest). */
-    @Override
-    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
-            net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
-        if (!isMaxAge(state) || HerbSpiral.stoneNear(level, pos).isEmpty()) {
-            return net.minecraft.world.InteractionResult.PASS;
-        }
-        if (level instanceof net.minecraft.server.level.ServerLevel server) {
-            for (net.minecraft.world.item.ItemStack s : HerbSpiral.harvest(server, pos)) {
-                Block.popResource(level, pos, s);
-            }
-        }
-        return net.minecraft.world.InteractionResult.SUCCESS;
-    }
-
     /** Erva alta (maconha, tabaco): o modelo passa do bloco e chega perto de 2 blocos quando madura. */
     public static class Tall extends HerbCropBlock {
         public static final MapCodec<Tall> CODEC = simpleCodec(Tall::new);
