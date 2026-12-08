@@ -458,34 +458,27 @@ public final class RitualCircle {
     }
 
     /**
-     * Despertar da Geoda: cada Cristal Sintonizado jogado na fogueira desperta um Bloco de Ametista da roda,
-     * do mais perto para o mais longe, que vira Ametista Brotante. Só gasta o cristal que usou.
+     * Despertar da Geoda: Blocos de Ametista em cima dos totens (um por totem) e Cristal Sintonizado jogado na fogueira.
+     * Cada cristal desperta um bloco dos totens, que vira Ametista Brotante ali mesmo, flutuando no altar (mão vazia
+     * no totem pega). Só gasta os cristais que usou; blocos sem cristal ficam como estão.
      */
     private static boolean geode(ServerLevel level, BlockPos fire) {
         List<ItemEntity> crystals = level.getEntitiesOfClass(ItemEntity.class, new AABB(fire).inflate(0.6, 1, 0.6),
                 e -> e.getItem().is(Mistech.TUNED_CRYSTAL) && !e.entityTags().contains(ALTAR_TAG));
         int have = crystals.stream().mapToInt(e -> e.getItem().getCount()).sum();
-        if (have == 0) {
+        List<ItemEntity> blocks = altarItems(level, new AABB(fire).inflate(RADIUS, 3, RADIUS)).stream()
+                .filter(e -> e.getItem().is(Items.AMETHYST_BLOCK)).toList();
+        if (have == 0 || blocks.isEmpty()) {
             return false;
         }
-        List<BlockPos> blocks = new ArrayList<>();
-        for (BlockPos p : BlockPos.betweenClosed(fire.offset(-RADIUS, -2, -RADIUS), fire.offset(RADIUS, 3, RADIUS))) {
-            if (level.getBlockState(p).is(Blocks.AMETHYST_BLOCK)) {
-                blocks.add(p.immutable());
-            }
-        }
-        if (blocks.isEmpty()) {
-            return false;
-        }
-        blocks.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(fire)));
         int n = Math.min(have, blocks.size());
         for (int i = 0; i < n; i++) {
-            BlockPos p = blocks.get(i);
-            level.setBlock(p, Blocks.BUDDING_AMETHYST.defaultBlockState(), 3);
-            level.sendParticles(ParticleTypes.WITCH, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 25, 0.45, 0.45, 0.45, 0.05);
-            level.sendParticles(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5, 8, 0.2, 0.3, 0.2, 0.03);
-            level.playSound(null, p, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F);
-            level.playSound(null, p, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.2F);
+            ItemEntity e = blocks.get(i);
+            e.setItem(new ItemStack(Items.BUDDING_AMETHYST));
+            level.sendParticles(ParticleTypes.WITCH, e.getX(), e.getY() + 0.2, e.getZ(), 25, 0.3, 0.3, 0.3, 0.05);
+            level.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + 0.4, e.getZ(), 8, 0.15, 0.25, 0.15, 0.03);
+            level.playSound(null, e.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F);
+            level.playSound(null, e.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.2F);
         }
         int left = n;
         for (ItemEntity e : crystals) {

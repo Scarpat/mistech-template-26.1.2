@@ -591,7 +591,7 @@
   "guide.mistech.runes.one_gnome_band.1": "Use it on a block: the gnome comes out as your familiar. It follows you and, with a ready circle nearby, waits by the fire.\n\nShift with an empty hand puts it back.",
   "guide.mistech.runes.one_gnome_band.2": "With the circle ready, click it and pick how many notes of each instrument. The menu shows how many the circle asks and which ritual will come out.\n\nIt plays it all for you.",
   "mistech.ritual.geode.done": "§5Geode Awakening: the amethyst wakes up and starts to bud.",
-  "mistech.ritual.geode.missing": "The bowl and didgeridoo ask for a Tuned Crystal in the fire and Amethyst Blocks in the circle.",
+  "mistech.ritual.geode.missing": "The bowl and didgeridoo ask for Amethyst Blocks on the totems and a Tuned Crystal in the fire.",
   "mistech.band.r.geode": "Ritual: Geode Awakening",
   "block.mistech.mother_stone": "Mother Stone",
   "entity.mistech.gardener_gnome": "Gardener Gnome",
@@ -615,6 +615,6 @@
   "guide.mistech.runes.gardener_gnome.2": "It strolls between the beds tending the soil and picks whatever is ripe into its basket. With a §2full basket§r, it carries everything to a §2chest, double chest or barrel touching§r the garden.\n\nWithout one, it holds the basket and stops picking. Shift with an empty hand puts it back in the jar.",
   "guide.mistech.runes.entry.geode_awakening": "Geode Awakening",
   "guide.mistech.runes.geode_awakening.spot": "Budding Amethyst: where crystals are born.",
-  "guide.mistech.runes.geode_awakening.1": "Place §2Amethyst Blocks§r inside a ready circle and throw a §2Tuned Crystal§r into the Charged Campfire.\n\nPlay the §2Singing Bowl and Didgeridoo§r, at least 4 of each.",
-  "guide.mistech.runes.geode_awakening.2": "At the end, each crystal wakes one block, nearest to the fire first: it cracks, glows purple and becomes §5Budding Amethyst§r.\n\nThe One-Gnome Band can play this ritual too."
+  "guide.mistech.runes.geode_awakening.1": "Place an §2Amethyst Block§r on top of each totem you want to awaken and throw §2Tuned Crystals§r into the Charged Campfire, one per block.\n\nPlay the §2Singing Bowl and Didgeridoo§r, at least 4 of each.",
+  "guide.mistech.runes.geode_awakening.2": "At the end, each crystal wakes one block: it cracks, glows purple and becomes §5Budding Amethyst§r right on the totem. Take it with an empty hand.\n\nBlocks without a crystal stay as they are. The One-Gnome Band can play this ritual too."
 }

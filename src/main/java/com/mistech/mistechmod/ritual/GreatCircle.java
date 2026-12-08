@@ -96,8 +96,8 @@ public final class GreatCircle {
         int r = RitualCircle.RADIUS, totems = 0, incense = 0;
         List<ItemEntity> altars = RitualCircle.altarItems(level, new AABB(fire).inflate(r, 3, r)).stream()
                 .filter(e -> !e.getItem().is(Mistech.FOCUS_STAFF)).toList();
-        if (altars.isEmpty()) {
-            return null;
+        if (altars.isEmpty() || altars.stream().allMatch(e -> e.getItem().is(net.minecraft.world.item.Items.AMETHYST_BLOCK))) {
+            return null; // só Blocos de Ametista nos totens: é o Despertar da Geoda, não o Grande Círculo
         }
         for (BlockPos p : BlockPos.betweenClosed(fire.offset(-r, -2, -r), fire.offset(r, 3, r))) {
             BlockState b = level.getBlockState(p);

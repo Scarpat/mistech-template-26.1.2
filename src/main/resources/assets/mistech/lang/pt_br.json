@@ -591,7 +591,7 @@
   "guide.mistech.runes.one_gnome_band.1": "Use num bloco: o gnomo sai e vira seu familiar. Ele te segue e, com uma roda pronta perto, espera ao lado da fogueira.\n\nShift com a mão vazia guarda ele de volta.",
   "guide.mistech.runes.one_gnome_band.2": "Com a roda pronta, clique nele e escolha quantas notas de cada instrumento. O menu mostra quantas a roda pede e qual ritual vai sair.\n\nEle toca tudo no seu lugar.",
   "mistech.ritual.geode.done": "§5Despertar da Geoda: a ametista acorda e começa a brotar.",
-  "mistech.ritual.geode.missing": "A tigela e o didgeridoo pedem Cristal Sintonizado na fogueira e Blocos de Ametista na roda.",
+  "mistech.ritual.geode.missing": "A tigela e o didgeridoo pedem Blocos de Ametista em cima dos totens e Cristal Sintonizado na fogueira.",
   "mistech.band.r.geode": "Ritual: Despertar da Geoda",
   "block.mistech.mother_stone": "Pedra-Mãe",
   "entity.mistech.gardener_gnome": "Gnomo Jardineiro",
@@ -615,6 +615,6 @@
   "guide.mistech.runes.gardener_gnome.2": "Ele passeia pelos canteiros mexendo na terra e colhe o que estiver maduro, guardando no cesto. Com o §2cesto cheio§r, leva tudo para um §2baú, baú duplo ou barril encostado§r no jardim.\n\nSem baú encostado, ele segura o cesto e para de colher. Shift com a mão vazia guarda ele de volta no pote.",
   "guide.mistech.runes.entry.geode_awakening": "Despertar da Geoda",
   "guide.mistech.runes.geode_awakening.spot": "Ametista Brotante: de onde nascem os cristais.",
-  "guide.mistech.runes.geode_awakening.1": "Ponha §2Blocos de Ametista§r dentro da roda pronta e jogue §2Cristal Sintonizado§r na Fogueira Carregada.\n\nToque §2Tigela Tibetana e Didgeridoo§r, pelo menos 4 de cada.",
-  "guide.mistech.runes.geode_awakening.2": "No fim, cada cristal acorda um bloco, do mais perto da fogueira para o mais longe: ele racha, brilha roxo e vira §5Ametista Brotante§r.\n\nA Banda de Um Gnomo Só também toca este ritual."
+  "guide.mistech.runes.geode_awakening.1": "Ponha um §2Bloco de Ametista§r em cima de cada totem que quiser despertar e jogue §2Cristal Sintonizado§r na Fogueira Carregada, um por bloco.\n\nToque §2Tigela Tibetana e Didgeridoo§r, pelo menos 4 de cada.",
+  "guide.mistech.runes.geode_awakening.2": "No fim, cada cristal acorda um bloco: ele racha, brilha roxo e vira §5Ametista Brotante§r ali no totem. Pegue com a mão vazia.\n\nBlocos sem cristal ficam como estão. A Banda de Um Gnomo Só também toca este ritual."
 }
