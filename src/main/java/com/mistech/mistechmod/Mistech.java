@@ -306,6 +306,33 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.vibe.DreamcatcherBlock> DREAMCATCHER = BLOCKS.registerBlock("dreamcatcher",
             com.mistech.mistechmod.vibe.DreamcatcherBlock::new, p -> p.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollision());
     public static final DeferredItem<BlockItem> DREAMCATCHER_ITEM = ITEMS.registerSimpleBlockItem(DREAMCATCHER);
+    // ----- Harmonia: Cobre Cantante, canos de Vibe, Portal de Sinos (gerador), Lamparina-Terrário (bateria), Fornalha-Tronco
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.SingingCopperBlock> SINGING_COPPER = BLOCKS.registerBlock("singing_copper",
+            com.mistech.mistechmod.harmony.SingingCopperBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F)
+                    .sound(SoundType.COPPER).requiresCorrectToolForDrops().randomTicks()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.SingingCopperBlock.STAGE) < 3 ? 4 : 0));
+    public static final DeferredItem<BlockItem> SINGING_COPPER_ITEM = ITEMS.registerSimpleBlockItem(SINGING_COPPER);
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.CopperPipeBlock> COPPER_PIPE = BLOCKS.registerBlock("copper_pipe",
+            com.mistech.mistechmod.harmony.CopperPipeBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 6.0F)
+                    .sound(SoundType.COPPER).noOcclusion());
+    public static final DeferredItem<BlockItem> COPPER_PIPE_ITEM = ITEMS.registerSimpleBlockItem(COPPER_PIPE);
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.BellPortalBlock> BELL_PORTAL = BLOCKS.registerBlock("bell_portal",
+            com.mistech.mistechmod.harmony.BellPortalBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> BELL_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(BELL_PORTAL);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.BellPortalBlockEntity>> BELL_PORTAL_BE = BLOCK_ENTITIES.register("bell_portal",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.BellPortalBlockEntity::new, BELL_PORTAL.get()));
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.VibeLanternBlock> VIBE_LANTERN = BLOCKS.registerBlock("vibe_lantern",
+            com.mistech.mistechmod.harmony.VibeLanternBlock::new, p -> p.strength(0.8F).sound(SoundType.GLASS).noOcclusion()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.VibeLanternBlock.CHARGE) * 3));
+    public static final DeferredItem<BlockItem> VIBE_LANTERN_ITEM = ITEMS.registerSimpleBlockItem(VIBE_LANTERN);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.VibeLanternBlockEntity>> VIBE_LANTERN_BE = BLOCK_ENTITIES.register("vibe_lantern",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.VibeLanternBlockEntity::new, VIBE_LANTERN.get()));
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.StumpFurnaceBlock> STUMP_FURNACE = BLOCKS.registerBlock("stump_furnace",
+            com.mistech.mistechmod.harmony.StumpFurnaceBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion()
+                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.StumpFurnaceBlock.LIT) ? 13 : 0));
+    public static final DeferredItem<BlockItem> STUMP_FURNACE_ITEM = ITEMS.registerSimpleBlockItem(STUMP_FURNACE);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.StumpFurnaceBlockEntity>> STUMP_FURNACE_BE = BLOCK_ENTITIES.register("stump_furnace",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.StumpFurnaceBlockEntity::new, STUMP_FURNACE.get()));
     // ----- Céu: eventos da noite (sky.SkyEvents), meteoritos com Pó de Estrela e o Astrolábio que prevê
     public static final DeferredItem<Item> STAR_DUST = ITEMS.registerSimpleItem("star_dust");
     public static final DeferredBlock<net.minecraft.world.level.block.Block> METEORITE = BLOCKS.registerSimpleBlock("meteorite",
@@ -439,6 +466,11 @@ public class Mistech {
                 output.accept(FIREFLY_JAR_ITEM);
                 output.accept(WIND_CHIMES_ITEM);
                 output.accept(DREAMCATCHER_ITEM);
+                output.accept(SINGING_COPPER_ITEM);
+                output.accept(COPPER_PIPE_ITEM);
+                output.accept(BELL_PORTAL_ITEM);
+                output.accept(VIBE_LANTERN_ITEM);
+                output.accept(STUMP_FURNACE_ITEM);
                 output.accept(ASTROLABE);
                 output.accept(CRYSTAL_BALL_ITEM);
                 output.accept(METEORITE_ITEM);

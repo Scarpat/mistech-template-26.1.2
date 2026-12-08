@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "LFL",
+    "MMM"
+  ],
+  "key": {
+    "L": "minecraft:oak_log",
+    "S": "mistech:singing_copper",
+    "F": "minecraft:furnace",
+    "M": "minecraft:mossy_cobblestone"
+  },
+  "result": {
+    "id": "mistech:stump_furnace",
+    "count": 1
+  }
+}

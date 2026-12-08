@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "GTG",
+    "CMC"
+  ],
+  "key": {
+    "C": "minecraft:cut_copper",
+    "G": "minecraft:glass",
+    "T": "mistech:tuned_crystal",
+    "M": "minecraft:moss_block"
+  },
+  "result": {
+    "id": "mistech:vibe_lantern",
+    "count": 1
+  }
+}

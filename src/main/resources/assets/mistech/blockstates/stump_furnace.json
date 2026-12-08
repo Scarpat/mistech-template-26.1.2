@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,lit=false,rune=false": {
+      "model": "mistech:block/stump_furnace"
+    },
+    "facing=north,lit=false,rune=true": {
+      "model": "mistech:block/stump_furnace_rune"
+    },
+    "facing=north,lit=true,rune=false": {
+      "model": "mistech:block/stump_furnace"
+    },
+    "facing=north,lit=true,rune=true": {
+      "model": "mistech:block/stump_furnace_rune_lit"
+    },
+    "facing=east,lit=false,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 90
+    },
+    "facing=east,lit=false,rune=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 90
+    },
+    "facing=east,lit=true,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 90
+    },
+    "facing=east,lit=true,rune=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 90
+    },
+    "facing=south,lit=false,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 180
+    },
+    "facing=south,lit=false,rune=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 180
+    },
+    "facing=south,lit=true,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 180
+    },
+    "facing=south,lit=true,rune=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 180
+    },
+    "facing=west,lit=false,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 270
+    },
+    "facing=west,lit=false,rune=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 270
+    },
+    "facing=west,lit=true,rune=false": {
+      "model": "mistech:block/stump_furnace",
+      "y": 270
+    },
+    "facing=west,lit=true,rune=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 270
+    }
+  }
+}

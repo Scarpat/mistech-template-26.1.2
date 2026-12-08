@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "LWL",
+    "LSL"
+  ],
+  "key": {
+    "B": "minecraft:stripped_oak_log",
+    "L": "minecraft:oak_log",
+    "W": "mistech:wind_chimes",
+    "S": "mistech:singing_copper"
+  },
+  "result": {
+    "id": "mistech:bell_portal",
+    "count": 1
+  }
+}

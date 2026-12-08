@@ -1,0 +1,120 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "straight": "x",
+        "flowing": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_x"
+      }
+    },
+    {
+      "when": {
+        "straight": "x",
+        "flowing": "false"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_x_idle"
+      }
+    },
+    {
+      "when": {
+        "straight": "y",
+        "flowing": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_y"
+      }
+    },
+    {
+      "when": {
+        "straight": "y",
+        "flowing": "false"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_y_idle"
+      }
+    },
+    {
+      "when": {
+        "straight": "z",
+        "flowing": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_z"
+      }
+    },
+    {
+      "when": {
+        "straight": "z",
+        "flowing": "false"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_straight_z_idle"
+      }
+    },
+    {
+      "when": {
+        "straight": "none"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "north": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "south": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "east": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "west": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "up": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "straight": "none",
+        "down": "true"
+      },
+      "apply": {
+        "model": "mistech:block/copper_pipe_arm_down"
+      }
+    }
+  ]
+}

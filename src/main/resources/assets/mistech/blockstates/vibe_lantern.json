@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "mistech:block/vibe_lantern"
+    },
+    "charge=1": {
+      "model": "mistech:block/vibe_lantern"
+    },
+    "charge=2": {
+      "model": "mistech:block/vibe_lantern"
+    },
+    "charge=3": {
+      "model": "mistech:block/vibe_lantern"
+    },
+    "charge=4": {
+      "model": "mistech:block/vibe_lantern"
+    }
+  }
+}

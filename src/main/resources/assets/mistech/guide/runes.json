@@ -1035,6 +1035,207 @@
           ]
         }
       ]
+    },
+    {
+      "id": "harmony",
+      "icon": "mistech:singing_copper",
+      "name": "guide.mistech.runes.cat.harmony",
+      "description": "guide.mistech.runes.cat.harmony.desc",
+      "links": [],
+      "entries": [
+        {
+          "id": "singing_copper",
+          "icon": "mistech:singing_copper",
+          "name": "guide.mistech.runes.entry.singing_copper",
+          "deps": [
+            "tuned_crystal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:singing_copper"
+            ]
+          },
+          "x": 0.0,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.singing_copper.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.singing_copper.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.singing_copper.3"
+            }
+          ]
+        },
+        {
+          "id": "copper_pipe",
+          "icon": "mistech:copper_pipe",
+          "name": "guide.mistech.runes.entry.copper_pipe",
+          "deps": [
+            "singing_copper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:copper_pipe"
+            ]
+          },
+          "x": 1.6,
+          "y": -1.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "",
+                "",
+                "mistech:singing_copper",
+                "minecraft:glass",
+                "mistech:singing_copper",
+                "",
+                "",
+                ""
+              ],
+              "result": "mistech:copper_pipe",
+              "text": "guide.mistech.runes.copper_pipe.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.copper_pipe.1"
+            }
+          ]
+        },
+        {
+          "id": "bell_portal",
+          "icon": "mistech:bell_portal",
+          "name": "guide.mistech.runes.entry.bell_portal",
+          "deps": [
+            "singing_copper"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:bell_portal"
+            ]
+          },
+          "x": 1.6,
+          "y": 1.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:stripped_oak_log",
+                "minecraft:stripped_oak_log",
+                "minecraft:stripped_oak_log",
+                "minecraft:oak_log",
+                "mistech:wind_chimes",
+                "minecraft:oak_log",
+                "minecraft:oak_log",
+                "mistech:singing_copper",
+                "minecraft:oak_log"
+              ],
+              "result": "mistech:bell_portal",
+              "text": "guide.mistech.runes.bell_portal.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.bell_portal.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.bell_portal.2"
+            }
+          ]
+        },
+        {
+          "id": "vibe_lantern",
+          "icon": "mistech:vibe_lantern",
+          "name": "guide.mistech.runes.entry.vibe_lantern",
+          "deps": [
+            "copper_pipe",
+            "bell_portal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:vibe_lantern"
+            ]
+          },
+          "x": 3.2,
+          "y": 0.0,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:cut_copper",
+                "",
+                "minecraft:glass",
+                "mistech:tuned_crystal",
+                "minecraft:glass",
+                "minecraft:cut_copper",
+                "minecraft:moss_block",
+                "minecraft:cut_copper"
+              ],
+              "result": "mistech:vibe_lantern",
+              "text": "guide.mistech.runes.vibe_lantern.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.vibe_lantern.1"
+            }
+          ]
+        },
+        {
+          "id": "stump_furnace",
+          "icon": "mistech:stump_furnace",
+          "name": "guide.mistech.runes.entry.stump_furnace",
+          "deps": [
+            "copper_pipe",
+            "bell_portal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:stump_furnace"
+            ]
+          },
+          "x": 3.2,
+          "y": 1.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:oak_log",
+                "mistech:singing_copper",
+                "minecraft:oak_log",
+                "minecraft:oak_log",
+                "minecraft:furnace",
+                "minecraft:oak_log",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone"
+              ],
+              "result": "mistech:stump_furnace",
+              "text": "guide.mistech.runes.stump_furnace.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.stump_furnace.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.stump_furnace.2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

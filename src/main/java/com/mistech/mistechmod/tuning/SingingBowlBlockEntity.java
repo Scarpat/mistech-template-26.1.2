@@ -47,6 +47,7 @@ public class SingingBowlBlockEntity extends BlockEntity implements WorkStation {
         }
         com.mistech.mistechmod.gnome.GnomeEntity.hearMusic(level, worldPosition);
         RitualCircle.instrument(level, worldPosition, RitualCircle.Instrument.BOWL, player);
+        com.mistech.mistechmod.harmony.SingingCopperBlock.hearBowl(level, worldPosition, player); // cobre encostado desperta
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
