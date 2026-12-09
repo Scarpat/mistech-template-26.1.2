@@ -249,6 +249,7 @@ public class Mistech {
     public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, MODID);
     public static final DeferredHolder<PoiType, PoiType> RUNE_STONE_POI = POI_TYPES.register("rune_stone",
             () -> new PoiType(java.util.Set.copyOf(RUNE_STONE.get().getStateDefinition().getPossibleStates()), 0, 1));
+    public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     /** As runas que o jogador já aprendeu ("fire", "water"...). Fica com ele ao morrer. */
     /** Os livros-guia que o jogador já ganhou ("herbal", "runes"): cada um vem uma vez só. */
@@ -333,6 +334,8 @@ public class Mistech {
     public static final DeferredItem<BlockItem> STUMP_FURNACE_ITEM = ITEMS.registerSimpleBlockItem(STUMP_FURNACE);
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.StumpFurnaceBlockEntity>> STUMP_FURNACE_BE = BLOCK_ENTITIES.register("stump_furnace",
             () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.StumpFurnaceBlockEntity::new, STUMP_FURNACE.get()));
+    public static final Supplier<net.minecraft.world.inventory.MenuType<com.mistech.mistechmod.harmony.StumpFurnaceMenu>> STUMP_FURNACE_MENU = MENUS.register("stump_furnace",
+            () -> new net.minecraft.world.inventory.MenuType<>(com.mistech.mistechmod.harmony.StumpFurnaceMenu::new, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
     // ----- Céu: eventos da noite (sky.SkyEvents), meteoritos com Pó de Estrela e o Astrolábio que prevê
     public static final DeferredItem<Item> STAR_DUST = ITEMS.registerSimpleItem("star_dust");
     public static final DeferredBlock<net.minecraft.world.level.block.Block> METEORITE = BLOCKS.registerSimpleBlock("meteorite",
@@ -523,6 +526,7 @@ public class Mistech {
         POI_TYPES.register(modEventBus);
         FEATURES.register(modEventBus);
         ATTACHMENT_TYPES.register(modEventBus);
+        MENUS.register(modEventBus);
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GNOME.get(), GnomeEntity.createAttributes().build()));
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(BAND_GNOME.get(), GnomeEntity.createAttributes().build()));
         modEventBus.addListener((EntityAttributeCreationEvent e) -> e.put(GARDENER_GNOME.get(), GnomeEntity.createAttributes().build()));

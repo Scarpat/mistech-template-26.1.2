@@ -8,12 +8,18 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 
 /** Só carrega no cliente. */
 @EventBusSubscriber(modid = Mistech.MODID, value = Dist.CLIENT)
 public final class MistechClient {
     private MistechClient() {}
+
+    @SubscribeEvent
+    static void onRegisterScreens(RegisterMenuScreensEvent event) {
+        event.register(Mistech.STUMP_FURNACE_MENU.get(), StumpFurnaceScreen::new);
+    }
 
     @SubscribeEvent
     static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {

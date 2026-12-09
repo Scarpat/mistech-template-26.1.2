@@ -626,6 +626,7 @@
   "mistech.bell_portal.status": "Gathering %s Vibe per second. Stored: %s / %s",
   "mistech.vibe_lantern.charge": "Stored Vibe: %s / %s",
   "mistech.stump_furnace.status": "Vibe to burn: %s / %s",
+  "mistech.stump_furnace.vibe_tooltip": "Vibe: %s / %s",
   "mistech.stump_furnace.no_rune": "Without the Fire Rune the stump won't light. Inscribe one with a Fire rune paper.",
   "guide.mistech.runes.cat.harmony": "Harmony",
   "guide.mistech.runes.cat.harmony.desc": "Singing copper, Vibe pipes and the first machines.",
@@ -646,5 +647,5 @@
   "guide.mistech.runes.entry.stump_furnace": "Stump Furnace",
   "guide.mistech.runes.stump_furnace.recipe": "Oak logs, Singing Copper, a furnace and mossy cobblestone.",
   "guide.mistech.runes.stump_furnace.1": "A hollow stump on mossy stone. To light it, §cinscribe the Fire Rune§r: click it with a Fire rune paper.\n\nThen it cooks with §dVibe§r instead of coal, twice as fast as a furnace.",
-  "guide.mistech.runes.stump_furnace.2": "Click with what you want to cook to put it in the mouth. With an empty hand you take what's done from the step (or take back what's in the mouth).\n\nIt only pulls Vibe from pipes when it has something to cook."
+  "guide.mistech.runes.stump_furnace.2": "Right-click opens the furnace screen. Put what you want to cook in the §6left slot§r; the result appears on the §6right§r.\n\nThe §dpurple bar§r is the stored Vibe: it fills from the pipes as soon as the Fire Rune is inscribed."
 }

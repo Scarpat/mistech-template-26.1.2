@@ -626,6 +626,7 @@
   "mistech.bell_portal.status": "Captando %s de Vibe por segundo. Guardado: %s / %s",
   "mistech.vibe_lantern.charge": "Vibe guardada: %s / %s",
   "mistech.stump_furnace.status": "Vibe para queimar: %s / %s",
+  "mistech.stump_furnace.vibe_tooltip": "Vibe: %s / %s",
   "mistech.stump_furnace.no_rune": "Sem a Runa do Fogo o toco não acende. Grave uma com um papel rúnico de Fogo.",
   "guide.mistech.runes.cat.harmony": "Harmonia",
   "guide.mistech.runes.cat.harmony.desc": "Cobre que canta, canos de Vibe e as primeiras máquinas.",
@@ -646,5 +647,5 @@
   "guide.mistech.runes.entry.stump_furnace": "Fornalha-Tronco",
   "guide.mistech.runes.stump_furnace.recipe": "Troncos de carvalho, Cobre Cantante, fornalha e pedregulho musgoso.",
   "guide.mistech.runes.stump_furnace.1": "Um toco oco sobre pedra musgosa. Para acender, §cgrave a Runa do Fogo§r nele: clique com um papel rúnico de Fogo.\n\nDepois ela cozinha com §dVibe§r no lugar de carvão, duas vezes mais rápido que a fornalha.",
-  "guide.mistech.runes.stump_furnace.2": "Clique com o que quer cozinhar para pôr na boca. Com a mão vazia você pega o que ficou pronto no degrau (ou tira o que estava na boca).\n\nEla só puxa Vibe dos canos quando tem algo para cozinhar."
+  "guide.mistech.runes.stump_furnace.2": "Clique direito abre a tela da fornalha. Ponha o que quer cozinhar no §6slot da esquerda§r; o resultado aparece à §6direita§r.\n\nA §dbarra roxa§r é a Vibe guardada: ela enche pelos canos assim que a Runa do Fogo está gravada."
 }

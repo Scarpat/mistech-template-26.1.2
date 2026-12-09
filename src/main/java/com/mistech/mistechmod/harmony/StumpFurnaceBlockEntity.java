@@ -12,7 +12,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -25,8 +31,11 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** O que está na boca da Fornalha-Tronco, o que ficou pronto no degrau e a Vibe que ela guarda para queimar. */
-public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder {
+/**
+ * O que está na boca da Fornalha-Tronco (slot 0), o que ficou pronto no degrau (slot 1) e a Vibe que ela guarda
+ * para queimar. Abre uma tela com os dois slots, a barra de Vibe e a seta de progresso.
+ */
+public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, Container, MenuProvider {
     public static final int CAPACITY = 800, COST_PER_TICK = 4, COOK_TICKS = 100;
     private ItemStack input = ItemStack.EMPTY, output = ItemStack.EMPTY;
     private int vibe, progress;
@@ -48,42 +57,111 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder {
                 : level.recipeAccess().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level);
     }
 
-    boolean canSmelt(ServerLevel level, ItemStack stack) {
-        return (input.isEmpty() || ItemStack.isSameItemSameComponents(input, stack)) && recipe(level, stack).isPresent();
+    /** Vibe, capacidade e progresso para a tela. */
+    final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int i) {
+            return switch (i) {
+                case 0 -> vibe;
+                case 1 -> CAPACITY;
+                default -> progress;
+            };
+        }
+
+        @Override
+        public void set(int i, int value) {
+            if (i == 0) {
+                vibe = value;
+            } else if (i == 2) {
+                progress = value;
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 3;
+        }
+    };
+
+    @Override
+    public int getContainerSize() {
+        return 2;
     }
 
-    void insert(ItemStack stack, Player player) {
-        int room = stack.getMaxStackSize() - input.getCount();
-        int n = Math.min(room, stack.getCount());
-        if (n <= 0) {
-            return;
-        }
-        if (input.isEmpty()) {
-            input = stack.copyWithCount(n);
-        } else {
-            input.grow(n);
-        }
-        stack.consume(n, player);
-        sync();
+    @Override
+    public boolean isEmpty() {
+        return input.isEmpty() && output.isEmpty();
     }
 
-    /** Pega o que ficou pronto; se não tem nada pronto, devolve o que está na boca. */
-    boolean takeOut(Player player) {
-        ItemStack give = !output.isEmpty() ? output : input;
-        if (give.isEmpty()) {
-            return false;
-        }
-        if (!player.getInventory().add(give.copy())) {
-            player.drop(give.copy(), false);
-        }
-        if (give == output) {
-            output = ItemStack.EMPTY;
-        } else {
-            input = ItemStack.EMPTY;
+    @Override
+    public ItemStack getItem(int slot) {
+        return slot == 0 ? input : output;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack taken = getItem(slot).split(count);
+        if (slot == 0 && input.isEmpty()) {
             progress = 0;
         }
-        sync();
-        return true;
+        setChanged();
+        return taken;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        ItemStack taken = getItem(slot);
+        setItem(slot, ItemStack.EMPTY);
+        return taken;
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (slot == 0) {
+            if (!ItemStack.isSameItemSameComponents(input, stack)) {
+                progress = 0;
+            }
+            input = stack;
+        } else {
+            output = stack;
+        }
+        setChanged();
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return slot == 0;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
+    public void clearContent() {
+        input = ItemStack.EMPTY;
+        output = ItemStack.EMPTY;
+        setChanged();
+    }
+
+    /** Mexeu nos itens: salva e manda para o cliente (o renderer mostra a boca e o degrau). */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new StumpFurnaceMenu(id, inventory, this, data);
     }
 
     void serverTick(ServerLevel level) {
@@ -106,24 +184,18 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder {
                         } else {
                             output.grow(result.getCount());
                         }
-                        sync();
+                        setChanged();
+                    } else {
+                        super.setChanged();
                     }
-                    setChanged();
                 }
             }
         } else if (progress != 0) {
             progress = 0;
-            setChanged();
+            super.setChanged();
         }
         if (state.getValue(StumpFurnaceBlock.LIT) != lit) {
             level.setBlock(worldPosition, state.setValue(StumpFurnaceBlock.LIT, lit), 3);
-        }
-    }
-
-    private void sync() {
-        setChanged();
-        if (level != null) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 
@@ -137,16 +209,16 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder {
         return CAPACITY;
     }
 
-    /** Só puxa Vibe quando tem algo para cozinhar (senão esvaziaria a bateria à toa). */
+    /** Enche pelos canos assim que a Runa do Fogo está gravada. */
     @Override
     public int receiveVibe(int amount, boolean simulate) {
-        if (input.isEmpty() || !getBlockState().getValue(StumpFurnaceBlock.RUNE)) {
+        if (!getBlockState().getValue(StumpFurnaceBlock.RUNE)) {
             return 0;
         }
         int took = Math.max(0, Math.min(amount, CAPACITY - vibe));
         if (!simulate && took > 0) {
             vibe += took;
-            setChanged();
+            super.setChanged();
         }
         return took;
     }

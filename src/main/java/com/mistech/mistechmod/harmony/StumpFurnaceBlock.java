@@ -38,8 +38,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Fornalha-Tronco: um toco oco sobre pedra musgosa. Gravada com a Runa do Fogo (papel rúnico de Fogo na mão),
- * cozinha com Vibe no lugar de carvão, duas vezes mais rápido que a fornalha. Mãos à obra: clica com o que quer
- * cozinhar para pôr na boca, com a mão vazia para pegar o que ficou pronto no degrau.
+ * enche de Vibe pelos canos e cozinha com ela no lugar de carvão, duas vezes mais rápido que a fornalha. Clique
+ * direito abre a tela (boca à esquerda, degrau à direita, barra roxa = Vibe guardada).
  */
 public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
     public static final MapCodec<StumpFurnaceBlock> CODEC = simpleCodec(StumpFurnaceBlock::new);
@@ -85,25 +85,16 @@ public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (level instanceof ServerLevel server && be.canSmelt(server, stack)) {
-            if (!state.getValue(RUNE)) {
-                player.sendOverlayMessage(Component.translatable("mistech.stump_furnace.no_rune"));
-                return InteractionResult.SUCCESS;
-            }
-            be.insert(stack, player);
-            level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.1F);
-            return InteractionResult.SUCCESS;
-        }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof StumpFurnaceBlockEntity be) {
-            if (!be.takeOut(player)) {
-                player.sendOverlayMessage(state.getValue(RUNE)
-                        ? Component.translatable("mistech.stump_furnace.status", be.getVibe(), be.getCapacity())
-                        : Component.translatable("mistech.stump_furnace.no_rune"));
+            if (state.getValue(RUNE)) {
+                player.openMenu(be);
+            } else {
+                player.sendOverlayMessage(Component.translatable("mistech.stump_furnace.no_rune"));
             }
         }
         return InteractionResult.SUCCESS;
