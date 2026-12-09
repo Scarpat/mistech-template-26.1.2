@@ -1112,6 +1112,44 @@
           ]
         },
         {
+          "id": "amethyst_wrench",
+          "icon": "mistech:amethyst_wrench",
+          "name": "guide.mistech.runes.entry.amethyst_wrench",
+          "deps": [
+            "copper_pipe"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:amethyst_wrench"
+            ]
+          },
+          "x": 1.6,
+          "y": -2.4,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:amethyst_shard",
+                "",
+                "minecraft:amethyst_shard",
+                "",
+                "minecraft:copper_ingot",
+                "",
+                "",
+                "minecraft:stick",
+                ""
+              ],
+              "result": "mistech:amethyst_wrench",
+              "text": "guide.mistech.runes.amethyst_wrench.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.amethyst_wrench.1"
+            }
+          ]
+        },
+        {
           "id": "bell_portal",
           "icon": "mistech:bell_portal",
           "name": "guide.mistech.runes.entry.bell_portal",

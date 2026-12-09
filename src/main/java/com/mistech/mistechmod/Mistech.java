@@ -317,6 +317,10 @@ public class Mistech {
             com.mistech.mistechmod.harmony.CopperPipeBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 6.0F)
                     .sound(SoundType.COPPER).noOcclusion());
     public static final DeferredItem<BlockItem> COPPER_PIPE_ITEM = ITEMS.registerSimpleBlockItem(COPPER_PIPE);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.CopperPipeBlockEntity>> COPPER_PIPE_BE = BLOCK_ENTITIES.register("copper_pipe",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.CopperPipeBlockEntity::new, COPPER_PIPE.get()));
+    public static final DeferredItem<com.mistech.mistechmod.harmony.AmethystWrenchItem> AMETHYST_WRENCH = ITEMS.registerItem("amethyst_wrench",
+            com.mistech.mistechmod.harmony.AmethystWrenchItem::new, p -> p.stacksTo(1));
     public static final DeferredBlock<com.mistech.mistechmod.harmony.BellPortalBlock> BELL_PORTAL = BLOCKS.registerBlock("bell_portal",
             com.mistech.mistechmod.harmony.BellPortalBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> BELL_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(BELL_PORTAL);
@@ -471,6 +475,7 @@ public class Mistech {
                 output.accept(DREAMCATCHER_ITEM);
                 output.accept(SINGING_COPPER_ITEM);
                 output.accept(COPPER_PIPE_ITEM);
+                output.accept(AMETHYST_WRENCH);
                 output.accept(BELL_PORTAL_ITEM);
                 output.accept(VIBE_LANTERN_ITEM);
                 output.accept(STUMP_FURNACE_ITEM);

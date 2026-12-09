@@ -48,7 +48,8 @@ public final class VibeNetwork {
                     continue;
                 }
                 if (isPipe(level, n)) {
-                    if (pipes.add(n)) {
+                    // o lado do cano virado para a fonte precisa aceitar Vibe entrando (normal ou só puxa)
+                    if (CopperPipeBlockEntity.modeAt(level, n, d.getOpposite()).takes() && pipes.add(n)) {
                         queue.add(n);
                     }
                 } else {
@@ -60,7 +61,8 @@ public final class VibeNetwork {
             BlockPos p = queue.poll();
             BlockState s = level.getBlockState(p);
             for (Direction d : Direction.values()) {
-                if (!s.getValue(CopperPipeBlock.PROPS.get(d))) {
+                CopperPipeBlockEntity.Mode mode = CopperPipeBlockEntity.modeAt(level, p, d);
+                if (!s.getValue(CopperPipeBlock.PROPS.get(d)) || mode == CopperPipeBlockEntity.Mode.NONE) {
                     continue;
                 }
                 BlockPos n = p.relative(d);
@@ -68,10 +70,10 @@ public final class VibeNetwork {
                     continue;
                 }
                 if (isPipe(level, n)) {
-                    if (pipes.add(n)) {
+                    if (CopperPipeBlockEntity.modeAt(level, n, d.getOpposite()) != CopperPipeBlockEntity.Mode.NONE && pipes.add(n)) {
                         queue.add(n);
                     }
-                } else {
+                } else if (mode.gives()) { // só entrega pelo lado normal ou "só põe"
                     addTarget(level, n, own, seenTargets, machines, batteries);
                 }
             }

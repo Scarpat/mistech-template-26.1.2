@@ -15,7 +15,10 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -29,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Cano de Cobre Cantante: liga geradores, máquinas e baterias. Reto quando só tem as duas pontas opostas
  * (mostra a cápsula de vidro com o fio roxo), senão é um nó com braços. Acende enquanto passa Vibe.
  */
-public class CopperPipeBlock extends Block implements VibeBlock {
+public class CopperPipeBlock extends Block implements VibeBlock, EntityBlock {
     public static final MapCodec<CopperPipeBlock> CODEC = simpleCodec(CopperPipeBlock::new);
     public static final Map<Direction, BooleanProperty> PROPS = PipeBlock.PROPERTY_BY_DIRECTION;
     public static final EnumProperty<Straight> STRAIGHT = EnumProperty.create("straight", Straight.class);
@@ -89,9 +92,37 @@ public class CopperPipeBlock extends Block implements VibeBlock {
         return CODEC;
     }
 
-    /** Encaixa em outro cano ou em qualquer bloco de Vibe. */
-    static boolean connects(BlockGetter level, BlockPos pos) {
-        return level.getBlockState(pos).getBlock() instanceof VibeBlock;
+    /** Encaixa em outro cano ou em qualquer bloco de Vibe, a não ser que a Chave tenha desconectado esse lado (aqui ou no cano vizinho). */
+    static boolean connects(BlockGetter level, BlockPos pos, Direction d) {
+        BlockPos n = pos.relative(d);
+        BlockState ns = level.getBlockState(n);
+        if (!(ns.getBlock() instanceof VibeBlock) || CopperPipeBlockEntity.modeAt(level, pos, d) == CopperPipeBlockEntity.Mode.NONE) {
+            return false;
+        }
+        return !(ns.getBlock() instanceof CopperPipeBlock) || CopperPipeBlockEntity.modeAt(level, n, d.getOpposite()) != CopperPipeBlockEntity.Mode.NONE;
+    }
+
+    private static boolean cut(BlockGetter level, BlockPos pos, Direction d) {
+        return CopperPipeBlockEntity.modeAt(level, pos, d) == CopperPipeBlockEntity.Mode.NONE;
+    }
+
+    /** Recalcula o formato depois que a Chave mexeu num lado (os vizinhos se atualizam sozinhos se mudar). */
+    void refresh(Level level, BlockPos pos) {
+        BlockState s = level.getBlockState(pos);
+        BlockState n = shape(s, level, pos, axisOf(s));
+        if (n != s) {
+            level.setBlock(pos, n, 3);
+        }
+        for (Direction d : Direction.values()) { // cano vizinho precisa olhar o nosso modo de novo
+            BlockPos np = pos.relative(d);
+            BlockState ns = level.getBlockState(np);
+            if (ns.getBlock() instanceof CopperPipeBlock other) {
+                BlockState nn = other.shape(ns, level, np, axisOf(ns));
+                if (nn != ns) {
+                    level.setBlock(np, nn, 3);
+                }
+            }
+        }
     }
 
     /**
@@ -102,7 +133,7 @@ public class CopperPipeBlock extends Block implements VibeBlock {
         int count = 0;
         Direction only = null;
         for (Direction d : Direction.values()) {
-            boolean c = connects(level, pos.relative(d));
+            boolean c = connects(level, pos, d);
             s = s.setValue(PROPS.get(d), c);
             if (c) {
                 count++;
@@ -112,7 +143,7 @@ public class CopperPipeBlock extends Block implements VibeBlock {
         if (count <= 1) {
             Direction.Axis axis = only != null ? only.getAxis() : fallback;
             Direction a = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
-            s = s.setValue(PROPS.get(a), true).setValue(PROPS.get(a.getOpposite()), true);
+            s = s.setValue(PROPS.get(a), !cut(level, pos, a)).setValue(PROPS.get(a.getOpposite()), !cut(level, pos, a.getOpposite()));
         }
         Straight st = Straight.NONE;
         if (count <= 2) {
@@ -156,6 +187,11 @@ public class CopperPipeBlock extends Block implements VibeBlock {
         } else {
             level.setBlock(pos, state.setValue(FLOWING, false), 2);
         }
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CopperPipeBlockEntity(pos, state);
     }
 
     @Override

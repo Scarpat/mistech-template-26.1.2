@@ -44,6 +44,7 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.BELL_PORTAL_BE.get(), BellPortalRenderer::new);
         event.registerBlockEntityRenderer(Mistech.VIBE_LANTERN_BE.get(), VibeLanternRenderer::new);
         event.registerBlockEntityRenderer(Mistech.STUMP_FURNACE_BE.get(), StumpFurnaceRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.COPPER_PIPE_BE.get(), CopperPipeRenderer::new);
     }
 
     @SubscribeEvent
