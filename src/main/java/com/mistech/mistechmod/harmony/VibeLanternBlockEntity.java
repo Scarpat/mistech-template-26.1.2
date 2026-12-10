@@ -1,6 +1,6 @@
 package com.mistech.mistechmod.harmony;
 
-import java.util.List;
+
 
 import com.mistech.mistechmod.Mistech;
 
@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Vibe guardada na Lamparina. Cada meio segundo passa até {@link #OUTPUT} para as máquinas ligadas. */
+/** Lamparina antiga (saiu do jogo): no primeiro tick vira Tanque Harmônico levando a Vibe. */
 public class VibeLanternBlockEntity extends BlockEntity implements VibeHolder, Tunable {
     public static final int CAPACITY = 20000, OUTPUT = 200;
     private int vibe, note = -1;
@@ -21,18 +21,11 @@ public class VibeLanternBlockEntity extends BlockEntity implements VibeHolder, T
     }
 
     void serverTick(ServerLevel level) {
-        Tuning.tick(level, this, false);
-        // desafinada vaza: 0,5% da Vibe guardada por nível de desafinação a cada 10 s
-        if (vibe > 0 && detune() > 0 && Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 200) == 0) {
-            vibe -= Math.max(1, Math.round(vibe * 0.005F * detune()));
-            changed();
-        }
-        if (vibe > 0 && Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 10) == 0) {
-            int sent = VibeNetwork.push(level, List.of(worldPosition), Math.min(OUTPUT, vibe), true);
-            if (sent > 0) {
-                vibe -= sent;
-                changed();
-            }
+        // a Lamparina saiu do jogo: em mundo antigo ela vira Tanque Harmônico com a Vibe dela (até 8000)
+        int keep = vibe;
+        level.setBlock(worldPosition, Mistech.HARMONIC_TANK.get().defaultBlockState(), 3);
+        if (level.getBlockEntity(worldPosition) instanceof HarmonicTankBlockEntity tank) {
+            tank.setInitialVibe(keep);
         }
     }
 

@@ -1192,9 +1192,71 @@
           ]
         },
         {
-          "id": "vibe_lantern",
-          "icon": "mistech:vibe_lantern",
-          "name": "guide.mistech.runes.entry.vibe_lantern",
+          "id": "water_wheel",
+          "icon": "mistech:water_wheel",
+          "name": "guide.mistech.runes.entry.water_wheel",
+          "deps": [
+            "bell_portal"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:water_wheel"
+            ]
+          },
+          "x": 1.6,
+          "y": 2.6,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:oak_planks",
+                "minecraft:amethyst_shard",
+                "minecraft:oak_planks",
+                "minecraft:copper_ingot",
+                "mistech:singing_copper",
+                "minecraft:copper_ingot",
+                "minecraft:oak_planks",
+                "minecraft:string",
+                "minecraft:oak_planks"
+              ],
+              "result": "mistech:water_wheel",
+              "text": "guide.mistech.runes.water_wheel.recipe"
+            },
+            {
+              "type": "crafting",
+              "grid": [
+                "",
+                "minecraft:copper_ingot",
+                "",
+                "minecraft:copper_ingot",
+                "minecraft:oak_log",
+                "minecraft:copper_ingot",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone",
+                "minecraft:mossy_cobblestone"
+              ],
+              "result": "mistech:wheel_bearing",
+              "text": "guide.mistech.runes.wheel_bearing.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.water_wheel.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.water_wheel.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.water_wheel.3"
+            }
+          ]
+        },
+        {
+          "id": "harmonic_tank",
+          "icon": "mistech:harmonic_tank",
+          "name": "guide.mistech.runes.entry.harmonic_tank",
           "deps": [
             "copper_pipe",
             "bell_portal"
@@ -1202,7 +1264,7 @@
           "task": {
             "type": "item",
             "items": [
-              "mistech:vibe_lantern"
+              "mistech:harmonic_tank"
             ]
           },
           "x": 3.2,
@@ -1211,22 +1273,26 @@
             {
               "type": "crafting",
               "grid": [
-                "",
                 "minecraft:cut_copper",
-                "",
+                "minecraft:glass",
+                "minecraft:cut_copper",
                 "minecraft:glass",
                 "mistech:tuned_crystal",
                 "minecraft:glass",
                 "minecraft:cut_copper",
-                "minecraft:moss_block",
+                "minecraft:stripped_oak_log",
                 "minecraft:cut_copper"
               ],
-              "result": "mistech:vibe_lantern",
-              "text": "guide.mistech.runes.vibe_lantern.recipe"
+              "result": "mistech:harmonic_tank",
+              "text": "guide.mistech.runes.harmonic_tank.recipe"
             },
             {
               "type": "text",
-              "text": "guide.mistech.runes.vibe_lantern.1"
+              "text": "guide.mistech.runes.harmonic_tank.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.harmonic_tank.2"
             }
           ]
         },
@@ -1279,7 +1345,7 @@
           "name": "guide.mistech.runes.entry.tuning",
           "deps": [
             "stump_furnace",
-            "vibe_lantern"
+            "harmonic_tank"
           ],
           "task": {
             "type": "item",

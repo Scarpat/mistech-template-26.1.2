@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "mistech:block/wheel_bearing"
+    },
+    "axis=x": {
+      "model": "mistech:block/wheel_bearing",
+      "y": 90
+    }
+  }
+}

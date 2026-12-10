@@ -42,7 +42,9 @@ public final class MistechClient {
         event.registerBlockEntityRenderer(Mistech.WIND_CHIMES_BE.get(), WindChimesRenderer::new);
         event.registerBlockEntityRenderer(Mistech.HERB_SPIRAL_BE.get(), HerbSpiralRenderer::new);
         event.registerBlockEntityRenderer(Mistech.BELL_PORTAL_BE.get(), BellPortalRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
         event.registerBlockEntityRenderer(Mistech.VIBE_LANTERN_BE.get(), VibeLanternRenderer::new);
+        event.registerBlockEntityRenderer(Mistech.HARMONIC_TANK_BE.get(), HarmonicTankRenderer::new);
         event.registerBlockEntityRenderer(Mistech.STUMP_FURNACE_BE.get(), StumpFurnaceRenderer::new);
         event.registerBlockEntityRenderer(Mistech.COPPER_PIPE_BE.get(), CopperPipeRenderer::new);
     }

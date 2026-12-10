@@ -146,7 +146,7 @@ def render(elems, size=512, yaw=45, pitch=30, bg=(42, 40, 48, 255), offset=(0, 0
             if layer is None:
                 layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
                 ld = ImageDraw.Draw(layer)
-            ld.polygon(pts, fill=col)
+            ld.polygon(pts, fill=col, outline=col)  # contorno: sem frestas entre texels do vidro
     if layer is not None:
         img.alpha_composite(layer)
     return img

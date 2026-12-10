@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copper": "minecraft:block/oxidized_cut_copper",
+    "particle": "minecraft:block/oxidized_cut_copper",
+    "rivet": "mistech:block/harmonic_tank_rivet"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#copper"
+        },
+        "south": {
+          "texture": "#copper"
+        },
+        "east": {
+          "texture": "#copper"
+        },
+        "west": {
+          "texture": "#copper"
+        },
+        "up": {
+          "texture": "#copper"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        14.5,
+        -0.4
+      ],
+      "to": [
+        8.5,
+        15.5,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rivet"
+        },
+        "south": {
+          "texture": "#rivet"
+        },
+        "east": {
+          "texture": "#rivet"
+        },
+        "west": {
+          "texture": "#rivet"
+        },
+        "up": {
+          "texture": "#rivet"
+        },
+        "down": {
+          "texture": "#rivet"
+        }
+      }
+    }
+  ]
+}

@@ -328,6 +328,24 @@ public class Mistech {
     public static final DeferredItem<BlockItem> BELL_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(BELL_PORTAL);
     public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.BellPortalBlockEntity>> BELL_PORTAL_BE = BLOCK_ENTITIES.register("bell_portal",
             () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.BellPortalBlockEntity::new, BELL_PORTAL.get()));
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.WaterWheelBlock> WATER_WHEEL = BLOCKS.registerBlock("water_wheel",
+            com.mistech.mistechmod.harmony.WaterWheelBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> WATER_WHEEL_ITEM = ITEMS.registerSimpleBlockItem(WATER_WHEEL);
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.WaterWheelBlockEntity::new, WATER_WHEEL.get()));
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.WheelBearingBlock> WHEEL_BEARING = BLOCKS.registerBlock("wheel_bearing",
+            com.mistech.mistechmod.harmony.WheelBearingBlock::new, p -> p.mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> WHEEL_BEARING_ITEM = ITEMS.registerSimpleBlockItem(WHEEL_BEARING);
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TANK_VIBE = COMPONENTS.registerComponentType("tank_vibe",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredBlock<com.mistech.mistechmod.harmony.HarmonicTankBlock> HARMONIC_TANK = BLOCKS.registerBlock("harmonic_tank",
+            com.mistech.mistechmod.harmony.HarmonicTankBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F).sound(SoundType.COPPER)
+                    .noOcclusion().lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.HarmonicTankBlock.LIT) ? 6 : 0));
+    public static final DeferredItem<com.mistech.mistechmod.harmony.HarmonicTankItem> HARMONIC_TANK_ITEM = ITEMS.registerItem("harmonic_tank",
+            p -> new com.mistech.mistechmod.harmony.HarmonicTankItem(HARMONIC_TANK.get(), p.useBlockDescriptionPrefix()));
+    public static final Supplier<BlockEntityType<com.mistech.mistechmod.harmony.HarmonicTankBlockEntity>> HARMONIC_TANK_BE = BLOCK_ENTITIES.register("harmonic_tank",
+            () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.HarmonicTankBlockEntity::new, HARMONIC_TANK.get()));
+    /** ponytail: a Lamparina-Terrário saiu do jogo; fica registrada só para mundos antigos, onde vira Tanque Harmônico. */
     public static final DeferredBlock<com.mistech.mistechmod.harmony.VibeLanternBlock> VIBE_LANTERN = BLOCKS.registerBlock("vibe_lantern",
             com.mistech.mistechmod.harmony.VibeLanternBlock::new, p -> p.strength(0.8F).sound(SoundType.GLASS).noOcclusion()
                     .lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.VibeLanternBlock.CHARGE) * 3));
@@ -480,7 +498,9 @@ public class Mistech {
                 output.accept(AMETHYST_WRENCH);
                 output.accept(TUNING_FORK);
                 output.accept(BELL_PORTAL_ITEM);
-                output.accept(VIBE_LANTERN_ITEM);
+                output.accept(WATER_WHEEL_ITEM);
+                output.accept(WHEEL_BEARING_ITEM);
+                output.accept(HARMONIC_TANK_ITEM);
                 output.accept(STUMP_FURNACE_ITEM);
                 output.accept(ASTROLABE);
                 output.accept(CRYSTAL_BALL_ITEM);

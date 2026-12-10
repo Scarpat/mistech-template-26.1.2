@@ -2,7 +2,7 @@ package com.mistech.mistechmod.harmony;
 
 /**
  * Tudo que guarda ou gasta Vibe na Harmonia. Vibe aqui é energia: nasce no lugar (vibe.Vibe), é captada
- * pelos geradores (Portal de Sinos), anda pelos Canos de Cobre Cantante e é guardada na Lamparina-Terrário.
+ * pelos geradores (Portal de Sinos), anda pelos Canos de Cobre Cantante e é guardada no Tanque Harmônico.
  */
 public interface VibeHolder {
     int getVibe();

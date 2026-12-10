@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CLC",
+    "MMM"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:oak_log",
+    "M": "minecraft:mossy_cobblestone"
+  },
+  "result": {
+    "id": "mistech:wheel_bearing",
+    "count": 2
+  }
+}

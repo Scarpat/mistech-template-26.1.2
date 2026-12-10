@@ -44,10 +44,11 @@ public final class Tuning {
 
     private Tuning() {}
 
-    /** A máquina neste bloco (no Portal de Sinos, qualquer pedaço leva ao controlador). */
+    /** A máquina neste bloco (no Portal de Sinos e na Roda d'Água, qualquer pedaço leva ao controlador). */
     public static @Nullable Tunable at(Level level, BlockPos pos) {
         net.minecraft.world.level.block.state.BlockState s = level.getBlockState(pos);
-        BlockPos c = s.getBlock() instanceof BellPortalBlock ? BellPortalBlock.controller(pos, s) : pos;
+        BlockPos c = s.getBlock() instanceof BellPortalBlock ? BellPortalBlock.controller(pos, s)
+                : s.getBlock() instanceof WaterWheelBlock ? WaterWheelBlock.controller(pos, s) : pos;
         return level.getBlockEntity(c) instanceof Tunable t ? t : null;
     }
 

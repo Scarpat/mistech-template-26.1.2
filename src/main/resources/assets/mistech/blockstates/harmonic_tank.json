@@ -1,0 +1,749 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_glass",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_glass",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_glass",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_glass",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_base"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_lid"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "0"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_base_s1"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_lid_s1"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_base_s2"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_lid_s2"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_base_s3"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_lid_s3"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_post_s3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rim_s3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_rivet_low_s3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_disc_s3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_moss"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "mistech:block/harmonic_tank_moss",
+        "y": 180
+      }
+    }
+  ]
+}

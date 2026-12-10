@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PAP",
+    "CSC",
+    "PTP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:copper_ingot",
+    "S": "mistech:singing_copper",
+    "T": "minecraft:string"
+  },
+  "result": {
+    "id": "mistech:water_wheel",
+    "count": 1
+  }
+}

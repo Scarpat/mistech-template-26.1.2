@@ -2,18 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " C ",
+    "CGC",
     "GTG",
-    "CMC"
+    "CLC"
   ],
   "key": {
     "C": "minecraft:cut_copper",
     "G": "minecraft:glass",
     "T": "mistech:tuned_crystal",
-    "M": "minecraft:moss_block"
+    "L": "minecraft:stripped_oak_log"
   },
   "result": {
-    "id": "mistech:vibe_lantern",
+    "id": "mistech:harmonic_tank",
     "count": 1
   }
 }
