@@ -31,16 +31,38 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class VibeLanternBlock extends BaseEntityBlock implements VibeBlock {
     public static final MapCodec<VibeLanternBlock> CODEC = simpleCodec(VibeLanternBlock::new);
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, 4);
+    public static final IntegerProperty STAGE = SingingCopperBlock.STAGE;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty WAXED = SingingCopperBlock.WAXED;
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty DISSONANT = StumpFurnaceBlock.DISSONANT;
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 16, 13);
 
     public VibeLanternBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(CHARGE, 0));
+        registerDefaultState(stateDefinition.any().setValue(CHARGE, 0).setValue(STAGE, 0).setValue(WAXED, false).setValue(DISSONANT, false));
     }
 
     @Override
     protected MapCodec<VibeLanternBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        InteractionResult tuned = Tuning.useItem(stack, level, pos, Tuning.at(level, pos), player, hand);
+        return tuned != null ? tuned : InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return !state.getValue(WAXED) && state.getValue(STAGE) < 3;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (random.nextFloat() < 0.0569F) { // oxida como o cobre do vanilla
+            level.setBlockAndUpdate(pos, state.setValue(STAGE, state.getValue(STAGE) + 1));
+        }
     }
 
     @Override
@@ -58,7 +80,11 @@ public class VibeLanternBlock extends BaseEntityBlock implements VibeBlock {
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level instanceof ServerLevel ? createTickerHelper(type, Mistech.VIBE_LANTERN_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l)) : null;
+        if (level.isClientSide()) {
+            return state.getValue(DISSONANT) ? createTickerHelper(type, Mistech.VIBE_LANTERN_BE.get(),
+                    (l, p, s, be) -> Tuning.clientNote(l, p.getX() + 0.5, p.getY() + 1.05, p.getZ() + 0.5)) : null;
+        }
+        return createTickerHelper(type, Mistech.VIBE_LANTERN_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l));
     }
 
     @Override
@@ -68,6 +94,6 @@ public class VibeLanternBlock extends BaseEntityBlock implements VibeBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CHARGE);
+        builder.add(CHARGE, STAGE, WAXED, DISSONANT);
     }
 }

@@ -127,6 +127,13 @@ public class BellPortalBlock extends BaseEntityBlock implements VibeBlock {
     }
 
     @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        InteractionResult tuned = Tuning.useItem(stack, level, pos, Tuning.at(level, pos), player, hand);
+        return tuned != null ? tuned : InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(controller(pos, state)) instanceof BellPortalBlockEntity be) {
             player.sendOverlayMessage(Component.translatable("mistech.bell_portal.status", be.lastRate(), be.getVibe(), be.getCapacity()));
@@ -154,8 +161,18 @@ public class BellPortalBlock extends BaseEntityBlock implements VibeBlock {
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level instanceof ServerLevel && state.getValue(PART) == 0
-                ? createTickerHelper(type, Mistech.BELL_PORTAL_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l)) : null;
+        if (state.getValue(PART) != 0) {
+            return null;
+        }
+        if (level.isClientSide()) { // nota torta saindo de cima da viga, entre as duas colunas
+            return createTickerHelper(type, Mistech.BELL_PORTAL_BE.get(), (l, p, s, be) -> {
+                if (be.dissonant()) {
+                    BlockPos top = cell(p, s.getValue(FACING), 4), other = cell(p, s.getValue(FACING), 5);
+                    Tuning.clientNote(l, (top.getX() + other.getX()) / 2.0 + 0.5, top.getY() + 1.1, (top.getZ() + other.getZ()) / 2.0 + 0.5);
+                }
+            });
+        }
+        return createTickerHelper(type, Mistech.BELL_PORTAL_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l));
     }
 
     @Override

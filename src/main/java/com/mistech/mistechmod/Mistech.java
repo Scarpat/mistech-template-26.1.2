@@ -311,7 +311,7 @@ public class Mistech {
     public static final DeferredBlock<com.mistech.mistechmod.harmony.SingingCopperBlock> SINGING_COPPER = BLOCKS.registerBlock("singing_copper",
             com.mistech.mistechmod.harmony.SingingCopperBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F)
                     .sound(SoundType.COPPER).requiresCorrectToolForDrops().randomTicks()
-                    .lightLevel(s -> s.getValue(com.mistech.mistechmod.harmony.SingingCopperBlock.STAGE) < 3 ? 4 : 0));
+                    .lightLevel(s -> 4)); // oxidado continua aceso, vermelho
     public static final DeferredItem<BlockItem> SINGING_COPPER_ITEM = ITEMS.registerSimpleBlockItem(SINGING_COPPER);
     public static final DeferredBlock<com.mistech.mistechmod.harmony.CopperPipeBlock> COPPER_PIPE = BLOCKS.registerBlock("copper_pipe",
             com.mistech.mistechmod.harmony.CopperPipeBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 6.0F)
@@ -321,6 +321,8 @@ public class Mistech {
             () -> new BlockEntityType<>(com.mistech.mistechmod.harmony.CopperPipeBlockEntity::new, COPPER_PIPE.get()));
     public static final DeferredItem<com.mistech.mistechmod.harmony.AmethystWrenchItem> AMETHYST_WRENCH = ITEMS.registerItem("amethyst_wrench",
             com.mistech.mistechmod.harmony.AmethystWrenchItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<com.mistech.mistechmod.harmony.TuningForkItem> TUNING_FORK = ITEMS.registerItem("tuning_fork",
+            com.mistech.mistechmod.harmony.TuningForkItem::new, p -> p.stacksTo(1));
     public static final DeferredBlock<com.mistech.mistechmod.harmony.BellPortalBlock> BELL_PORTAL = BLOCKS.registerBlock("bell_portal",
             com.mistech.mistechmod.harmony.BellPortalBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> BELL_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(BELL_PORTAL);
@@ -476,6 +478,7 @@ public class Mistech {
                 output.accept(SINGING_COPPER_ITEM);
                 output.accept(COPPER_PIPE_ITEM);
                 output.accept(AMETHYST_WRENCH);
+                output.accept(TUNING_FORK);
                 output.accept(BELL_PORTAL_ITEM);
                 output.accept(VIBE_LANTERN_ITEM);
                 output.accept(STUMP_FURNACE_ITEM);

@@ -1272,6 +1272,53 @@
               "text": "guide.mistech.runes.stump_furnace.2"
             }
           ]
+        },
+        {
+          "id": "tuning",
+          "icon": "mistech:tuning_fork",
+          "name": "guide.mistech.runes.entry.tuning",
+          "deps": [
+            "stump_furnace",
+            "vibe_lantern"
+          ],
+          "task": {
+            "type": "item",
+            "items": [
+              "mistech:tuning_fork"
+            ]
+          },
+          "x": 4.8,
+          "y": 0.8,
+          "pages": [
+            {
+              "type": "crafting",
+              "grid": [
+                "minecraft:copper_ingot",
+                "",
+                "minecraft:copper_ingot",
+                "",
+                "minecraft:amethyst_shard",
+                "",
+                "minecraft:leather",
+                "minecraft:stick",
+                "minecraft:leather"
+              ],
+              "result": "mistech:tuning_fork",
+              "text": "guide.mistech.runes.tuning.recipe"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.tuning.1"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.tuning.2"
+            },
+            {
+              "type": "text",
+              "text": "guide.mistech.runes.tuning.3"
+            }
+          ]
         }
       ]
     }

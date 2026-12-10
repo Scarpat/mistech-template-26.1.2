@@ -1,63 +1,963 @@
 {
   "variants": {
-    "facing=north,lit=false,rune=false": {
+    "dissonant=false,facing=north,lit=false,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace"
     },
-    "facing=north,lit=false,rune=true": {
+    "dissonant=false,facing=north,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune"
     },
-    "facing=north,lit=true,rune=false": {
+    "dissonant=false,facing=north,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace"
     },
-    "facing=north,lit=true,rune=true": {
+    "dissonant=false,facing=north,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune_lit"
     },
-    "facing=east,lit=false,rune=false": {
+    "dissonant=false,facing=north,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit"
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 90
     },
-    "facing=east,lit=false,rune=true": {
+    "dissonant=false,facing=east,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune",
       "y": 90
     },
-    "facing=east,lit=true,rune=false": {
+    "dissonant=false,facing=east,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 90
     },
-    "facing=east,lit=true,rune=true": {
+    "dissonant=false,facing=east,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune_lit",
       "y": 90
     },
-    "facing=south,lit=false,rune=false": {
+    "dissonant=false,facing=east,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 90
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 180
     },
-    "facing=south,lit=false,rune=true": {
+    "dissonant=false,facing=south,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune",
       "y": 180
     },
-    "facing=south,lit=true,rune=false": {
+    "dissonant=false,facing=south,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 180
     },
-    "facing=south,lit=true,rune=true": {
+    "dissonant=false,facing=south,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune_lit",
       "y": 180
     },
-    "facing=west,lit=false,rune=false": {
+    "dissonant=false,facing=south,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 180
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 270
     },
-    "facing=west,lit=false,rune=true": {
+    "dissonant=false,facing=west,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune",
       "y": 270
     },
-    "facing=west,lit=true,rune=false": {
+    "dissonant=false,facing=west,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace",
       "y": 270
     },
-    "facing=west,lit=true,rune=true": {
+    "dissonant=false,facing=west,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=0,waxed=false": {
       "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit",
+      "y": 270
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=0,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=0,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1"
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s1"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s1"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1"
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 90
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 180
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s1",
+      "y": 270
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=1,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=1,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2"
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s2"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s2"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2"
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 90
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 180
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s2",
+      "y": 270
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=2,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=2,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3"
+    },
+    "dissonant=false,facing=north,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s3"
+    },
+    "dissonant=false,facing=north,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s3"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3"
+    },
+    "dissonant=false,facing=north,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3"
+    },
+    "dissonant=false,facing=north,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3"
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=east,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 90
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=south,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 180
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 270
+    },
+    "dissonant=false,facing=west,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_rune_lit_s3",
+      "y": 270
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=north,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden"
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=east,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 90
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=south,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 180
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=false,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=false,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=3,waxed=false": {
+      "model": "mistech:block/stump_furnace_hidden",
+      "y": 270
+    },
+    "dissonant=true,facing=west,lit=true,rune=true,stage=3,waxed=true": {
+      "model": "mistech:block/stump_furnace_hidden",
       "y": 270
     }
   }

@@ -7,7 +7,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mistech:vibe_lantern"
+          "name": "mistech:vibe_lantern",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "mistech:vibe_lantern",
+              "properties": [
+                "stage",
+                "waxed"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

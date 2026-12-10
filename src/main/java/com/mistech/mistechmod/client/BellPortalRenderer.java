@@ -36,7 +36,16 @@ public class BellPortalRenderer implements BlockEntityRenderer<BellPortalBlockEn
     /** Onde cada cristal pende, em pixels a partir do canto do pedaço 0 (x para o lado da outra coluna). */
     private static final float[] CHIME_X = {8.5F, 10.5F, 12.5F, 15.5F, 18.5F, 20.5F, 22.5F};
     private static final float CHIME_Y = 44F, CHIME_Z = 8F;
-    private static final Supplier<ItemStack> FRAME = part("bell_portal_frame");
+    /** Estrutura por estágio do cobre (0..3) e dissonância (frame_s{k}_d = visor vermelho falhando). */
+    private static final Supplier<ItemStack[][]> FRAMES = com.google.common.base.Suppliers.memoize(() -> {
+        ItemStack[][] s = new ItemStack[4][2];
+        for (int k = 0; k < 4; k++) {
+            for (int d = 0; d < 2; d++) {
+                s[k][d] = part(k == 0 && d == 0 ? "bell_portal_frame" : "bell_portal_frame_s" + k + (d == 1 ? "_d" : "")).get();
+            }
+        }
+        return s;
+    });
     private static final Supplier<ItemStack[]> CHIMES = com.google.common.base.Suppliers.memoize(() -> {
         ItemStack[] s = new ItemStack[CHIME_X.length];
         for (int i = 0; i < s.length; i++) {
@@ -63,6 +72,7 @@ public class BellPortalRenderer implements BlockEntityRenderer<BellPortalBlockEn
         final ItemStackRenderState frame = new ItemStackRenderState();
         final ItemStackRenderState[] chimes = new ItemStackRenderState[CHIME_X.length];
         float yaw, time, amp;
+        boolean dissonant;
 
         State() {
             for (int i = 0; i < chimes.length; i++) {
@@ -92,7 +102,8 @@ public class BellPortalRenderer implements BlockEntityRenderer<BellPortalBlockEn
         BlockEntityRenderer.super.extractRenderState(be, state, partial, cameraPosition, breakProgress);
         var level = be.getLevel();
         state.yaw = be.getBlockState().getValue(BellPortalBlock.FACING).toYRot();
-        items.updateForTopItem(state.frame, FRAME.get(), ItemDisplayContext.NONE, level, null, 0);
+        state.dissonant = be.dissonant();
+        items.updateForTopItem(state.frame, FRAMES.get()[be.stage()][state.dissonant ? 1 : 0], ItemDisplayContext.NONE, level, null, 0);
         ItemStack[] chimes = CHIMES.get();
         for (int i = 0; i < chimes.length; i++) {
             items.updateForTopItem(state.chimes[i], chimes[i], ItemDisplayContext.NONE, level, null, i + 1);
@@ -109,6 +120,10 @@ public class BellPortalRenderer implements BlockEntityRenderer<BellPortalBlockEn
         pose.translate(0.5F, 0F, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(180F - state.yaw));
         pose.translate(-0.5F, 0F, -0.5F);
+        if (state.dissonant) { // tremendo: tranquinhos de até 0,5 px, sem ritmo certo
+            float[] j = com.mistech.mistechmod.harmony.Tuning.tremble(state.time, state.blockPos);
+            pose.translate(j[0], 0F, j[1]);
+        }
         pose.pushPose();
         pose.translate(1F, 1F, 1F); // o modelo de item é desenhado centrado; dobrado, o canto volta para a origem
         pose.scale(2F, 2F, 2F);

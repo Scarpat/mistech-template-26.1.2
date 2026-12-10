@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "t0": "mistech:block/exposed_singing_copper",
-    "t1": "mistech:block/singing_copper_glow",
+    "t1": "mistech:block/singing_copper_glow_1",
     "particle": "minecraft:block/exposed_cut_copper"
   },
   "elements": [

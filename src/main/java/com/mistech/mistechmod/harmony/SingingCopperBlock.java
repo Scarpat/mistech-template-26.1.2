@@ -29,7 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Cobre Cantante: cobre cortado que ouviu a Tigela Tibetana num lugar de Vibe alta. A luz roxa corre pelas frestas.
- * Oxida como o cobre do vanilla (STAGE 0..3; no 3, oxidado, a luz apaga); favo de mel encera, machado raspa.
+ * Oxida como o cobre do vanilla (STAGE 0..3): a luz vai do roxo ao vermelho, e oxidado pisca irregular; favo de mel encera, machado raspa.
  */
 public class SingingCopperBlock extends Block {
     public static final MapCodec<SingingCopperBlock> CODEC = simpleCodec(SingingCopperBlock::new);

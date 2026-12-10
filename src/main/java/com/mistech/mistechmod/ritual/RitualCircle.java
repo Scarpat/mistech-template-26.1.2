@@ -246,6 +246,7 @@ public final class RitualCircle {
             return;
         }
         BlockPos fire = found.get().immutable();
+        com.mistech.mistechmod.harmony.Tuning.ritual(level, at); // a roda tocando afina as máquinas em volta
         Key key = new Key(level, fire);
         if (INFUSING.containsKey(key)) {
             return;

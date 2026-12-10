@@ -35,10 +35,10 @@ import net.minecraft.world.level.storage.ValueOutput;
  * O que está na boca da Fornalha-Tronco (slot 0), o que ficou pronto no degrau (slot 1) e a Vibe que ela guarda
  * para queimar. Abre uma tela com os dois slots, a barra de Vibe e a seta de progresso.
  */
-public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, Container, MenuProvider {
+public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, Container, MenuProvider, Tunable {
     public static final int CAPACITY = 800, COST_PER_TICK = 4, COOK_TICKS = 100;
     private ItemStack input = ItemStack.EMPTY, output = ItemStack.EMPTY;
-    private int vibe, progress;
+    private int vibe, progress, note = -1;
 
     public StumpFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(Mistech.STUMP_FURNACE_BE.get(), pos, state);
@@ -164,7 +164,13 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, 
         return new StumpFurnaceMenu(id, inventory, this, data);
     }
 
+    /** Vibe gasta por tick: 4, mais 1 por nível de desafinação. */
+    public int cost() {
+        return Math.round(COST_PER_TICK * (1 + 0.25F * detune()));
+    }
+
     void serverTick(ServerLevel level) {
+        Tuning.tick(level, this, false);
         BlockState state = getBlockState();
         boolean lit = false;
         if (state.getValue(StumpFurnaceBlock.RUNE) && !input.isEmpty()) {
@@ -173,8 +179,8 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, 
                 ItemStack result = r.get().value().assemble(new SingleRecipeInput(input));
                 boolean fits = output.isEmpty() || (ItemStack.isSameItemSameComponents(output, result)
                         && output.getCount() + result.getCount() <= output.getMaxStackSize());
-                if (fits && vibe >= COST_PER_TICK) {
-                    vibe -= COST_PER_TICK;
+                if (fits && vibe >= cost()) {
+                    vibe -= cost();
                     lit = true;
                     if (++progress >= COOK_TICKS) {
                         progress = 0;
@@ -196,6 +202,58 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, 
         }
         if (state.getValue(StumpFurnaceBlock.LIT) != lit) {
             level.setBlock(worldPosition, state.setValue(StumpFurnaceBlock.LIT, lit), 3);
+        }
+    }
+
+    @Override
+    public BlockPos tunePos() {
+        return worldPosition;
+    }
+
+    @Override
+    public int note() {
+        return note;
+    }
+
+    @Override
+    public void setNote(int note) {
+        this.note = note;
+        super.setChanged();
+    }
+
+    @Override
+    public int stage() {
+        return getBlockState().getValue(StumpFurnaceBlock.STAGE);
+    }
+
+    @Override
+    public void setStage(int stage) {
+        setProp(getBlockState().setValue(StumpFurnaceBlock.STAGE, stage));
+    }
+
+    @Override
+    public boolean waxed() {
+        return getBlockState().getValue(StumpFurnaceBlock.WAXED);
+    }
+
+    @Override
+    public void setWaxed(boolean waxed) {
+        setProp(getBlockState().setValue(StumpFurnaceBlock.WAXED, waxed));
+    }
+
+    @Override
+    public boolean dissonant() {
+        return getBlockState().getValue(StumpFurnaceBlock.DISSONANT);
+    }
+
+    @Override
+    public void setDissonant(boolean dissonant) {
+        setProp(getBlockState().setValue(StumpFurnaceBlock.DISSONANT, dissonant));
+    }
+
+    private void setProp(BlockState s) {
+        if (level != null && s != getBlockState()) {
+            level.setBlock(worldPosition, s, 3);
         }
     }
 
@@ -243,6 +301,7 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, 
         output = in.read("Output", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
         vibe = in.getIntOr("Vibe", 0);
         progress = in.getIntOr("Progress", 0);
+        note = in.getIntOr("Note", -1);
     }
 
     @Override
@@ -256,6 +315,7 @@ public class StumpFurnaceBlockEntity extends BlockEntity implements VibeHolder, 
         }
         out.putInt("Vibe", vibe);
         out.putInt("Progress", progress);
+        out.putInt("Note", note);
     }
 
     @Override

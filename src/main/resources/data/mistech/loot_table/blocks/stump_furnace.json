@@ -7,7 +7,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mistech:stump_furnace"
+          "name": "mistech:stump_furnace",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "mistech:stump_furnace",
+              "properties": [
+                "stage",
+                "waxed"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

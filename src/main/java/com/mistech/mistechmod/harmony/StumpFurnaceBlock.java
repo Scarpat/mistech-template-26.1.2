@@ -46,11 +46,15 @@ public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty RUNE = BooleanProperty.create("rune");
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty STAGE = SingingCopperBlock.STAGE;
+    public static final BooleanProperty WAXED = SingingCopperBlock.WAXED;
+    public static final BooleanProperty DISSONANT = BooleanProperty.create("dissonant");
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 15, 15);
 
     public StumpFurnaceBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false).setValue(RUNE, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false).setValue(RUNE, false)
+                .setValue(STAGE, 0).setValue(WAXED, false).setValue(DISSONANT, false));
     }
 
     @Override
@@ -72,6 +76,10 @@ public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof StumpFurnaceBlockEntity be)) {
             return InteractionResult.PASS;
+        }
+        InteractionResult tuned = Tuning.useItem(stack, level, pos, be, player, hand);
+        if (tuned != null) {
+            return tuned;
         }
         if (isFireRune(stack)) {
             if (state.getValue(RUNE)) {
@@ -119,13 +127,29 @@ public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
     }
 
     @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return !state.getValue(WAXED) && state.getValue(STAGE) < 3;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (random.nextFloat() < 0.0569F) { // oxida como o cobre do vanilla
+            level.setBlockAndUpdate(pos, state.setValue(STAGE, state.getValue(STAGE) + 1));
+        }
+    }
+
+    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new StumpFurnaceBlockEntity(pos, state);
     }
 
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level instanceof ServerLevel ? createTickerHelper(type, Mistech.STUMP_FURNACE_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l)) : null;
+        if (level.isClientSide()) {
+            return state.getValue(DISSONANT) ? createTickerHelper(type, Mistech.STUMP_FURNACE_BE.get(),
+                    (l, p, s, be) -> Tuning.clientNote(l, p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5)) : null;
+        }
+        return createTickerHelper(type, Mistech.STUMP_FURNACE_BE.get(), (l, p, s, be) -> be.serverTick((ServerLevel) l));
     }
 
     @Override
@@ -135,6 +159,6 @@ public class StumpFurnaceBlock extends BaseEntityBlock implements VibeBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LIT, RUNE);
+        builder.add(FACING, LIT, RUNE, STAGE, WAXED, DISSONANT);
     }
 }

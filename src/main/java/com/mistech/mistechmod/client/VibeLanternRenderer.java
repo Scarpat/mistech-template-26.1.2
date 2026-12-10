@@ -29,10 +29,18 @@ import net.minecraft.world.phys.Vec3;
 
 /** Cristal da Lamparina: flutua e gira dentro da redoma; brilha e gira mais rápido quanto mais carga. */
 public class VibeLanternRenderer implements BlockEntityRenderer<VibeLanternBlockEntity, VibeLanternRenderer.State> {
-    private static final Supplier<ItemStack> CRYSTAL = com.google.common.base.Suppliers.memoize(() -> {
-        ItemStack s = new ItemStack(Items.STICK);
-        s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, "vibe_lantern_crystal"));
-        return s;
+    /** Cristal por estágio do cobre (mais apagado) e dissonância (vermelho, falhando). */
+    private static final Supplier<ItemStack[][]> CRYSTALS = com.google.common.base.Suppliers.memoize(() -> {
+        ItemStack[][] out = new ItemStack[4][2];
+        for (int k = 0; k < 4; k++) {
+            for (int d = 0; d < 2; d++) {
+                ItemStack s = new ItemStack(Items.STICK);
+                String model = k == 0 && d == 0 ? "vibe_lantern_crystal" : "vibe_lantern_crystal_s" + k + (d == 1 ? "_d" : "");
+                s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(Mistech.MODID, model));
+                out[k][d] = s;
+            }
+        }
+        return out;
     });
     private final ItemModelResolver items;
 
@@ -44,6 +52,7 @@ public class VibeLanternRenderer implements BlockEntityRenderer<VibeLanternBlock
         final ItemStackRenderState crystal = new ItemStackRenderState();
         float time;
         int charge;
+        boolean dissonant;
     }
 
     @Override
@@ -56,7 +65,10 @@ public class VibeLanternRenderer implements BlockEntityRenderer<VibeLanternBlock
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(be, state, partial, cameraPosition, breakProgress);
         var level = be.getLevel();
-        items.updateForTopItem(state.crystal, CRYSTAL.get(), ItemDisplayContext.NONE, level, null, 0);
+        var bs = be.getBlockState();
+        state.dissonant = bs.getValue(VibeLanternBlock.DISSONANT);
+        items.updateForTopItem(state.crystal, CRYSTALS.get()[bs.getValue(VibeLanternBlock.STAGE)][state.dissonant ? 1 : 0],
+                ItemDisplayContext.NONE, level, null, 0);
         state.time = level == null ? 0 : level.getGameTime() + partial;
         state.charge = be.getBlockState().getValue(VibeLanternBlock.CHARGE);
     }
@@ -67,6 +79,10 @@ public class VibeLanternRenderer implements BlockEntityRenderer<VibeLanternBlock
         pose.pushPose();
         pose.translate(0.5F, 0.5F + 0.03F * Mth.sin(state.time * 0.08F), 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(state.time * speed % 360F));
+        if (state.dissonant) { // bamboleia torto
+            pose.mulPose(Axis.ZP.rotationDegrees(7F * Mth.sin(state.time * 0.9F) + 3F * Mth.sin(state.time * 2.3F)));
+            pose.mulPose(Axis.XP.rotationDegrees(5F * Mth.cos(state.time * 1.3F)));
+        }
         // sem carga o cristal fica apagado (luz do lugar); com carga ele acende por dentro
         int light = state.lightCoords;
         if (state.charge > 0) {
